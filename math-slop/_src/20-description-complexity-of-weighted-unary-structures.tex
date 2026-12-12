@@ -1,0 +1,135 @@
+% title: Description complexity of weighted unary structures
+% topic: Description complexity and explanations
+\label{ch:una}
+\summary{The shortest first-order sentence defining a unary structure among structures of the same size has size $3m$ up to lower-order terms, where $m$ is the second-largest number of elements sharing a complete unary type. This gives the expected description size of random structures with weighted types.}
+
+\workedexample{Counts, not the order of the elements}{On a fixed seven-element domain with one unary predicate $P$, suppose $|P|=2$ and $|\neg P|=5$. The isomorphism class is determined by the two multiplicities, and in a comparison class of domain size seven one need only specify the smaller one. With more predicates, the most frequent complete unary type can likewise be omitted when the other counts and the total size are fixed. The second-largest multiplicity controls the leading term of the bound below.}
+
+Fix a vocabulary $\tau=\{P_1,\ldots,P_k\}$ with $k\ge1$ and $t=2^k$ complete unary types. Write $C(\bkunaM)$ for the minimum size of a first-order sentence defining $\bkunaM$ up to isomorphism among all $\tau$-structures on $n=|\bkunaM|$ elements. We use the size measure of~\cite[Section~2]{una:JKV}: formulas are in negation normal form, and $\operatorname{size}(\varphi)$ counts literals, conjunctions, disjunctions and quantifiers. A complete unary type $\pi\subseteq\tau$ is realized at $a$ if $a\in P^{\mathfrak M}$ precisely when $P\in\pi$; we write $|\pi|_{\mathfrak M}$ for its multiplicity.
+
+\begin{theorem}[Expected description complexity of random unary structures]\label{una:thm:weighted}
+Fix a unary vocabulary $\tau$ with $t=2^{|\tau|}$ complete unary types, and write $C(\bkunaM)$ for the minimum size of a first-order sentence defining $\bkunaM$ up to isomorphism among $\tau$-structures with the same number of elements. Draw the type of each of the $n$ elements independently from a distribution $q$ on the $t$ types. Write $q_{(1)}\ge q_{(2)}\ge\cdots\ge q_{(t)}$ for its probabilities, with ties counted with multiplicity. The resulting structure $\bkunaM_n$ satisfies
+\[
+  \bkunaE\bigl|C(\bkunaM_n)-3nq_{(2)}\bigr|
+  \ \le\ K_\tau\bigl(1+\sqrt{nq_{(2)}}\bigr),
+\]
+where the constant $K_\tau$ depends only on $\tau$, not on $n$ or $q$. In particular, $\bkunaE C(\bkunaM_n)\sim 3nq_{(2)}$ whenever $nq_{(2)}\to\infty$, also for a sequence of laws $q=q_n$.
+\end{theorem}
+
+For independent predicate probabilities $p_i=\Pr[P_i(a)]$, set $b_i=\max(p_i,1-p_i)$ and $a_i=\min(p_i,1-p_i)$. Then
+\begin{equation}
+  q_{(2)}=\left(\prod_{i=1}^{k} b_i\right)
+                  \max_{1\le i\le k}\frac{a_i}{b_i}.
+  \label{una:eq:product}
+\end{equation}
+Indeed, a most likely type takes a more probable value at each coordinate. Flipping a non-empty set of coordinates multiplies its probability by the product of their ratios $a_i/b_i\le1$. The largest such product is attained by flipping a single coordinate. A fair coordinate gives a tie at the maximum. The usual true and false literal weights $w_i^+,w_i^-\ge0$, with positive sum, give $p_i=w_i^+/(w_i^++w_i^-)$. The theorem also allows arbitrary dependence between predicates on the same element through the choice of $q$.
+
+The argument uses a deterministic estimate. Let $m=m_2(\bkunaM)$ be the second-largest of the $t$ type multiplicities, including zero counts and ties.
+
+\begin{theorem}[The second-largest type multiplicity determines description complexity]\label{una:thm:det}
+Let $\bkunaM$ be a non-empty finite structure over a unary vocabulary $\tau$, let $C(\bkunaM)$ be the minimum size of a first-order sentence defining $\bkunaM$ up to isomorphism among $\tau$-structures with the same number of elements, and let $m$ be the second-largest multiplicity of a complete unary type in $\bkunaM$ (counting zeros and ties). Then
+\[
+   3m-3\ \le\ C(\bkunaM)\ \le\ 3m+K'_\tau\sqrt{m+1},
+\]
+where the constant $K'_\tau$ depends only on $\tau$.
+\end{theorem}
+
+The domain size $n$ is fixed in the comparison class; the sentence need not itself assert that size. The lower bound is Theorem~8 of~\cite{una:JKV} when $m>0$ and is immediate when $m=0$. Their Theorem~1 gives the upper bound $3\min(m_1,2m)+O_\tau(1)$, where $m_1$ is the largest multiplicity. The new upper bound resolves the leading term when $m_1$ and $m$ differ by a linear amount. For instance, for one predicate and counts $(m,3m)$ the complexity is $3m+O(\sqrt m)$. This disproves the additive-tightness conjecture for the earlier upper bound in the discussion following Figure~1 of~\cite{una:JKV}.
+
+\section{A single occurrence of a table}
+
+The proof uses an elementary substitution property of first-order formulas. It lets several checks refer to a table of witnesses while paying for its definition once.
+
+\begin{lemma}\label{una:lem:share}
+Let $\Phi(R)$ be a first-order formula of size $L$ in negation normal form in which a binary predicate $R$ occurs only positively. Let $D(u,v)$ be a formula, possibly with free parameters. On domains of size at least two, $\Phi$ with $R$ interpreted by $D$ is expressible by a formula of size $\bkunasize{D}+O(L+1)$ using at most one occurrence of $D$.
+\end{lemma}
+
+\begin{proof}
+Rename variables to avoid capture and pull the quantifiers of $\Phi$ to the front. This preserves size on non-empty domains. Write the resulting formula as $Q\bar z\,\theta$, and list the occurrences of $R$ in the matrix as $R(s_i,t_i)$ for $1\le i\le e$. If $e=0$, the claim is immediate. Fix a fresh element variable $c$ by an initial existential quantifier. Replace occurrence $i$ in $\theta$ by $v_i=c$ to give $\widehat\theta$. After $Q\bar z$, use the matrix with additional quantifiers
+\[
+\exists v_1\cdots\exists v_e\left(
+\widehat\theta\ \land\
+\forall u\,\forall v\left[
+  \bigwedge_{i=1}^e(v_i\ne c\lor u\ne s_i\lor v\ne t_i)
+  \ \lor\ D(u,v)\right]\right).
+\]
+For any assignment to $\bar z$, the $v_i$ can encode the actual truth values of $D(s_i,t_i)$ because the domain has two elements available. Conversely, every occurrence marked true must satisfy $D(s_i,t_i)$. Positivity makes the matrix monotone in the marked truth values, so replacing the marks by the actual truth values preserves truth. This proves pointwise equivalence of the matrices under the original prefix. The added syntax outside the single copy of $D$ has size $O(L+1)$.
+\end{proof}
+
+For $d\ge1$ we also use
+\[
+ \bkunaAtL_{d,y}\,\psi(y)
+ =\forall u_1\cdots\forall u_{d-1}\exists y
+       \left(\psi(y)\land\bigwedge_{\ell=1}^{d-1}y\ne u_\ell\right),
+\]
+where the empty conjunction is omitted for $d=1$. The formula says that at least $d$ elements satisfy $\psi$. If there are fewer, a tuple of length $d-1$ can cover them all. The expression adds $O(d)$ symbols to one copy of $\psi$. In particular, $h$ names $a_1,\ldots,a_h$ can be required to be distinct in size $O(h)$ by applying $\bkunaAtL_{h,y}$ to $\bigvee_{i=1}^h y=a_i$.
+
+\section[The pointwise upper bound]{A defining sentence of size \texorpdfstring{$3m+O_\tau(\sqrt{m+1})$}{3m + O(sqrt(m+1))}}
+
+\begin{proof}[Proof of Theorem~\ref{una:thm:det}, upper bound]
+If $m=0$, the sentence $\forall x\,\pi(x)$ suffices for the unique realized type $\pi$. Otherwise, choose one most frequent type $\pi_0$ to omit, and denote the other realized types by $\pi_1,\ldots,\pi_r$. Let $d_j$ be the multiplicity of $\pi_j$, so $\max_j d_j=m$. With a sentence of size $O_\tau(1)$, require precisely these $r+1$ types to be realized. It remains to specify the $d_j$, since the domain size fixes the count of $\pi_0$.
+
+\textbf{The table.}
+Put $b=\lceil\sqrt m\rceil$. Split the positions $1,\ldots,m$ at the distinct endpoints $d_j$. Split each resulting interval into consecutive blocks of size $b$ and at most one shorter block. Write $B_1,\ldots,B_H$ for the blocks, in order, and $c_i=|B_i|$. Then $H\le m/b+r$ and there are at most $r+1$ distinct positive capacities $c_i$. For each $j$, the prefix $1,\ldots,d_j$ is a union of whole blocks. Write $I_j$ for its block indices.
+
+Choose distinct row labels $a_0,\ldots,a_H$. This costs $O(H+1)$ including quantifiers by the preceding distinctness formula. Such labels exist because $H\le m$ and $n\ge2m$. Universally select an element $s$, and \emph{after} selecting $s$ quantify $m$ witnesses $x_1,\ldots,x_m$ existentially. They represent the binary table
+\begin{equation}
+   D(z,y)=\bigvee_{i=1}^{H}\left(z=a_i\ \land\
+                             \bigvee_{\ell\in B_i}y=x_\ell\right).
+   \label{una:eq:table}
+\end{equation}
+For these parameters let $R_i=\{y:D(a_i,y)\}$. Then $|R_i|\le c_i$. Row zero is empty and has capacity $c_0=0$.
+
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[mathfig]
+
+\foreach \i in {1,...,9}{\fill[white] (.78*\i,0) rectangle ++(.78,.68);\draw[wire] (.78*\i,0) rectangle ++(.78,.68);\node at (.78*\i+.39,.34) {$\i$};}
+\foreach \l/\r/\c/\b in {1/4/figblue/3,4/7/sage/3,7/8/figochre/1,8/10/figblue/2}{\draw[\c,line width=1.5pt] (.78*\l,0) rectangle (.78*\r,.68);\node[figlabel,text=\c] at ({.39*(\l+\r)},.99) {\b};}
+\foreach \r/\y/\txt in {4/-.38/3,8/-.94/7,10/-1.50/9}{\draw[ink,semithick] (.78,\y+.09)--(.78,\y)--(.78*\r,\y)--(.78*\r,\y+.09);\node[figlabel,anchor=west] at (.78*\r+.14,\y) {$d=\txt$};}
+
+\end{tikzpicture}
+\caption[Shared table for unary multiplicities]{An example with nonlargest multiplicities $3,7,9$ and block capacity at most $3$. Splitting at all required endpoints gives blocks of lengths $3,3,1,2$. The prefixes ending at the marked boundaries describe the three counts. The largest type is recovered from the prescribed total domain size.}\label{fig:reader:unary-capacity}
+\end{figure}
+
+\textbf{The checks.}
+When $s$ has type $\pi_j$ for $j\ge1$, impose the following conditions, written first with a predicate symbol $R$ in place of $D$. Use $R_i$ as shorthand for the row at $a_i$.
+\begin{enumerate}
+\item Every element of type $\pi_j$ belongs to some row indexed by $I_j$.
+\item For distinct $i,i'\in I_j\cup\{0\}$, at least $c_i+c_{i'}$ elements of type $\pi_j$ belong to $R_i\cup R_{i'}$.
+\end{enumerate}
+With $R=D$, the comparison with the empty row forces each active row to contain exactly its capacity in elements of type $\pi_j$. Each comparison of two active rows forces them to be disjoint. Coverage now gives exactly $\sum_{i\in I_j}c_i=d_j$ elements of type $\pi_j$. Conversely, given this many elements, put them in the active witness positions in any order and fill the inactive positions arbitrarily. For $s$ of type $\pi_0$ there is no check. The support requirement supplies a selector $s$ for every required type, and the existential witnesses may depend on $s$.
+
+\textbf{The syntax and its size.}
+For coverage use
+\[
+ \forall y\left(\pi_j(y)\ \longrightarrow\
+   \exists z\left[\left(\bigvee_{i\in I_j} z=a_i\right)\land R(z,y)\right]\right).
+\]
+For each capacity $u$, let $A_{j,u}(z)$ be the disjunction of $z=a_i$ for indices $i\in I_j\cup\{0\}$ of capacity $u$. For each pair of capacities $u,v$ occurring in this set with $u+v>0$, use
+\begin{multline*}
+ \forall z\,\forall z'\bigl[(z\ne z'\land A_{j,u}(z)\land A_{j,v}(z'))\
+     \longrightarrow {}\\[-2pt]
+ \bkunaAtL_{u+v,y}\bigl(\pi_j(y)\land(R(z,y)\lor R(z',y))\bigr)\bigr].
+\end{multline*}
+There are $O_\tau(1)$ capacity pairs. The label lists cost $O(H+1)$ per pair and $u+v\le2b$. Conjoining the checks, each guarded by $\pi_j(s)$, gives a formula $\Phi(R)$ of size $O_\tau(H+b)$ with only positive occurrences of $R$. Implications here expand into negation and disjunction at constant cost per occurrence.
+
+Apply Lemma~\ref{una:lem:share} to $\Phi(R)$ and~\eqref{una:eq:table}. The table contains $m+H$ atoms and $m+H-1$ binary connectives. Its contribution to the final formula is $2m+2H-1$. Its $m$ existential witness quantifiers contribute a further $m$. Counting all remaining syntax gives $3m+O_\tau(H+b)=3m+O_\tau(\sqrt{m+1})$, as claimed.
+\end{proof}
+
+\section{Passing to the expectation}
+
+\begin{proof}[Proof of Theorem~\ref{una:thm:weighted}]
+Write $N_\pi$ for the multinomial count of type $\pi$, $m$ for the second-largest count, and $x=nq_{(2)}$. Taking the second-largest coordinate is $1$-Lipschitz in the supremum norm. Therefore
+\begin{align*}
+ \bkunaE|m-x|
+ &\le \bkunaE\max_\pi|N_\pi-nq_\pi|\\
+ &\le \left(\sum_\pi\bkunaE(N_\pi-nq_\pi)^2\right)^{1/2}
+  =\sqrt{n\left(1-\sum_\pi q_\pi^2\right)}
+  \le \sqrt{2(t-1)x}.
+\end{align*}
+The last inequality uses $1-\sum q_\pi^2\le1-q_{(1)}^2\le2(1-q_{(1)})\le2(t-1)q_{(2)}$. Theorem~\ref{una:thm:det} gives $|C(\bkunaM_n)-3m|\le K'_\tau\sqrt{1+m}$ after increasing the constant if necessary. Jensen's inequality gives $\bkunaE\sqrt{1+m}\le\sqrt{1+x+\sqrt{2(t-1)x}}=O_\tau(1+\sqrt x)$. The triangle inequality proves the stated bound.
+\end{proof}
+
+When every $p_i=1/2$, equation~\eqref{una:eq:product} gives $q_{(2)}=2^{-k}$, recovering Theorem~12 of~\cite{una:JKV}. When every predicate is deterministic, a single type is realized and $C(\bkunaM_n)=O_\tau(1)$. For a fixed law $q$, taking $\bkunaM_n$ to be the first $n$ draws from one infinite sample also gives $C(\bkunaM_n)/n\to3q_{(2)}$ almost surely, by the strong law for the finitely many type counts and Theorem~\ref{una:thm:det}.

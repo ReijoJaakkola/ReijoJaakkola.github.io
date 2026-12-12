@@ -1,0 +1,279 @@
+% title: The first separating ordinal for SCL
+% topic: Games, inductive definability and ordinals
+\label{ch:ordinal}
+\summary{The least countable ordinal $\alpha$ for which static computation logic (SCL) with Verifier's winning rank bounded by $\alpha$ is not expressible in unbounded SCL is the least lightface $\Sigma^1_1$-reflecting ordinal, defined by parameter-free existential second-order reflection over the constructible hierarchy.}
+
+Reachability ranks also control the finite games of \ref{ch:race} and the restricted loops of \ref{ch:loop}. Here we consider ranks without a finite bound and ask when an ordinal restriction can itself be expressed by unbounded SCL.
+
+\workedexample{A position of rank $\omega$}{Consider an arena with accepting terminal $v_0$ and vertices $v_i$ for positive integers $i$, each with a single edge to $v_{i-1}$. A further Falsifier vertex $u$ can choose any $v_i$. Every play from $u$ is finite, but play lengths are unbounded in the natural numbers. The minimum winning rank of $u$ is $\sup_{i<\omega}(i+1)=\omega$. Thus the same position is winning in the unbounded game and fails the strict rank cut at $\omega$. Figure~\ref{fig:reader:limit-rank} shows the construction. The question studied here asks for the least ordinal at which such bounded truth tests cease to be expressible in SCL itself.}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[mathfig]
+
+\node[orangevertex] (u) at (4,2.2) {$u$};\node[figlabel,anchor=west] at (4.45,2.2) {$r(u)=\omega$};
+\foreach \i in {0,...,4}{\node[vertex] (v\i) at (1.6*\i,0) {$v_{\i}$};\node[figlabel] at (1.6*\i,-.65) {$\i$};\draw[figochre,semithick,->] (u)--(v\i);}
+\foreach \i/\j in {1/0,2/1,3/2,4/3}{\draw[arrow] (v\i)--(v\j);}
+\node at (8,0) {$\cdots$};\draw[figochre,dashed,->] (u)--(7.7,.2);\draw[arrow,dashed] (7.7,0)--(v4);
+\node[figlabel,anchor=west] at (0,-1.25) {accepting terminal at $v_0$};
+
+\end{tikzpicture}
+\caption[Unbounded finite plays give a limit rank]{The Falsifier at $u$ can choose a chain of any finite length. Every chain ends at the accepting terminal $v_0$, but there is no finite bound on the number of moves. The rank recurrence therefore assigns $u$ rank $\omega$, with the convention that $v_0$ has rank zero. The dots stand for all higher finite chain positions.}\label{fig:reader:limit-rank}
+\end{figure}
+
+The ordinal-bounded variant of static computation logic (SCL) restricts the height of Verifier's winning strategies. Jaakkola asks for the least countable ordinal at which this variant ceases to be expressively contained in unbounded SCL~\cite[Chapter~5, Question~5, p.~149]{int:Jaakkola26}. We characterize this ordinal in terms of parameter-free reflection, not reflection with arbitrary set-theoretic parameters.
+
+Following~\cite[slides 13--14 and 29]{sup:bounded}, we define $\alpha\mathrm{SCL}$, for an ordinal $\alpha$, to be the semantic variant of SCL in which
+\[
+ \mathfrak A,s\models_\alpha\varphi
+ \quad\Longleftrightarrow\quad
+ \operatorname{rank}_{\mathrm{Verifier}}(\mathcal G_\infty(\mathfrak A,s,\varphi))<\alpha.
+\]
+Here $\mathcal G_\infty(\mathfrak A,s,\varphi)$ is the unbounded evaluation game of the ordinary Verifier-winning semantics of SCL, and the rank is taken over all its moves. The clock of the bounded variant BndSCL in~\cite[Definition~4.29]{int:Jaakkola26} counts claim-to-label jumps rather than individual moves. For each fixed formula $\varphi$, there is a finite bound $c_\varphi$ on the number of moves in a segment without such a jump, since each other move proceeds down the finite syntax tree (or terminates). Hence a uniform finite bound $n$ on jumps gives a uniform finite bound $c_\varphi(n+1)+n$ on moves, and a uniform finite bound on moves bounds the jumps. Consequently the two definitions of BndSCL agree at $\omega$. At arbitrary ordinals we use the rank definition from the slides, not an unspecified extension of the finite clock rules. Write $\alpha\mathrm{SCL}\leq\mathrm{SCL}$ if each formula with this bounded semantics has an equivalent formula with unbounded Verifier-winning semantics, over the same vocabulary and all structures and assignments. All second-order quantifiers below have full semantics. Work in ordinary set theory with choice.
+
+\paragraph{The constructible hierarchy.} For readers coming from model theory rather than set theory, recall that $L_0=\varnothing$, $L_{\beta+1}=\operatorname{Def}(L_\beta)$ (the subsets of $L_\beta$ first-order definable over $(L_\beta,\in)$ with parameters from $L_\beta$), and $L_\lambda=\bigcup_{\beta<\lambda}L_\beta$ at limits. The ordinals in $L_\lambda$ are exactly those below $\lambda$. Here an existential second-order sentence may quantify externally over relations on $L_\lambda$; these relations need not belong to $L_\lambda$ itself. Parameter-free means that the sentence has no designated set-theoretic parameters. Reflection in the following definition asks for a smaller stage at which a truth of this kind already holds.
+
+\begin{definition}
+A limit ordinal $\lambda>\omega$ is \emph{lightface $\Sigma^1_1$-reflecting} if, for every parameter-free existential second-order sentence $\vartheta$ in the language of set theory,
+\[
+ L_\lambda\models\vartheta\quad\Longrightarrow\quad
+ \exists\beta<\lambda\ (L_\beta\models\vartheta).
+\]
+Let $\sigma_{\mathrm{lf}}$ be the least such countable limit ordinal, whose existence also follows from the proof below.
+\end{definition}
+
+\begin{theorem}[The first separating ordinal]\label{ord:main}
+For an ordinal $\alpha$ let $\alpha\mathrm{SCL}$ be static computation logic in which Verifier's winning rank must be below $\alpha$, and let $\sigma_{\mathrm{lf}}$ be the least lightface $\Sigma^1_1$-reflecting ordinal (the least limit $\lambda>\omega$ such that every parameter-free existential second-order sentence true in $L_\lambda$ is true in some $L_\beta$, $\beta<\lambda$). Write $\alpha\mathrm{SCL}\leq\mathrm{SCL}$ if every $\alpha\mathrm{SCL}$ formula is equivalent to an SCL formula. The least countable ordinal $\alpha$ such that $\alpha\mathrm{SCL}\not\leq\mathrm{SCL}$ exists and is exactly $\sigma_{\mathrm{lf}}$. In particular,
+\[
+ \alpha<\sigma_{\mathrm{lf}}\ \Longrightarrow\ \alpha\mathrm{SCL}\leq\mathrm{SCL},
+ \qquad \sigma_{\mathrm{lf}}\mathrm{SCL}\not\leq\mathrm{SCL}.
+\]
+\end{theorem}
+
+\section{Reachability ranks and comparisons}
+
+We use the equivalence $\mathrm{SCL}\equiv\mathrm{LFP}_1$ from~\cite[Theorem~4.21, pp.~99--101]{int:Jaakkola26}, where $\mathrm{LFP}_1$ is generated by first-order formulas and positive first-order least fixed points, closed under conjunction, disjunction and first-order quantification. An evaluation arena for a fixed formula has finitely many syntactic control states and a fixed finite tuple of registers storing the current assignment. Its moves and accepting terminals are first-order definable. Negation changes the roles of the players; the roles can be recorded by the finite control. Draws, including infinite plays, are not wins for Verifier. Thus Verifier's objective is reachability of accepting terminals. We may replace all losing terminals by nonaccepting self-loops without affecting winning ranks. Nonterminal positions then have at least one successor. A fixed finite disjoint union of tuple sorts can be encoded by finite control tags.
+
+For a position $u$, write $r(u)=\operatorname{rank}_{\mathrm{Verifier}}(\mathcal G,u)$, using the notation of~\cite[Section~4.1.1]{int:Jaakkola26}, for the minimum rank of a winning strategy, or $\infty$ when there is no winning strategy. We use terminal rank zero. The alternative convention counting the root adds one to the tree height and leaves all infinite limit cut tests unchanged. The least fixed point of the reachability operator defines the winning region $W$. Write $A,V,F$ for accepting terminals, nonterminal Verifier positions and nonterminal Falsifier positions respectively, and $E$ for the edge relation. The rank recurrence (cf.~\cite[Proposition~4.3]{int:Jaakkola26}) is
+\[
+ r(u)=\begin{cases}
+ 0 & A(u),\\
+ \min_{E(u,u')}r(u')+1 & V(u),\\
+ \sup_{E(u,u')}(r(u')+1) & F(u),
+ \end{cases}
+\]
+where $\infty+1=\infty$ and a supremum containing $\infty$ is $\infty$. At a winning Verifier position a minimum is attained, and at a winning Falsifier position every successor is winning. The recurrences follow by decomposing strategy trees at their roots and choosing minimum-rank successor strategies. They also show that all ranks from zero up to any realized winning rank are realized somewhere in the arena: for a threshold $\gamma$, choose a position with least winning rank $\geq\gamma$. If its rank exceeds $\gamma$, every successor used by an optimal strategy has rank below $\gamma$, making the displayed recurrence at most $\gamma$, a contradiction.
+
+\begin{lemma}\label{ord:compare}
+For two positions in first-order definable arenas, the relations
+\[
+ L(u,v)\iff r(u)<\infty\text{ and }r(u)\leq r(v),\qquad
+ S(u,v)\iff r(u)<\infty\text{ and }r(u)<r(v)
+\]
+are definable by positive simultaneous least fixed points.
+\end{lemma}
+\begin{proof}
+Use the disjoint union of the arenas, and the following monotone equations:
+\begin{align*}
+ L(u,v)\iff{}& A(u)\\
+ &\lor(W(u)\land V(u)\land\exists u'(E(u,u')\land S(u',v)))\\
+ &\lor(W(u)\land F(u)\land\forall u'(E(u,u')\to S(u',v))),\\
+ S(u,v)\iff{}&W(u)\land\bigl[(V(v)\land\forall v'(E(v,v')\to L(u,v')))\\
+ &\hspace{35mm}\lor(F(v)\land\exists v'(E(v,v')\land L(u,v')))\bigr].
+\end{align*}
+The intended relations are a fixed point: for ordinals $a,b$, $a+1\leq b$ is equivalent to $a<b$, and $a<\sup_i(b_i+1)$ is equivalent to $a\leq b_i$ for some $i$. The nonwinning cases follow from the reachability recurrence; the guard $W$ ensures that no infinite rank is counted on the left. Hence the least fixed point is contained in the intended relations.
+
+For the reverse inclusion, induct on the ordinal $r(u)$. First establish all true $L(u,v)$ at this rank. If $A(u)$ this is immediate; otherwise the relevant successor ranks of $u$ are strictly smaller and the corresponding true $S$ facts are already in the least fixed point. Then establish all true $S(u,v)$ at the same rank using the $L$ facts just established. If $v$ is nonwinning, all its successors at a Verifier position, or at least one at a Falsifier position, are nonwinning, so these cases also satisfy the induction. This proves completeness.
+\end{proof}
+
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[mathfig]
+
+\node[vertex] (z1) at (0,0) {$u$};\node[vertex] (z2) at (1.4,0) {$v$};
+\node[bluevertex] (z3) at (.7,1.2) {$w$};\node[bluevertex] (z4) at (2.1,1.2) {$x$};
+\node[selected] (z5) at (1.4,2.4) {$y$};
+\draw[arrow] (z3)--(z1);\draw[arrow] (z3)--(z2);\draw[arrow] (z4)--(z2);\draw[arrow] (z5)--(z3);\draw[arrow] (z5)--(z4);
+\node[figlabel,anchor=east] at (-.5,0) {$0$};\node[figlabel,anchor=east] at (-.5,1.2) {$1$};\node[figlabel,anchor=east] at (-.5,2.4) {$2$};
+\draw[arrow] (3.0,1.2)--node[above,font=\scriptsize]{quotient}(4.5,1.2);
+\node[flow] (q0) at (6,0) {$[u]=[v]$};\node[flow] (q1) at (6,1.2) {$[w]=[x]$};\node[flow] (q2) at (6,2.4) {$[y]$};
+\draw[arrow] (q0)--(q1);\draw[arrow] (q1)--(q2);
+\node[figlabel,anchor=west] at (7.2,1.2) {ordered by rank};
+
+\end{tikzpicture}
+\caption[Quotient by game rank]{Finite illustration of the rank quotient. All nonterminal positions shown are Falsifier-controlled and the bottom vertices are accepting. Thus ranks are $0,1,2$. Equal ranks are identified; the strict order on classes below the initial position $y$ has order type $2$.}\label{fig:reader:rank-quotient}
+\end{figure}
+
+\section{Positive interpretations}
+\begin{lemma}\label{ord:interpret}
+A fixed finite-dimensional interpretation with positive least-fixed-point definitions of its domain, equality and relations, and of their respective complements, permits translation of SCL formulas on the interpreted structure into SCL on the original structure. The interpreted relations must be invariant under interpreted equality.
+\end{lemma}
+\begin{proof}
+Translate to $\mathrm{LFP}_1$ and put first-order parts into negation normal form, replacing both polarities of atoms by their supplied definitions. Relativize existential quantifiers by domain membership and universal quantifiers by the supplied definition of nonmembership. For example, a universal quantifier becomes $\forall\bar x(D^-(\bar x)\lor\theta^I(\bar x))$. Fixed-point variables are interpreted on tuples representing elements; restrict the defining operator to the domain. Invariance under the interpreted equality is preserved at every stage from the empty relation, so transfinite induction identifies the resulting fixed point with that on the quotient.
+
+All inserted fixed-point expressions occur positively. Introduce auxiliary relation variables for their definitions (including parameters as extra coordinates). Flatten nested positive fixed points by the least-fixed-point decomposition theorem: for monotone equations $X=f(X,Y)$ and $Y=g(X,Y)$, the least simultaneous solution is obtained by first taking the least $Y$ for each fixed $X$, then the least $X$ for the resulting operator, and finally the corresponding least $Y$. This follows by comparing with every simultaneous pre-fixed point. Applying this identity finitely many times yields a positive simultaneous system with first-order bodies. A fixed finite number of relation variables, arities and control states can be combined into one relation using tags coded by tuples of two distinct domain elements and padding registers to a common arity. Existentially choose the tag elements. On singleton structures, the truth of each fixed interpreted formula is a finite Boolean function of the atomic input diagram, hence first-order definable. Empty interpreted domains are treated separately by the chosen truth value on the empty structure. This yields an $\mathrm{LFP}_1$ formula and the cited equivalence gives SCL.
+\end{proof}
+
+In particular, for a definable well-order $I$ we can use an abstract comparison arena, all of whose positions are Falsifier-controlled: positions indexed by elements have edges to every smaller element, and a new root has edges to all elements. Empty successor sets are accepting terminals. The rank of the root is exactly $\operatorname{otp}(I)$ by transfinite induction. Such arenas may be interpreted using Lemma~\ref{ord:interpret}; their abstract ranks, rather than the ranks of the implementing SCL formulas, are used in Lemma~\ref{ord:compare}. Consequently equality and both strict comparisons of order types of finitely interpreted well-orders have positive definitions. This distinction prevents a syntactic overhead in the implementation from distorting ordinal arithmetic.
+
+\section{Reduction to ordinal cuts}
+
+Write $B_\alpha$ for the property of a well-order having order type $<\alpha$. Definability on non-empty well-orders is intended; whenever an empty initial segment is checked, use its known truth value ($\alpha>0$). Let
+\[
+ \delta=\min\{\alpha:B_\alpha\text{ is not SCL-definable on well-orders}\}.
+\]
+The countable ordinal $\delta$ exists: there are only countably many SCL sentences over the order vocabulary, but uncountably many distinct countable ordinal cuts. Finite cuts are first-order definable and $B_\omega$ is definable by well-foundedness of the reverse order, using the abstract reachability test above. If $B_\alpha$ is definable, then $B_{\alpha+1}$ is definable by checking $B_\alpha$ on every proper initial segment (including the empty one). Thus $\delta>\omega$ is a limit ordinal.
+
+\begin{lemma}\label{ord:cut}
+If $B_\alpha$ is SCL-definable, then $\alpha\mathrm{SCL}\leq\mathrm{SCL}$. Conversely, for infinite limit $\lambda$, if $\lambda\mathrm{SCL}\leq\mathrm{SCL}$ then $B_\lambda$ is SCL-definable.
+\end{lemma}
+\begin{proof}
+For the first implication, take any formula and its initial game position $v_0$ (including the free assignment in the parameters). Require $W(v_0)$. Interpret $D=\{u:S(u,v_0)\}$, identifying positions of equal rank. By the rank realization observation, the quotient ordered by $S$ has order type $r(v_0)$. Relative to $W(v_0)$ the complement of membership in $D$ is $L(v_0,u)$; equality on $D$ is $L(u,v)\land L(v,u)$ and inequality is $S(u,v)\lor S(v,u)$. The complement of strict order is reverse non-strict comparison. Lemma~\ref{ord:interpret} therefore applies to the definition of $B_\alpha$ on this quotient. Handle rank zero directly. The resulting formula tests exactly the bounded semantics.
+
+For the converse use the descending-chain sentence
+\[
+ \chi=\forall x\,L\forall y\bigl(\neg(y<x)\lor
+                 \exists x(x=y\land C_L)\bigr).
+\]
+On a well-order of type $\beta>0$, whenever the universal choice is strictly smaller, any winning strategy must return to the label with that smaller element as the value of $x$. Otherwise Verifier may win at the non-descent literal. Thus the abstract descent tree embeds as a tree of successive recursive visits in every winning strategy; its root has rank $\beta$. The strategy choosing the non-descent literal when possible and otherwise making the required update has at most a fixed finite number of game moves between visits or termination. More explicitly, for a visit at an element of index $\gamma$, transfinite induction bounds its rank by $k\cdot(\gamma+1)$ for some fixed finite $k$ exceeding the number of moves in a round: the supremum of the bounds at lower indices is at most $k\cdot\gamma$, and the finite overhead is absorbed by the final $k$. The initial universal choice and other fixed overhead give $\beta\leq r_\chi(\beta)\leq k\cdot\beta+d$ for some fixed finite $d$. For every infinite limit $\lambda$, finite left multiplication and finite addition preserve $\beta<\lambda$ (write $\beta=\omega\cdot\gamma+n$, $n<\omega$). Hence $r_\chi(\beta)<\lambda$ iff $\beta<\lambda$. A translation of bounded $\chi$ supplies the desired cut. The empty order is handled by convention.
+\end{proof}
+
+It follows that the least separating ordinal is exactly $\delta$: all smaller cuts are definable, whereas the cut at the infinite limit $\delta$ is not.
+
+\section{Ordinal arithmetic and finite histories}
+
+\begin{lemma}\label{ord:arithmetic}
+The collection of SCL-definable cuts is closed under ordinal addition and multiplication. Consequently $\delta$ is closed under both operations on smaller ordinals.
+\end{lemma}
+\begin{proof}
+For addition, if $b>0$, $\xi<a+b$ iff the order of type $\xi$ splits into consecutive intervals of types $i,j$ with $i\leq a$ and $j<b$. Indeed, if $\xi\leq a$ take $j=0$; otherwise use the initial segment of type $a$ and its tail. The reverse implication uses $i+j\leq a+j<a+b$. The two tests use $B_{a+1}$ and $B_b$ positively, and interval relativizations. Include splits at either endpoint. The case $b=0$ is immediate.
+
+For multiplication, take $a,b>0$. If $\xi<a$ or $\xi<b$ then $\xi<a\cdot b$. Otherwise both factors can be represented as initial segments (including the whole order). The required condition is equivalent to the existence of initial segments of types $i\leq a$ and $j\leq b$ with $\xi<i\cdot j$. The comparison uses the exact abstract descent arenas for the original order and for the lexicographic product of $j$ copies of the order of type $i$. All atomic conditions for these interpretations are first-order; the comparison is positive by Lemma~\ref{ord:compare}. Monotonicity of ordinal multiplication proves the reverse implication, and $i=a,j=b$ prove the forward one. Zero factors give the false cut.
+
+If $a,b<\delta$ and $a+b\geq\delta$, then $\delta=a+r$ for some $r\leq b$. If $a,b<\delta$ and $a\cdot b\geq\delta$, ordinal division by the nonzero ordinal $a$ gives $\delta=a\cdot q+r$ with $q\leq b$ and $r<a$. In both cases the closure of definable cuts contradicts the definition of $\delta$.
+\end{proof}
+
+\begin{lemma}\label{ord:coding}
+There is a property $C$ of well-orders such that both $C$ and its complement are SCL-definable on well-orders, $C$ holds on $\delta$, and on every order satisfying $C$ finite sequences of elements can be encoded and manipulated by a fixed finite number of registers with positively definable tests.
+\end{lemma}
+\begin{proof}
+Order pairs of ordinals first by maximum coordinate and then lexicographically within a block. For a pair $(x,y)$, let $p(x,y)$ be the order type of its predecessors in this ordering plus one. With $m=\max(x,y)$,
+\[
+ m<p(x,y)\leq(m+1)^3+1.
+\]
+The earlier blocks contain a chain of type $m$; there are at most $m+1$ blocks of type at most $(m+1)^2$. The pairing is injective because distinct positions in a well-order have distinct predecessor order types and ordinal successor is injective. For $x,y<\delta$, the upper bound lies below $\delta$ by Lemma~\ref{ord:arithmetic}.
+
+On an arbitrary input well-order, the equation $z=p(x,y)$ is a comparison of the initial segment below $z$ with the order consisting of the pair predecessors followed by a new greatest point. The domains and order relations of both interpreted orders are first-order definable, using a fixed number of tuple coordinates and a finite tag for the last point. Both equality and inequality of the types are positively definable by Lemma~\ref{ord:compare}. Hence the graph of pairing and its complement are available. Let $C$ assert infinitude and existence of a code for every pair. Infinitude on well-orders is non-well-foundedness of the reverse order, or equivalently that the order contains an initial segment with no greatest element and no nonzero limit element. The latter is a first-order assertion using the initial segment of type $\omega$ (allow the whole domain as the segment). Its complement is finiteness, already positively definable. Thus both polarities of $C$ can be expressed using both polarities of the pairing graph, and $C$ holds on $\delta$.
+
+Use the least element as the empty list and encode a non-empty list by $p(x,s)$, with head $x$ and tail $s$. For legitimate codes, decomposition exists, is unique and strictly decreases the tail. A finite-register program can append entries at the front and scan the list by repeated unpairing, using the pairing relation and its complement as tests. Lists of tagged records of fixed arities can be encoded by repeated pairing, using the finite initial elements as tags. All scans terminate since the codes descend in a well-order. At valid codes, existentially choosing the unique correct decomposition, with an explicit rejecting branch for an incorrect choice, implements the deterministic operation. Equivalently use its graph as the transition relation. These operations are finite-control positive reachability computations, expressible by Lemma~\ref{ord:interpret} and the winning-region least fixed point.
+\end{proof}
+
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[mathfig]
+
+\foreach \i in {0,...,3}{\foreach \j in {0,...,3}{\pgfmathtruncatemacro\m{max(\i,\j)}\ifcase\m\def\cl{sage!55}\or\def\cl{sage!25}\or\def\cl{figblue!16}\or\def\cl{figochre!15}\fi\fill[\cl] (.7*\i,.7*\j) rectangle ++(.7,.7);\draw[wire] (.7*\i,.7*\j) rectangle ++(.7,.7);\node[font=\scriptsize] at (.7*\i+.35,.7*\j+.35) {$(\i,\j)$};}}
+\foreach \i in {0,...,3}{\node[figlabel] at (.7*\i+.35,-.3) {\i};\node[figlabel] at (-.3,.7*\i+.35) {\i};}
+\node[anchor=west,font=\small] at (3.5,2.5) {Block 0: $(0,0)$};
+\node[anchor=west,font=\small] at (3.5,1.9) {Block 1: $(0,1),(1,0),(1,1)$};
+\node[anchor=west,font=\small] at (3.5,1.3) {Block 2: five pairs};
+\node[anchor=west,font=\small] at (3.5,.7) {Block 3: seven pairs};
+\node[anchor=west,font=\small] at (3.5,.02) {$p(x,y)=\operatorname{otp}(\text{earlier pairs})+1$};
+
+\end{tikzpicture}
+\caption[The ordinal pairing order]{The initial finite blocks of the ordinal pairing order. Pairs are sorted first by their maximum coordinate and then lexicographically. The ordinal code is strictly larger than either input, so repeated list decoding follows a strictly descending sequence.}\label{fig:reader:pairing}
+\end{figure}
+
+\section{Second-order simulation on countable orders}
+
+\begin{lemma}\label{ord:uso}
+For every existential second-order sentence $\Phi$ over pure orders there is an SCL sentence $G_\Phi$ which, on countably infinite well-orders satisfying $C$, holds exactly when $\Phi$ fails.
+\end{lemma}
+\begin{proof}
+Skolemize the first-order matrix of $\Phi$ and absorb the Skolem functions into the second-order prefix. The resulting satisfiability condition is
+\[
+ \exists\bar R\,\exists\bar f\,\forall\bar x\,\theta(\bar x),
+\]
+where $\theta$ is quantifier-free and functions are total. Consider the following reachability game. Verifier chooses a tuple of values for the universal variables. Falsifier supplies the relation truth values and function outputs needed to evaluate all terms and atoms of the fixed matrix, evaluating terms bottom-up. For every query, scan a history of records consisting of a symbol tag, input tuple and answer. If the query already appears, require the same answer; otherwise record the new answer. An inconsistent answer, an invalid truth-value tag, or a false matrix is accepting. If the matrix is true and all answers are consistent, return to the first step, preserving the history. No other state accepts.
+
+Every round has finitely many queries. The record lookups and list updates are precisely the terminating operations of Lemma~\ref{ord:coding}. The game uses a fixed finite tuple of registers, independent of the number of rounds, and finitely many control states; its transition tests have both polarities available. The winning region is a positive least fixed point, compiled into SCL by Lemma~\ref{ord:interpret}.
+
+If $\Phi$ holds, Falsifier answers using the satisfying expansion, ensuring that no accepting terminal is reached. If $\Phi$ fails, Verifier chooses tuples in an enumeration of all tuples from the countable input domain. This enumeration is a semantic strategy and need not be definable. An infinite play following the strategy without acceptance would give a coherent partial interpretation of every additional relation and function. Extend the partial interpretations arbitrarily to total interpretations. Every universal instance was evaluated, and all its queried values remain unchanged under extension, so every instance of the matrix is true. This contradicts failure of $\Phi$. Each round terminates, so all plays following the strategy reach acceptance. This proves the equivalence.
+\end{proof}
+
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[mathfig]
+
+\node[flow] (a) at (0,1.5) {choose instance};\node[flow] (b) at (3.35,1.5) {query expansion};\node[flow] (c) at (6.7,1.5) {check history};
+\draw[arrow] (a)--(b);\draw[arrow] (b)--(c);
+\node[flow,draw=figochre,fill=figochre!10] (bad) at (6.7,0) {contradiction};\draw[->,figochre,thick] (c)--node[right,font=\scriptsize]{inconsistent} (bad);
+\node[flow,draw=figblue,fill=figblue!8] (good) at (3.35,0) {store answers};\draw[->,figblue,thick] (c.south west)--(good.north east);\draw[arrow] (good.west)--(0,0)--(a.south);
+\node[figlabel] at (3.4,-.7) {a finite list of records is carried between rounds};
+
+\end{tikzpicture}
+\caption[The finite-history verification game]{The verification game for the complement of an existential second-order sentence. A false instance or inconsistent answer ends play with a Verifier win. Otherwise the history grows by finitely many records and another instance can be chosen. On a countable domain, an enumeration strategy ensures that an infinite consistent play would define a satisfying expansion.}\label{fig:reader:history}
+\end{figure}
+
+\section{Reflection and the exact threshold}
+
+We use the following external result: Aguilera and Pakhomov~\cite[Lemma 23]{ordinal:AP} give, for each existential second-order sentence $\vartheta$ in the language of set theory, an effectively obtained first-order formula $\vartheta^*(X)$ over an order and a ternary predicate such that for every countable ordinal $\beta$,
+\[
+ (\beta,<)\models\exists X\,\vartheta^*(X)
+ \quad\Longleftrightarrow\quad
+ \beta\text{ is a limit ordinal and } L_\beta\models\vartheta.
+\]
+This is the only constructibility coding theorem needed here. We invoke the published result rather than reconstruct its proof.
+
+\begin{lemma}\label{ord:reflectupper}
+If $\lambda>\omega$ is a countable limit ordinal with lightface $\Sigma^1_1$-reflection, then $B_\lambda$ is not SCL-definable.
+\end{lemma}
+\begin{proof}
+Suppose $\theta$ defines $B_\lambda$. Failure of Verifier-winning satisfaction of $\theta$ has an existential second-order certificate: a set of positions containing the initial position, avoiding accepting terminals, closed under all Verifier moves and admitting a successor within the set at each nonterminal Falsifier position. Such a certificate is a survival strategy region. Conversely the complement of the reachability least fixed point satisfies these conditions, so the certificate is exact. Losing dead ends can either be permitted explicitly or replaced by self-loops.
+
+Over $L_\lambda$, interpret the order of type $\lambda$ as its ordinals with membership order. The finite control states of the evaluation game can be handled by separate second-order predicates on tuples of ordinals; no set of all positions inside $L_\lambda$ is required. With full second-order semantics, the certificate translates into a parameter-free existential second-order sentence of set theory using the first-order ordinal predicate and relativized quantifiers. Include that the ordinal domain is non-empty. The sentence holds at $L_\lambda$, since $\theta$ fails at $\lambda$. Reflection gives $\beta<\lambda$ with the same certificate over the order of type $\beta$. This contradicts the definition of $B_\lambda$.
+\end{proof}
+
+\begin{lemma}\label{ord:reflectlower}
+The least undefinable cut $\delta$ is lightface $\Sigma^1_1$-reflecting.
+\end{lemma}
+\begin{proof}
+If not, some parameter-free $\Sigma^1_1$ sentence $\vartheta$ holds in $L_\delta$ but in no $L_\beta$ for $\beta<\delta$. Since $\delta$ is a countable limit, the external coding theorem yields an existential second-order sentence $\Phi$ over orders that holds at $\delta$ and at no smaller countable order. By Lemma~\ref{ord:coding}, $C$ holds at $\delta$; by Lemma~\ref{ord:uso} the SCL sentence $G_\Phi$ holds exactly when $\Phi$ fails on countably infinite orders satisfying $C$.
+
+Construct a sentence that checks, on every initial segment including the entire order, the disjunction $C^-\lor G_\Phi$, where $C^-$ is the separately supplied positive definition of coding failure. This universal initial-segment relativization is a positive interpretation; the empty segment satisfies $C^-$. On an order of type $\xi<\delta$, all segments are countable, and those satisfying $C$ satisfy $G_\Phi$ by the choice of $\Phi$. On an order of type $\xi\geq\delta$, the segment of type $\delta$ falsifies the disjunction. This remains true for uncountable $\xi$, because only the countable segment at $\delta$ is used for rejection. The sentence thus defines $B_\delta$, a contradiction.
+\end{proof}
+
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[mathfig]
+\draw[figgray,dashed] (5.4,-.85)--(5.4,2.1);
+\node[figlabel,anchor=south] at (5.4,2.1) {cut $\delta$};
+\foreach \yy/\end/\lab in {1.55/3.5/{\xi<\delta},.45/5.4/{\xi=\delta},-.65/8.2/{\xi>\delta}}{
+ \draw[ink,semithick] (0,\yy)--(\end,\yy);
+ \draw[ink,semithick] (0,\yy-.12)--(0,\yy+.12);
+ \node[figlabel,anchor=east] at (-.2,\yy) {$\lab$};
+ \node[figlabel,anchor=west] at (\end+.08,\yy+.12) {$\xi$};
+}
+\draw[figblue,line width=2.3pt] (0,1.55)--(3.5,1.55);
+\node[figlabel,text=figblue,anchor=west] at (3.85,1.55) {all segments pass};
+\foreach \yy in {.45,-.65}{\draw[figblue,line width=2.3pt] (0,\yy)--(5.3,\yy);\fill[figochre] (5.4,\yy) circle (.10);}
+\node[figlabel,text=figochre,anchor=west] at (5.75,.45) {whole order fails};
+\node[figlabel,text=figochre,anchor=west] at (5.75,-1.0) {proper segment fails};
+\end{tikzpicture}
+\caption[Recognizing a cut by testing initial segments]{The contradiction in Lemma~\ref{ord:reflectlower}: if a second-order sentence first held at $\delta$, the SCL test constructed in the proof would pass on every segment of an order shorter than $\delta$. An order of type $\delta$ or greater has a segment of type $\delta$ on which the test fails. Horizontal position indicates ordinal length and is not to scale.}\label{fig:reader:reflection-cut}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{ord:main}]
+By Lemma~\ref{ord:cut}, the first separating ordinal is $\delta$. Lemma~\ref{ord:reflectlower} proves that $\delta$ itself is countable, above $\omega$, a limit and reflecting, so $\sigma_{\mathrm{lf}}$ exists and $\sigma_{\mathrm{lf}}\leq\delta$. Lemma~\ref{ord:reflectupper} gives the reverse inequality. Therefore $\delta=\sigma_{\mathrm{lf}}$ as claimed.
+\end{proof}
+
+\section{Scope and related work}
+The argument uses the published SCL--$\mathrm{LFP}_1$ equivalence and the constructibility coding theorem as external inputs. The argument avoids changing the terminal set of the game whose rank is being measured. The separate comparison arena ensures exact ordinal comparisons; the finite overhead of an actual SCL sentence enters only at infinite limit thresholds, where it is absorbed. Both polarities of interpreted tests are supplied explicitly. No use is made of classical negation of an arbitrary SCL formula.
+
+The rank comparisons are related to Moschovakis's stage comparison theorem~\cite{audit:Mosch74}. The finite-history simulation belongs to the tradition of abstract Kleene theorems and inductive definability over countable structures with coding power~\cite{audit:BGM71,audit:Kozen04,audit:Mosch74}. The contribution claimed here is the SCL-specific ordinal-cut reduction and the resulting reflection characterization, not the invention of these classical techniques.
+
+The proof is for the first separating ordinal; it does not characterize the entire reducibility spectrum or identify the lightface reflection ordinal with the least reflecting ordinal with arbitrary parameters.

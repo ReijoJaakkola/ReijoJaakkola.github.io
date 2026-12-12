@@ -1,0 +1,714 @@
+% title: Craig interpolation in the uniform one-dimensional guarded fragment
+% topic: Model theory and interpolation
+\label{ch:int}
+\summary{Craig interpolants for the uniform one-dimensional guarded fragment have doubly exponential size, exponential quantifier rank and, for bounded arity, exponential DAG-size, and lower bounds of the same exponential height hold. For unbounded arity, the DAG-size question is tied to open problems in circuit complexity.}
+
+\workedexample{A separator using only shared vocabulary}{Let $P,Q,S$ be unary predicates and consider $\varphi=\exists x(P(x)\land Q(x))$ and $\psi=\exists x(Q(x)\lor S(x))$. Then $\chi=\exists x\,Q(x)$ is an interpolant: it forgets the private $P$ and does not introduce the private $S$. This elementary example is already in the uniform one-dimensional guarded setting (with the allowed singleton quantifiers). The quantitative problem is not whether some first-order separator exists, but how long a separator in the fragment must be. A directed acyclic graph (DAG) may reuse a subformula that a syntax tree must write repeatedly.}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[mathfig]
+
+\node[figlabel] at (1.8,2.95) {syntax tree};\node[figlabel] at (7.4,2.95) {shared DAG};
+\foreach \off/\id in {0/t,5.6/d}{
+\node[vertex] (\id r) at (\off+1.8,2.3) {$\lor$};
+\node[vertex] (\id a) at (\off+.65,1.25) {$\land$};\node[vertex] (\id b) at (\off+2.95,1.25) {$\land$};
+\draw[arrow] (\id r)--(\id a);\draw[arrow] (\id r)--(\id b);
+\node[vertex] (\id p) at (\off+0,0) {$P$};\node[vertex] (\id q) at (\off+3.6,0) {$Q$};
+\draw[arrow] (\id a)--(\id p);\draw[arrow] (\id b)--(\id q);
+}
+\node[bluevertex] (t1) at (1.2,0) {$\theta$};\node[bluevertex] (t2) at (2.4,0) {$\theta$};\draw[arrow] (ta)--(t1);\draw[arrow] (tb)--(t2);
+\node[bluevertex] (d1) at (7.4,0) {$\theta$};\draw[arrow] (da)--(d1);\draw[arrow] (db)--(d1);
+\draw[figgray,dashed] (4.6,-.35)--(4.6,2.8);
+
+\end{tikzpicture}
+\caption[Formula trees and shared subformulas]{For the schematic expression $(P\land\theta)\lor(Q\land\theta)$, ordinary syntax copies the subtree for $\theta$ twice. A directed acyclic representation stores it once and uses two incoming edges. The formula is the same; only the size of its representation differs, and the DAG-size bounds below measure the shared representation.}\label{fig:reader:dag-sharing}
+\end{figure}
+
+The uniform one-dimensional guarded fragment $\bkintUGF$ of first-order logic has the Craig interpolation property, but how difficult is it to construct interpolants? We give an algorithm that repeatedly eliminates pairs of 1-types and constructs a formula separating each eliminated pair. For input sentences of combined size $n$, ordinary interpolants can be constructed in doubly exponential time, $2^{2^{n^{O(1)}}}$, and a matching lower bound on ordinary formula size holds already for the two-variable guarded fragment. If all relation arities are bounded, representing the interpolant as a directed acyclic graph (DAG) reduces the construction time and the worst-case output size to singly exponential, $2^{n^{O(1)}}$. If only the common vocabulary has bounded arity, the same singly exponential DAG-size bound holds, although our construction may still take doubly exponential time. We also establish a tight singly exponential bound on quantifier rank and relate the remaining DAG-size problem for unbounded arity to propositional interpolation and circuit separators for disjoint NP languages.
+
+
+\section{Introduction}
+The Craig interpolation property (CIP) guarantees the existence of interpolants but does not, by itself, bound the complexity of constructing them. We study the latter problem for the uniform one-dimensional guarded fragment $\bkintUGF$ of first-order logic. Given an entailment between sentences
+\[
+ \varphi\in\bkintUGF[\sigma],\qquad \psi\in\bkintUGF[\tau],\qquad
+ \varphi\models\psi,
+\]
+we wish to construct a sentence $\vartheta\in\bkintUGF[\sigma\cap\tau]$ such that $\varphi\models\vartheta\models\psi$. Two questions arise: how much time is required to construct $\vartheta$, and how large must $\vartheta$ be?
+
+Recall that the guarded fragment $\bkintGF$ generalizes modal logic: quantification is restricted to tuples whose variables occur together in an atomic guard. The fragment $\bkintUGF$ imposes two further syntactic restrictions. \emph{One-dimensionality} means that each maximal block of consecutive quantifiers of the same kind leaves at most one variable free. \emph{Uniformity} means, informally, that at the Boolean level of a guarded matrix, relational atoms involving more than one variable must use all guard variables; formulas with at most one free variable and equalities can be mixed freely with these atoms. For example, $\exists y\exists z(R(x,y,z)\land S(z,y,x)\land P(y))$ satisfies both restrictions, whereas replacing $S(z,y,x)$ by a binary atom $T(x,y)$ violates uniformity. A precise definition is given in Section~\ref{int:sec:prelim}.
+
+Although $\bkintGF$ does not have CIP, its two-variable fragment $\bkintGF^2$ does \cite{int:HooglandMarx}. The fragment $\bkintUGF$ is a natural polyadic generalization of $\bkintGF^2$ and also has CIP \cite{int:Jaakkola22,int:Jaakkola26}. The existing proof uses bisimulations and amalgamation; the computational complexity of constructing interpolants was left open in \cite[Section~1.1]{int:Jaakkola26}. Deciding whether an interpolant exists is simply the entailment problem, which is co\bkintNExp-complete by the \bkintNExp-completeness of satisfiability \cite{int:Kieronski}.
+
+Throughout, $n$ denotes the combined ordinary size of the input sentences unless specified otherwise. A singly exponential upper bound means $2^{n^{O(1)}}$; a doubly exponential upper bound means $2^{2^{n^{O(1)}}}$. We call such bounds optimal at the level of exponential towers if matching lower bounds of the forms $2^{n^{\Omega(1)}}$ and $2^{2^{n^{\Omega(1)}}}$, respectively, hold.
+
+It is important to distinguish two ways of representing the output. In the ordinary syntax tree of a formula, every occurrence of a subformula is written out separately. In a directed acyclic graph (DAG), different occurrences of the same subformula can share a single representation. For example, let
+\begin{align*}
+ d_0(x)&:=Q(x),\\
+ d_{j+1}(x)&:=\exists y(R(x,y)\land d_j(y))
+              \lor\exists y(S(x,y)\land d_j(y)).
+\end{align*}
+The formula $d_j(x)$ says that some path of length $j$, using edges from either $R$ or $S$, leads from $x$ to an element satisfying $Q$. The resulting syntax tree has exponential size in $j$, whereas its DAG has size $O(j+1)$: at each stage it suffices to store the preceding formula in its two free-variable variants and refer to the same variant twice. Our lower bound will use this very path property, with $j$ exponential in the size of the input sentences.
+
+For interpolants, the choice of representation changes the worst-case bound by an entire exponential, even for $\bkintGF^2$. Table~\ref{int:tab:results} summarizes the size bounds. We obtain matching construction-time bounds for ordinary formulas and, under bounded arity or bounded numbers of variables in guards, for DAG representations. The bounded-common-arity result alone is a bound on output size, not on running time. For the lower bounds we count each relation symbol as one symbol; the number of exponentials is unchanged under a standard binary encoding of symbol names.
+
+\begin{table}[ht]
+\centering\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\rowcolor{tablehead} \textbf{Restriction} & \textbf{Ordinary size} & \textbf{DAG-size}\\
+\midrule
+$\bkintGF^2$ & Double (\ref{int:thm:ordinaryupper}, \ref{int:thm:lower}) &
+ Single (\ref{int:cor:width}, \ref{int:thm:lower}) \\
+Bounded arity & Double (\ref{int:thm:ordinaryupper}, \ref{int:thm:lower}) &
+ Single (\ref{int:thm:bounded}, \ref{int:thm:lower}) \\
+Bounded common arity & Double (\ref{int:thm:ordinaryupper}, \ref{int:thm:lower}) &
+ Single (\ref{int:thm:common}, \ref{int:thm:lower}) \\
+Unrestricted arity & Double (\ref{int:thm:ordinaryupper}, \ref{int:thm:lower}) &
+ \shortstack[l]{Single lower bound (\ref{int:thm:lower})\\Double upper bound (\ref{int:thm:ordinaryupper})} \\
+\bottomrule
+\end{tabular}
+\caption{Worst-case interpolant size (numbers refer to results). \emph{Single} and \emph{double} denote matching singly and doubly exponential bounds at the level of exponential towers. The bounded-arity rows refer to fixed bounds of at least two. The unrestricted DAG-size bound is open.}\label{int:tab:results}
+\end{table}
+
+\paragraph{The algorithm.}
+We study whether the two sentences $\varphi$ and $\neg\psi$ can hold in a single structure. Because quantification leaves at most one free variable, we can concentrate on information about individual elements. A \emph{1-type} records which atomic predicates on one element hold, including diagonal atoms such as $R(x,x)$. There are only exponentially many such types in the input vocabulary.
+
+After introducing auxiliary unary predicates, we begin with all pairs of 1-types from the two sides that agree on the common vocabulary. A pair stands for two possible descriptions of the same element in a joint model. We repeatedly delete pairs for which some local witness requirement cannot be met using the remaining pairs. Each deletion yields a formula in the common vocabulary which holds at elements of one type and fails at elements of the other. If a required existential constraint has no surviving type, we combine these formulas to obtain the interpolant.
+
+Uniformity ensures that a local witness can be described using only information about its individual elements and relational atoms involving the entire witness tuple. We call such a description a table. Witnesses can therefore be attached to one another along individual elements without introducing conflicting information. In a bounded-arity vocabulary the number of relevant tables is singly exponential. Sharing the separating formulas, rather than copying them at each elimination, then gives the claimed DAG-size bound.
+
+\paragraph{The lower bound.}
+We use two disjoint copies of a binary tree of exponential depth. Two unary predicates mark a root and a leaf. In one structure the marks lie in different copies; in the other they lie in the same copy. The two structures have the same unmarked tree geometry and both have a marked root and a marked leaf; simply testing for the existence of either mark does not distinguish them. The key step is to show that if a local test cannot see both marks, then its starting point can be matched with a starting point in the other structure: stay in the same copy if the root mark is invisible, and swap copies if the leaf mark is invisible. A distinguishing formula thus needs to inspect the connection between the marks. Since the leaf can lie at doubly exponentially many different addresses, we obtain the ordinary-size lower bound.
+
+Section~\ref{int:sec:prelim} gives the definitions and normal form. Sections~\ref{int:sec:upper} and~\ref{int:sec:bounds} develop and analyze the algorithm, Section~\ref{int:sec:lower} gives the lower bounds, and Section~\ref{int:sec:circuits} considers unbounded arity.
+
+\section{Preliminaries}\label{int:sec:prelim}
+\subsection{Notation and syntax}
+We work with finite relational vocabularies, without constants, function symbols or nullary relations. Equality is available, and structures have non-empty domains. As usual, we use Fraktur letters $\bkintA,\bkintB,\ldots$ for structures and the corresponding Roman letters $A,B,\ldots$ for their domains. We write $\bar a=(a_1,\ldots,a_k)$ for a tuple and occasionally identify it with the set of its entries. We write $\bkintA\restriction\sigma$ for the reduct of $\bkintA$ to $\sigma$, $\bkintsig(\varphi)$ for the vocabulary of $\varphi$, and $\bkintFree(\varphi)$ for its set of free variables.
+
+The formulas of $\bkintGF[\sigma]$ are generated by the grammar
+\[
+ \varphi ::= \alpha\mid \neg\varphi\mid(\varphi\land\varphi)
+               \mid\exists\bar y(\alpha\land\varphi),
+\]
+where $\alpha$ is atomic and, in the last clause, $\bkintFree(\varphi)\subseteq\bkintFree(\alpha)$. We delete vacuous quantifiers, so every variable bound in a guarded block occurs in its guard. Universal guarded quantification is an abbreviation. For a formula $\theta$ with $\bkintFree(\theta)\subseteq\{x\}$, we write $\bkintE x.\,\theta$ for $\exists x(x=x\land\theta)$, and use ordinary unary quantification with equality guards implicitly where convenient.
+
+\begin{definition}[The fragment $\bkintUGF$]\label{int:def:ugf}
+A formula is \emph{one-dimensional} if each guarded quantifier block leaves at most one variable free. Blocks are understood in the guarded grammar above (with universal guarded blocks written by duality), not as independently rebracketed strings of ordinary quantifiers. Let $X$ be a set of variables. An $X$-atom is a relational atom whose set of variables is exactly $X$. A \emph{relative $X$-atom} is a formula with at most one free variable, an equality atom, an $X$-atom, or a formula of the form $\exists\bar y\,\eta$ with $\bar y$ non-empty and precisely $X$ as its set of free variables. A formula is \emph{uniform} if every subformula $\theta$ is a Boolean combination of relative $\bkintFree(\theta)$-atoms.
+
+The fragment $\bkintUGF$ consists of formulas of $\bkintGF$ that are both uniform and one-dimensional.
+\end{definition}
+
+For example, with ternary relation symbols $R,S$ and unary $P$,
+\[
+ \exists y\exists z(R(x,y,z)\land S(z,y,x)\land P(y)\land x\ne z)
+\]
+belongs to $\bkintUGF$. A formula $\exists y\exists z(R(x,y,z)\land T(x,y))$, where $T$ is binary, is one-dimensional and guarded but not uniform: $T(x,y)$ uses a proper two-element subset of the three guard variables. Conversely, $\exists z(R(x,y,z)\land P(z))$ is guarded and uniform but not one-dimensional, since it leaves both $x$ and $y$ free.
+
+For a sentence $\varphi$, we let $|\varphi|$ be its ordinary size, measured as the number of symbols in its syntax tree, and $\bkintdaglen{\varphi}$ its DAG-size, counting the nodes and the size of their labels in a DAG representing the syntax tree. In particular, quantifier lists and argument lists are charged their length. We use binary Boolean connectives. The number of symbols in the unfolding of a DAG of size $s$ is at most $2^{O(s)}$. Sharing a subformula is not the introduction of a new relation symbol: the DAG is simply a representation of a formula in the original vocabulary.
+
+A sentence $\vartheta$ is an \emph{interpolant} for $\varphi\models\psi$ if
+\[
+ \bkintsig(\vartheta)\subseteq\bkintsig(\varphi)\cap\bkintsig(\psi),
+ \qquad \varphi\models\vartheta\models\psi.
+\]
+Unless explicitly stated otherwise, all interpolants considered below are sentences of $\bkintUGF$.
+
+\subsection{Types and tables}
+We follow the terminology of \cite[Definitions~2.7 and~2.9]{int:Jaakkola26}.
+
+\begin{definition}\label{int:def:table}
+Let $\sigma$ be a vocabulary. An $X$-literal over $\sigma$ is an $X$-atom or its negation. A \emph{1-type} $\pi$ over $\sigma$ is a maximal satisfiable set of $\{x\}$-literals over $\sigma$. We identify $\pi$ with the conjunction of its literals. For $k\geq 2$, a \emph{$k$-table} over $\sigma$ is a tuple
+\[\langle\rho,\pi_1,\ldots,\pi_k\rangle,\]
+where each $\pi_j$ is a 1-type over $\sigma$ and $\rho$ is a maximal set of $\{x_1,\ldots,x_k\}$-literals over $\sigma$ satisfiable with its $k$ positions distinct. A singleton table is just a 1-type.
+\end{definition}
+
+We call the set of distinct entries of a relational tuple its \emph{support}; the support of an assignment is the set of its values. The support of a $k$-table consists of its $k$ distinct positions. A \emph{full-support literal} of a nonsingleton table is one of the literals in $\rho$: its relational atom uses every position. A \emph{diagonal literal} is a literal whose atom has only one distinct variable, for example $R(x,x,x)$ or its negation. The diagonal literals at position $j$ are given by $\pi_j$. We identify a table with the conjunction of $\rho$ and the formulas $\pi_j(x_j)$. Restriction of a type or table to a sub-vocabulary retains only the literals over that sub-vocabulary.
+
+For an element $a\in A$, write $\bkinttp^\sigma_\bkintA[a]$ for the 1-type realized by $a$ in $\bkintA$. For distinct $a_1,\ldots,a_k\in A$, write $\bkinttp^\sigma_\bkintA[a_1,\ldots,a_k]$ for the table realized by this ordered tuple. A table records no information about relation tuples with proper nonsingleton support. The following observation explains why we do not need that information.
+
+\begin{lemma}[Locality of guarded matrices]\label{int:lem:locality}
+Let $\exists\bar y(\alpha\land\eta)$ be a guarded block of a $\bkintUGF$-formula. The matrix $\alpha\land\eta$ is a Boolean combination of full-variable relational atoms (atoms using all the variables of $\alpha$), equality atoms and formulas with at most one free variable. If $\eta$ is quantifier-free, the truth of the matrix under an assignment is determined by the table on the distinct elements of its support and by which variables are assigned to which positions of that table.
+\end{lemma}
+\begin{proof}
+Uniformity applies to the entire matrix, whose free variables are exactly the variables of the guard. The quantified relative atoms at this Boolean level are guarded blocks; one-dimensionality ensures that they have at most one free variable. This proves the first assertion. For a quantifier-free matrix, a relational atom is either diagonal or uses all guard variables. Under an assignment onto the support, a full-variable atom has full support, even when some variables are identified. Its truth value is therefore recorded in the table, as are the diagonal atoms; equality is determined by the assignment. Boolean connectives preserve this dependence.
+\end{proof}
+
+\begin{definition}\label{int:def:live}
+A set $X\subseteq A$ is \emph{uniformly $\sigma$-live} if it is a singleton or there is a relation symbol $R\in\sigma$ and a tuple $\bar a\in R^\bkintA$ whose support is exactly $X$. A nonsingleton table is uniformly $\sigma$-live if its full-support component contains a positive literal over $\sigma$.
+\end{definition}
+
+\begin{lemma}\label{int:lem:live}
+If an assignment with nonsingleton support satisfies a guard over $\sigma$, then its support is uniformly $\sigma$-live. Consequently, a nonsingleton table with every full-support atom false satisfies every quantifier-free universal guarded constraint under every surjection onto its positions.
+\end{lemma}
+\begin{proof}
+A relational guard contains every variable, and its tuple has exactly the support of the assignment. An equality guard can be true only on a singleton support. Thus no guard is true on a nonsingleton support with all full-support atoms false, so each guarded implication is true.
+\end{proof}
+
+\subsection{Scott normal form}\label{int:subsec:nf}
+We will use the following special case of the Scott normal form of \cite[Section~2.7]{int:Jaakkola26}. The simplification is due to one-dimensionality. A sentence of $\bkintUGF$ is in Scott normal form if it is of the form
+\begin{align}
+ &\bigwedge_{t\in T}\exists z\,\lambda_t(z) \label{int:eq:exist}\\
+ &\land\bigwedge_{i\in I}\forall x\bigl(\alpha_i(x)\to
+   \exists\bar y(\beta_i(x,\bar y)\land\psi_i(x,\bar y))\bigr) \label{int:eq:chase}\\
+ &\land\bigwedge_{j\in J}\forall\bar x\bigl(\gamma_j(\bar x)\to\chi_j(\bar x)\bigr),\label{int:eq:univ}
+\end{align}
+where $\alpha_i,\beta_i,\gamma_j$ are atomic, all the displayed matrices are quantifier-free and uniform, and the guards contain all the variables of the corresponding block. An existential sentence in \eqref{int:eq:exist} is guarded by $z=z$. We call the conjuncts in \eqref{int:eq:exist}, \eqref{int:eq:chase} and \eqref{int:eq:univ} existential, chase and universal constraints, respectively. We always include the existential constraint $\exists z(z=z)$.
+
+\begin{lemma}[Normal form]\label{int:lem:nf}
+Given a sentence $\varphi\in\bkintUGF[\sigma]$ of size $n$, one can construct, in exponential time, a family $\mathcal N_\varphi$ of at most $2^{n^{O(1)}}$ sentences in Scott normal form, each of size $n^{O(1)}$, over extensions of $\sigma$ by fresh unary relation symbols, such that the following hold.
+\begin{enumerate}[label=(\roman*)]
+\item Every model of $\varphi$ has an expansion satisfying some member of $\mathcal N_\varphi$.
+\item The $\sigma$-reduct of every model of any member of $\mathcal N_\varphi$ satisfies $\varphi$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+First, rewrite a closed guarded existential block as $\bkintE x.\,\eta(x)$, by retaining one of the quantified variables as the free variable of $\eta$. For instance, the sentence $\exists x\exists\bar y(\alpha(x,\bar y)\land\zeta(x,\bar y))$ becomes
+\[\bkintE x.\,\bigl(\exists\bar y(\alpha(x,\bar y)\land\zeta(x,\bar y))\bigr).\]
+When $\bar y$ is empty, the formula following $\bkintE x.$ is just the matrix. This transformation can be performed on all closed blocks with polynomial cost.
+
+Guess the truth values of the closed quantified subformulas. Process guarded blocks from the innermost to the outermost, replacing closed blocks by their guessed truth constants and one-free-variable existential blocks by fresh unary relation symbols. If $P_\eta(x)$ replaces $\eta(x)=\exists\bar y(\alpha\land\zeta)$, add the defining constraints
+\begin{align*}
+ &\forall x\bigl(P_\eta(x)\to\exists\bar y(\alpha\land\zeta')\bigr),\\
+ &\forall x\forall\bar y\bigl(\alpha\to(\zeta'\to P_\eta(x))\bigr),
+\end{align*}
+where $\zeta'$ is obtained by the earlier replacements and is quantifier-free. These are a chase constraint and a universal constraint, both in $\bkintUGF$. If $\bkintE x.\,\eta(x)$ is replaced by true, add $\exists x\,\eta'(x)$; if it is replaced by false, add $\forall x(x=x\to\neg\eta'(x))$. Here $\eta'$ is the quantifier-free formula after replacement. Keep only guesses for which the resulting Boolean combination of truth constants representing the original sentence evaluates to true. Truth constants are used as syntactic abbreviations: in a matrix they can be replaced by a reflexive equality on a guard variable or its negation, and at sentence level by $\exists x(x=x)$ or its negation.
+
+For each guess, the resulting conjunction has polynomial size. In any model of $\varphi$, interpret the fresh predicates according to the truth of the subformulas they replace and choose the corresponding truth values for closed subformulas. This proves (i). Conversely, induction on the original subformulas, using the defining constraints and the existential or universal constraints for closed subformulas, proves (ii). Finally, there are at most exponentially many guesses since the number of subformulas is polynomial.\end{proof}
+
+We apply Lemma~\ref{int:lem:nf} separately to $\varphi$ and $\neg\psi$, always choosing fresh predicates disjoint from both input vocabularies and from the predicates introduced on the other side. Thus the common vocabulary of any pair of Scott normal form sentences is exactly the original common vocabulary (we may retain unused relation symbols in the respective vocabularies).
+
+\section{Constructing interpolants by type elimination}\label{int:sec:upper}
+
+Fix two sentences $\varphi_L\in\bkintUGF[\sigma_L]$ and $\varphi_R\in\bkintUGF[\sigma_R]$ in Scott normal form. We refer to them as the left and right sentences, respectively, and put $\sigma_0=\sigma_L\cap\sigma_R$. If $\varphi_L\land\varphi_R$ is unsatisfiable, our goal is to construct an interpolant $\vartheta\in\bkintUGF[\sigma_0]$ for $\varphi_L\models\neg\varphi_R$. We return to the original input $\varphi\models\psi$ at the end of the section.
+
+\paragraph{Overview.}
+A set $Z$ of pairs of 1-types represents the possibilities that have not yet been ruled out for a joint model: a pair $(\pi,\pi')$ survives as long as $\pi$ and $\pi'$ might still be the $\sigma_L$- and $\sigma_R$-parts of the type of one element in such a model. Call $\pi'$ a \emph{partner} of $\pi$ in $Z$, and vice versa, if $(\pi,\pi')\in Z$. Initially we include all pairs that agree on the common vocabulary and satisfy the universal constraints on singletons. We delete a pair if a requirement on either side cannot be witnessed using the current pairs. At the fixed point, either there is a joint model, or some existential requirement has lost all its possible witnesses. With each deletion we record a formula over $\sigma_0$ distinguishing elements of the two types. From these formulas we construct the interpolant when the test fails.
+
+\subsection{Admissibility and witnesses}
+Each table over $\sigma_L$ will be called a left table, and each table over $\sigma_R$ a right table. The first position of a witness table is reserved for the element at which the chase constraint is active; it is the distinguished position.
+
+\begin{definition}\label{int:def:admissible}
+A table over $\sigma_L$ is \emph{admissible} for $\varphi_L$ if no universal constraint of $\varphi_L$ is violated by any assignment of its variables onto the distinct positions of the table. This includes singleton tables, which are just 1-types. Define admissibility for $\varphi_R$ analogously.
+
+A chase constraint $i$ of $\varphi_L$ is \emph{active} at a 1-type $\pi$ if $\pi\models\alpha_i(x)$. A left table witnesses this constraint at its first position if its first 1-type is $\pi$ and some assignment of the variables of $\beta_i\land\psi_i$ onto its positions, mapping $x$ to the first position, makes $\beta_i\land\psi_i$ true. The right-hand definitions are analogous.
+\end{definition}
+
+Assignments onto table positions are surjective, not necessarily injective. This covers witnesses involving equal variables or repeated elements. Lemma~\ref{int:lem:locality} ensures that these checks depend only on the table. Relevant support sizes are bounded by the maximum number of variables in a guard (and hence by the maximum relation arity, or two if we count equality).
+
+Write $\Pi_L$ for the set of admissible 1-types for $\varphi_L$ and $\Pi_R$ for those for $\varphi_R$. An admissible 1-type need not be realized in any model of the corresponding sentence. We work with all of them, without guessing which are realized.
+
+For $Z\subseteq\Pi_L\times\Pi_R$, write
+\[
+ \operatorname{dom}(Z)=\{\pi:\exists\pi'\ (\pi,\pi')\in Z\},\qquad
+ \operatorname{ran}(Z)=\{\pi':\exists\pi\ (\pi,\pi')\in Z\}.
+\]
+These are the left and right 1-types that still have at least one partner. In what follows, we only consider sets $Z$ consisting of pairs that agree on $\sigma_0$.
+
+\begin{definition}\label{int:def:compatible}
+A table over $\sigma_L\cup\sigma_R$ is \emph{$Z$-compatible} if its 1-types are unions $\pi\cup\pi'$ of pairs $(\pi,\pi')\in Z$ and its projections to $\sigma_L$ and $\sigma_R$ are admissible for $\varphi_L$ and $\varphi_R$, respectively. It witnesses a left (right) chase constraint if its left (right) projection does.
+
+A pair $(\pi,\pi')\in Z$ is \emph{defective} in $Z$ if some chase constraint active at $\pi$ or $\pi'$ has no $Z$-compatible witness table whose first 1-type is $\pi\cup\pi'$.
+\end{definition}
+
+Equivalently, a compatible table is obtained by merging an admissible left table and an admissible right table on the same ordered support, provided that their full-support literals agree on $\sigma_0$ and the 1-types at corresponding positions form pairs in $Z$. In this case their full-support components and their corresponding 1-types can simply be united. There are no further consistency conditions: these components describe disjoint sets of atoms, except for common atoms on which agreement has already been required.
+
+\subsection{Eliminating pairs of types}\label{int:subsec:elim}
+Initially define
+\[
+ Z_0=\{(\pi,\pi')\in\Pi_L\times\Pi_R:\
+               \pi\restriction\sigma_0=\pi'\restriction\sigma_0\}.
+\]
+At round $i$, remove all pairs defective in $Z_i$ to form $Z_{i+1}$. Continue until a fixed point $Z^*$ is reached. Since there are only exponentially many pairs, the number of nontrivial elimination rounds is singly exponential in the input size.
+
+In a small example, let
+\begin{align*}
+ \varphi_L={}&\exists x(P(x)\land U(x))\land
+           \forall x(U(x)\to\exists y(R(x,y)\land Q(y))),\\
+ \varphi_R={}&\forall x(P(x)\to V(x))\land
+         \forall x\forall y(R(x,y)\to(V(x)\to\neg Q(y))).
+\end{align*}
+The common vocabulary is $\{P,Q,R\}$, while $U$ and $V$ are private. Consider a pair in $Z_0$ whose left type contains $P(x)$ and $U(x)$. Its right type contains $P(x)$ and, by admissibility, $V(x)$. The left chase constraint requires an $R$-successor satisfying $Q$, whereas the right universal constraint forbids one. The pair is defective and is removed in the first round. The formula $\exists y(R(x,y)\land Q(y))$ explains the deletion in the common vocabulary: it holds at elements of the left type and fails at elements of the right type. In fact,
+\[
+ \exists x\bigl(P(x)\land\exists y(R(x,y)\land Q(y))\bigr)
+\]
+is an interpolant for $\varphi_L\models\neg\varphi_R$. In general, a required witness may be ruled out only as a consequence of earlier eliminations. The associated formulas will then refer to the formulas for those earlier eliminations.
+
+The next lemma shows that the fixed point gives a complete test for joint satisfiability. Its proof also explains why it is sufficient to look at pairs of 1-types rather than maintain whole candidate models.
+
+\begin{lemma}\label{int:lem:fixed}
+The conjunction $\varphi_L\land\varphi_R$ is satisfiable if and only if both of the following conditions hold:
+\begin{enumerate}[label=(\roman*)]
+\item For every existential constraint of $\varphi_L$, some 1-type in $\operatorname{dom}(Z^*)$ satisfies its matrix.
+\item For every existential constraint of $\varphi_R$, some 1-type in $\operatorname{ran}(Z^*)$ satisfies its matrix.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+First suppose that $\bkintU$ is a model of $\varphi_L\land\varphi_R$. Let $Z_{\bkintU}$ consist of the pairs
+\[
+ \bigl(\bkinttp^{\sigma_L}_{\bkintU}[a],\bkinttp^{\sigma_R}_{\bkintU}[a]\bigr)
+ \qquad (a\in U).
+\]
+Here the types are taken in the respective reducts. We have $Z_{\bkintU}\subseteq Z_0$. If $Z_{\bkintU}\subseteq Z_i$, every active chase constraint at a realized pair has a witness in $\bkintU$; the table on its support is $Z_i$-compatible. Thus none of the pairs in $Z_{\bkintU}$ is removed. Induction gives $Z_{\bkintU}\subseteq Z^*$, from which (i) and (ii) follow.
+
+For the converse, suppose that (i) and (ii) hold. Construct a structure $\bkintU$ over $\sigma_L\cup\sigma_R$ in stages. We assign each introduced element a label $(\pi,\pi')\in Z^*$, specifying its combined 1-type $\pi\cup\pi'$. At stage zero introduce an element with each label in $Z^*$ and interpret its diagonal tuples accordingly. There is at least one such element since $\exists z(z=z)$ is among the existential constraints.
+
+At each subsequent stage, for each element introduced at the previous stage, choose a $Z^*$-compatible witness table for every chase constraint active at either component of its label. Such a table exists since the label survives at the fixed point. If it is a singleton, no additional element is needed. Otherwise, identify the first position of the table with the given element and introduce fresh elements for its other positions, labelling them by the pairs specifying their 1-types. Interpret the new diagonal tuples according to these labels and the full-support tuples according to the table. Use disjoint sets of fresh elements for different attachments.
+
+Interpret all remaining relational tuples as false. The construction is consistent: different attached nonsingleton tables intersect in at most one element, so there is no conflicting full-support information; the diagonal assignments agree with the fixed labels. Every true guard on a nonsingleton support in either reduct is supported on an attached table. Therefore all universal constraints hold, by admissibility and Lemma~\ref{int:lem:live}. Every active chase constraint has the chosen witness. Finally, (i) and (ii) ensure that the elements introduced at stage zero witness all existential constraints. Hence $\bkintU\models\varphi_L\land\varphi_R$.
+\end{proof}
+
+When $\varphi_L\land\varphi_R$ is unsatisfiable, some existential constraint has no witnessing type at the fixed point. We now turn this failure into an interpolant.
+
+\subsection{Separating eliminated pairs}\label{int:subsec:separating}
+
+The idea is to record the reason for each elimination as a formula over $\sigma_0$. Suppose, for example, that a left type requires an $R$-successor of type $\mu$, but no right $R$-successor can be paired with $\mu$. A natural distinguishing formula is $\exists y(R(x,y)\land D^i_\mu(y))$, where $D^i_\mu$ rules out the partners of $\mu$ that have already been eliminated. Formula~\eqref{int:eq:thetaT} generalizes this idea to arbitrary tables. One complication is that some witnesses are not guarded by any common relation. We deal with these using a sentence $H^i$ which detects when a type has lost all its partners, independently of which element triggered the witness.
+
+\begin{definition}\label{int:def:pairsep}
+A \emph{type separator} for $(\pi,\pi')\in\Pi_L\times\Pi_R$ is a formula $\delta_{\pi,\pi'}(x)\in\bkintUGF[\sigma_0]$ with at most $x$ free, such that:
+\begin{enumerate}[label=(\roman*)]
+\item $\bkintA\models\delta_{\pi,\pi'}(a)$ whenever $\bkintA\models\varphi_L$ and $\bkinttp^{\sigma_L}_\bkintA[a]=\pi$;
+\item $\bkintB\not\models\delta_{\pi,\pi'}(b)$ whenever $\bkintB\models\varphi_R$ and $\bkinttp^{\sigma_R}_\bkintB[b]=\pi'$.
+\end{enumerate}
+\end{definition}
+
+We first introduce two formulas that can be formed whenever type separators have been constructed for the pairs already excluded from $Z_i$. For each $\pi\in\Pi_L$, put
+\begin{equation}\label{int:eq:D}
+ D^i_\pi(x)=\bigwedge_{\substack{\pi'\in\Pi_R\\(\pi,\pi')\notin Z_i}}
+                 \delta_{\pi,\pi'}(x).
+\end{equation}
+The formula $D^i_\pi(x)$ rules out every right type eliminated as a partner of $\pi$ by round $i$. It need not define $\pi$ in the common vocabulary. Put
+\begin{equation}\label{int:eq:H}
+ H^i=\bigvee_{\pi\in\Pi_L\setminus\operatorname{dom}(Z_i)}\bkintE x.\,D^i_\pi(x).
+\end{equation}
+The sentence $H^i$ detects a global obstruction: it is true in any left model realizing a type with no surviving partner, and false in every right model. Empty conjunctions are true and empty disjunctions are false (using equality to express the corresponding truth constants).
+
+\begin{lemma}[Formulas for a round]\label{int:lem:round}
+Assume that type separators have been constructed for all pairs outside $Z_i$. Then:
+\begin{enumerate}[label=(\roman*)]
+\item Every element of type $\pi$ in a model of $\varphi_L$ satisfies $D^i_\pi$.
+\item If an element of type $\pi'$ in a model of $\varphi_R$ satisfies $D^i_\pi$, then $(\pi,\pi')\in Z_i$.
+\item Every model of $\varphi_R$ falsifies $H^i$, and every model of $\varphi_L$ realizing a type in $\Pi_L\setminus\operatorname{dom}(Z_i)$ satisfies $H^i$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Part (i) follows from the conjunction in \eqref{int:eq:D} and Definition~\ref{int:def:pairsep}(i). For (ii), if $(\pi,\pi')\notin Z_i$, the conjunction includes a formula falsified at every right element of type $\pi'$. Finally, if $\pi$ has no partner, (ii) shows that no element in a right model can satisfy $D^i_\pi$. This gives the first assertion of (iii); the second follows from (i).
+\end{proof}
+
+All three assertions have right-to-left analogues. Exchanging $\varphi_L$ with $\varphi_R$, $\Pi_L$ with $\Pi_R$, and $Z_i$ with its converse changes a type separator for $(\pi,\pi')$ to $\neg\delta_{\pi,\pi'}$ for the reversed pair $(\pi',\pi)$. In the reversed orientation we use the corresponding versions of $D^i$ and $H^i$. We will use this symmetry explicitly in the next two arguments.
+
+\begin{lemma}[Visibility of witnesses]\label{int:lem:visibility}
+Suppose $(\pi,\pi')\in Z_i$ is defective because a chase constraint active at $\pi$ has no $Z_i$-compatible witness. Every admissible left witness table for this constraint at its first position either contains a type outside $\operatorname{dom}(Z_i)$ or is a nonsingleton table that is uniformly $\sigma_0$-live.
+\end{lemma}
+\begin{proof}
+A singleton witness with first type $\pi$ could be merged with the admissible right type $\pi'$ to give a compatible witness, so cannot occur. Suppose an admissible nonsingleton left witness is not uniformly $\sigma_0$-live and every type in it has a partner. Choose a partner for each position, taking $\pi'$ at the first position. Form a right table with these types and with every full-support atom false. It is admissible by Lemma~\ref{int:lem:live}. The common full-support atoms are false on both sides, and the types agree on $\sigma_0$ position by position. Merging the left and right tables as in Definition~\ref{int:def:compatible} yields a $Z_i$-compatible witness, a contradiction.
+\end{proof}
+
+The lemma also holds with left and right exchanged. It gives the two cases our formula construction must cover: a witness contains a type with no surviving partner, or it is visible through a common guard.
+
+For a uniformly $\sigma_0$-live nonsingleton left table $T=\langle\rho,\pi_1,\ldots,\pi_k\rangle$, write $\rho_0=\rho\restriction\sigma_0$ and choose a positive atom $\gamma_T\in\rho_0$. Use $x_1=x$ for the first position and define
+\begin{equation}\label{int:eq:thetaT}
+ \Theta_T^i(x)=\exists x_2\cdots x_k\left(\gamma_T\land
+      \bigwedge\rho_0\land\bigwedge_{1\le j<\ell\le k}x_j\ne x_\ell
+      \land\bigwedge_{j=1}^k D^i_{\pi_j}(x_j)\right).
+\end{equation}
+Thus $\Theta_T^i(x)$ asserts that $x$ belongs, in the first position, to a tuple with the common full-support part of $T$ and with no position ruled out by the previously constructed type separators. It does not assert the private literals of $T$. The block is guarded by $\gamma_T$, its multivariable relation atoms all use the guard variables, and the remaining conjuncts are equalities, their negations, or formulas with at most one free variable. Hence $\Theta_T^i\in\bkintUGF[\sigma_0]$.
+
+\begin{lemma}\label{int:lem:pairsep}
+For every round $i$, a type separator $\delta_{\pi,\pi'}(x)$ can be constructed for each $(\pi,\pi')\in(\Pi_L\times\Pi_R)\setminus Z_i$.
+\end{lemma}
+\begin{proof}
+For pairs outside $Z_0$, choose a common diagonal literal belonging to $\pi$ but not to $\pi'$. Suppose the type separators have been constructed for all pairs outside $Z_i$, and let $(\pi,\pi')\in Z_i\setminus Z_{i+1}$.
+
+If the pair is defective due to a right chase constraint, exchange the roles as described after Lemma~\ref{int:lem:round}, apply the left-hand construction below using the reversed type separators, and negate the resulting formula. It therefore suffices to handle a defective pair with a failed left chase constraint active at $\pi$.
+
+Let $\mathcal T$ be the set of admissible uniformly $\sigma_0$-live nonsingleton left tables witnessing the failed constraint at their first position, with first type $\pi$. Define
+\begin{equation}\label{int:eq:delta}
+ \delta_{\pi,\pi'}(x)=H^i\lor\bigvee_{T\in\mathcal T}\Theta_T^i(x).
+\end{equation}
+The formula says that either there is a global obstruction, or $x$ has one of the visible local witnesses for the failed constraint.
+
+\emph{Truth on the left.}
+Let $\bkintA\models\varphi_L$ and let $a$ have type $\pi$. The active constraint supplies a witness with $a$ at the first position. By Lemma~\ref{int:lem:visibility}, its table either contains a type without a partner or belongs to $\mathcal T$. In the first case $\bkintA\models H^i$ by Lemma~\ref{int:lem:round}(iii). In the second case each element satisfies the corresponding $D^i$ formula by Lemma~\ref{int:lem:round}(i), so the witness realizes $\Theta_T^i(a)$ for that table. In either case $\bkintA\models\delta_{\pi,\pi'}(a)$.
+
+\emph{Falsity on the right.}
+Suppose that $\bkintB\models\varphi_R$ and $b$ has type $\pi'$. By Lemma~\ref{int:lem:round}(iii), $\bkintB\not\models H^i$. If $\bkintB\models\delta_{\pi,\pi'}(b)$, some $T=\langle\rho,\pi_1,\ldots,\pi_k\rangle\in\mathcal T$ and a tuple $(b_1,\ldots,b_k)$ of distinct elements, with $b_1=b$, witness $\Theta_T^i(b)$. Write $\pi'_j=\bkinttp^{\sigma_R}_\bkintB[b_j]$. Lemma~\ref{int:lem:round}(ii) gives $(\pi_j,\pi'_j)\in Z_i$ at each position. The right table $\bkinttp^{\sigma_R}_\bkintB[b_1,\ldots,b_k]$ is admissible and agrees with $T$ on the common full-support literals by \eqref{int:eq:thetaT}. Merging them gives a $Z_i$-compatible witness with first type $\pi\cup\pi'$. This contradicts the failure of the chase constraint. Consequently $\bkintB\not\models\delta_{\pi,\pi'}(b)$.
+
+This proves the induction step and establishes the lemma.
+\end{proof}
+
+\subsection{From type separators to interpolants}
+\begin{proposition}\label{int:prop:separator}\noarchive
+If $\varphi_L\land\varphi_R$ is unsatisfiable, the procedure above constructs an interpolant $\vartheta\in\bkintUGF[\sigma_0]$ for $\varphi_L\models\neg\varphi_R$.
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{int:lem:fixed}, some existential constraint fails the test at the fixed point. If it is a right constraint, we exchange the sides and negate the interpolant obtained in that orientation. Consider a failed left constraint $\exists z\,\lambda_t(z)$. Put $\Pi_t=\{\pi\in\Pi_L:\pi\models\lambda_t(x)\}$. Then $\Pi_t\cap\operatorname{dom}(Z^*)=\varnothing$. Define
+\begin{equation}\label{int:eq:sentsep}
+ \vartheta=\bkintE x.\,\left(\bigvee_{\pi\in\Pi_t}D^*_\pi(x)\right),
+\end{equation}
+where $D^*_\pi$ is \eqref{int:eq:D} at the fixed point. Every left model realizes one of the types in $\Pi_t$ and hence satisfies $\vartheta$ by Lemma~\ref{int:lem:round}(i). No right element can satisfy any disjunct of the matrix, by Lemma~\ref{int:lem:round}(ii) and the fact that those types have no partner. Thus $\varphi_R\models\neg\vartheta$.
+\end{proof}
+
+\begin{theorem}[Constructive Craig interpolation]\label{int:thm:cip}\noarchive
+Given sentences $\varphi,\psi\in\bkintUGF$, one can determine whether $\varphi\models\psi$, and if so construct an interpolant for this entailment in $\bkintUGF$.
+\end{theorem}
+\begin{proof}
+Write $\sigma=\bkintsig(\varphi)$, $\tau=\bkintsig(\psi)$ and $\sigma_0=\sigma\cap\tau$. Let $\mathcal N_\varphi$ and $\mathcal N_{\neg\psi}$ be the normal form families of Lemma~\ref{int:lem:nf}, with fresh predicates disjoint on the two sides. If some pair $(\varphi_L,\varphi_R)\in\mathcal N_\varphi\times\mathcal N_{\neg\psi}$ passes the test in Lemma~\ref{int:lem:fixed}, a joint model of the normal forms restricts to a model of $\varphi\land\neg\psi$. Otherwise, apply Proposition~\ref{int:prop:separator} to every pair to obtain an interpolant $\vartheta_{\varphi_L,\varphi_R}\in\bkintUGF[\sigma_0]$ for $\varphi_L\models\neg\varphi_R$. Put
+\begin{equation}\label{int:eq:final}
+ \vartheta=\bigvee_{\varphi_L\in\mathcal N_\varphi}
+              \bigwedge_{\varphi_R\in\mathcal N_{\neg\psi}}\vartheta_{\varphi_L,\varphi_R}.
+\end{equation}
+Take a model of $\varphi$ and expand it to a model of some $\varphi_L\in\mathcal N_\varphi$. This satisfies every interpolant in the associated conjunction. Since those formulas use only $\sigma_0$, the original model satisfies $\vartheta$. Conversely, a model of $\neg\psi$ expands to a model of some $\varphi_R\in\mathcal N_{\neg\psi}$ and must falsify the conjunct indexed by this $\varphi_R$ in every disjunct of $\vartheta$. It therefore falsifies $\vartheta$. Thus $\varphi\models\vartheta\models\psi$ as required.
+\end{proof}
+
+\section{Complexity of the construction}\label{int:sec:bounds}
+We analyze two costs separately: enumerating and checking possible witnesses, and writing the formulas that record the eliminations. As before, $n$ denotes the combined size of the original input sentences, before conversion to Scott normal form.
+
+\subsection{Ordinary size and quantifier rank}
+\begin{theorem}[Doubly exponential interpolants]\label{int:thm:ordinaryupper}
+Given sentences $\varphi,\psi$ of the uniform one-dimensional guarded fragment $\bkintUGF$ of combined size $n$, one can either report that $\varphi\not\models\psi$ or construct an ordinary interpolant $\vartheta\in\bkintUGF$ in time $2^{2^{n^{O(1)}}}$. In the latter case,
+\[|\vartheta|\leq 2^{2^{n^{O(1)}}}.\]
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{int:lem:nf}, there are at most singly exponentially many normal form pairs, each consisting of sentences of polynomial size. Their vocabularies have polynomially many relation symbols, each of polynomially bounded arity. A 1-type is given by one bit per relation symbol, since the only $\{x\}$-atom for a symbol $R$ is $R(x,\ldots,x)$. Hence the numbers of 1-types, pairs of 1-types and elimination rounds are all singly exponential.
+
+\emph{Enumerating witnesses.}
+The situation for non-singleton tables is different. If $r$ is the maximum relation arity (or two, if larger) and $k\leq r$, there can be as many as $|\sigma_L\cup\sigma_R|k^r$ distinct full-support atoms on $k$ variables. A table thus has singly exponential size and there are at most doubly exponentially many tables. For each one, admissibility and the witness condition can be checked by enumerating all assignments of the variables of the relevant matrices onto its support. This takes singly exponential time. We can therefore run the elimination procedure in doubly exponential time. If any normal form pair passes the test in Lemma~\ref{int:lem:fixed}, we report that the original entailment is invalid, using Theorem~\ref{int:thm:cip}.
+
+\emph{Writing the interpolant.}
+Equations~\eqref{int:eq:D}--\eqref{int:eq:delta} define formulas in terms of formulas from earlier rounds. If previously constructed type separators are represented by pointers, the amount of new syntax introduced in one round is at most doubly exponential. When these pointers are expanded into ordinary syntax trees, one round increases the total size by a factor bounded by some doubly exponential function $B(n)$. There are at most singly exponentially many rounds, so the size after all rounds is bounded by
+\[
+ B(n)^{2^{n^{O(1)}}}=2^{2^{n^{O(1)}}}.
+\]
+Forming \eqref{int:eq:sentsep} and combining the interpolants for normal form pairs by \eqref{int:eq:final} adds only a singly exponential factor. The time needed to write the ordinary formula is bounded by the same doubly exponential function.
+\end{proof}
+
+\begin{corollary}[Interpolants of exponential quantifier rank]\label{int:cor:rank}
+For every entailment between sentences of $\bkintUGF$ of combined size $n$, there is an interpolant of quantifier rank at most $2^{n^{O(1)}}$.
+\end{corollary}
+\begin{proof}
+Every elimination round adds at most one guarded block or one global existential quantifier above previously constructed type separators. Its block length is at most polynomial in $n$. There are singly exponentially many rounds, and Boolean combinations do not increase quantifier rank. The final existential quantifier in \eqref{int:eq:sentsep} adds at most one.
+\end{proof}
+
+\subsection{DAG-size and bounded arity}
+
+\begin{theorem}[Bounded arity gives singly exponential interpolants]\label{int:thm:bounded}
+For each fixed arity bound $r$, given sentences $\varphi,\psi\in\bkintUGF$ of combined size $n$ using only relation symbols of arity at most $r$, one can either report that $\varphi\not\models\psi$ or compute a DAG representation of an interpolant $\vartheta$ in time $2^{n^{O(1)}}$. In the latter case the DAG-size of $\vartheta$ satisfies
+\[\bkintdaglen{\vartheta}\leq 2^{n^{O(1)}}.\]
+\end{theorem}
+\begin{proof}
+Under the arity bound, the number of full-support atoms on any support is polynomial in $n$. Thus there are only singly exponentially many tables (and, as before, normal form pairs, 1-type pairs and rounds). All admissibility and witness checks can be performed within a singly exponential time bound. Each round introduces at most singly exponentially many nodes and references to earlier formulas in \eqref{int:eq:D}--\eqref{int:eq:delta}.
+
+There is one detail to address when sharing subformulas: the formulas $D^i_\pi(x)$ and the type separators are used with different free variables, as in \eqref{int:eq:thetaT}. Use a fixed pool of variable symbols of size at most the maximum support size plus a constant. For every unary formula constructed during elimination, store a capture-avoiding variant for each possible free variable in the pool; closed formulas can be shared without any renaming. Bound variables in a variant may shadow variables of the enclosing context other than its free variable. These variants refer only to earlier formulas. This multiplies the DAG-size by at most a polynomial factor, and the total number of nodes is still singly exponential.
+
+The final construction by \eqref{int:eq:sentsep} and \eqref{int:eq:final} introduces only singly exponentially many additional nodes. Thus both computing the eliminations and constructing the DAG take singly exponential time.
+\end{proof}
+
+\begin{corollary}[Bounded number of variables per guard]\label{int:cor:width}
+For each fixed bound $b$, given sentences $\varphi,\psi\in\bkintUGF$ of combined size $n$ in which every guard has at most $b$ distinct variables, one can either report that $\varphi\not\models\psi$ or compute a DAG representation of an interpolant $\vartheta$ in time $2^{n^{O(1)}}$, with $\bkintdaglen{\vartheta}\leq 2^{n^{O(1)}}$. The arity of relation symbols is not bounded. In particular, there is a singly exponential-time construction of DAG-represented $\bkintGF^2$-interpolants for entailments between sentences of the two-variable guarded fragment $\bkintGF^2$, even if relation symbols of unbounded arity are used with repeated variables.
+\end{corollary}
+\begin{proof}
+Let $b$ be the fixed bound. The normal form construction introduces only unary predicates and does not increase the maximum number of distinct variables in guards. Any witness table has at most $b$ positions. For each such support, restrict the full-support part of the table to the atoms occurring in the grounded guarded matrices of the two normal form sentences, including their guards, under all assignments onto the support. Because the number of distinct guard variables is bounded, the number of these atoms and their total encoding size are polynomial in $n$. For common relation symbols use the union of the relevant atoms from both sides. Record all diagonal literals as before.
+
+Use these restricted tables throughout the procedure. All admissibility and witness checks depend only on recorded atoms. In the joint model construction, set unrecorded full-support atoms to false; no atom used in a guarded constraint can detect this choice. In the proof of Lemma~\ref{int:lem:visibility}, a table with all the recorded right full-support atoms false still satisfies all right universal guards on that support vacuously. Consequently a failed left witness either contains a type without any partner or has a recorded positive common full-support atom. Use such an atom as the guard in \eqref{int:eq:thetaT} and conjoin just the recorded common literals. The argument of Lemma~\ref{int:lem:pairsep} with these restricted projections is unchanged. The number of restricted tables is singly exponential, and the DAG construction has the same time and size bounds as before.
+
+For $\bkintGF^2$, the relevant supports have size at most two. Each witnessing block in \eqref{int:eq:thetaT} therefore introduces at most one additional variable, and every other quantified formula introduced by the construction is a sentence or has at most one free variable. We can use just the two variable names $x,y$, alternating them as needed, with capture-avoiding variants of the unary formulas. The interpolant consequently belongs to $\bkintGF^2$.
+\end{proof}
+
+Bounded arity of the private vocabulary is not needed for the size bound. The following result concerns only output size: finding the relevant private completions may still take doubly exponential time.
+
+\begin{theorem}[Only the shared arity needs a bound]\label{int:thm:common}
+For each fixed $r$, every entailment $\varphi\models\psi$ between sentences of $\bkintUGF$ of combined size $n$ has an interpolant of DAG-size $2^{n^{O(1)}}$, provided that every relation symbol occurring in both $\varphi$ and $\psi$ has arity at most $r$. No bound on the private relation arities is required.
+\end{theorem}
+\begin{proof}
+In \eqref{int:eq:thetaT}, only the common full-support literals $\rho_0$ and the list of left 1-types are used. If $T$ is uniformly $\sigma_0$-live and nonsingleton, its support has at most $r$ elements. For such a support there are only polynomially many common full-support atoms. Hence, although there can be doubly exponentially many private completions, there are only singly exponentially many different pairs
+\[ (\rho_0,(\pi_1,\ldots,\pi_k)). \]
+Choose the guard as a fixed positive atom of $\rho_0$ and retain just one disjunct per such pair. This removes duplicate disjuncts without changing the meaning of \eqref{int:eq:delta}. For eliminations due to a right chase constraint, apply the same argument with the sides exchanged. Sharing the formulas introduced in previous rounds as in Theorem~\ref{int:thm:bounded} gives the desired DAG-size bound. Enumerating private completions may still require doubly exponential time.
+\end{proof}
+
+\section{Lower bounds}\label{int:sec:lower}
+The upper bounds of Section~\ref{int:sec:bounds} are optimal at the level of exponential towers, already for the two-variable guarded fragment.
+
+\begin{theorem}[Lower bounds for interpolant size]\label{int:thm:lower}
+There exist sentences $\varphi_m,\psi_m$ of the two-variable guarded fragment $\bkintGF^2$, with $|\varphi_m|+|\psi_m|=O(m)$ and $\varphi_m\models\psi_m$, such that every interpolant $\vartheta\in\bkintUGF$ for this entailment satisfies
+\[
+ |\vartheta|\geq 2^{2^{\Omega(m)}},\qquad
+ \bkintdaglen{\vartheta}\geq 2^{\Omega(m)},\qquad
+ \bkintqr(\vartheta)\geq 2^{\Omega(m)},
+\]
+where $|\vartheta|$, $\bkintdaglen{\vartheta}$ and $\bkintqr(\vartheta)$ are the ordinary size, the DAG-size and the quantifier rank of $\vartheta$. The common vocabulary is fixed and contains only two binary and two unary relation symbols.
+\end{theorem}
+
+We establish the theorem in three steps. First we use private unary counter predicates to express sufficient conditions for the presence and absence of a path of length $\ell=2^m-1$ from an element marked by $P$ to one marked by $Q$, using edges labeled by $R$ or $S$. The resulting sentences have size $O(m)$, but an interpolant cannot use the private counters. Second we construct pairs of structures in the common vocabulary which every interpolant must distinguish. Finally we prove that on these structures a formula of ordinary size $s$ can test the connection between the marks along at most $O(s^3)$ of the $2^\ell$ possible edge-label sequences. This yields the second exponential, even allowing backward navigation and global quantification.
+
+\subsection{Encoding exponentially long paths}\label{int:subsec:counter}
+Fix $m\geq 1$ and put $\ell=2^m-1$. Introduce private unary predicates $B_0,\ldots,B_{m-1}$, representing the bits of a counter, and $C_0,\ldots,C_m$, representing carries. Let the sentence $\zeta$ assert that
+\[
+ \forall x\,C_0(x)\land
+ \bigwedge_{i=0}^{m-1}\forall x\bigl(C_{i+1}(x)\leftrightarrow
+                                      (C_i(x)\land B_i(x))\bigr).
+\]
+Here and below unary universal quantification is guarded by $x=x$. Define
+\begin{align*}
+ \operatorname{Zero}(x)&:=\bigwedge_{i=0}^{m-1}\neg B_i(x),\\
+ \operatorname{Max}(x)&:=C_m(x),\\
+ \bkintUp(x,y)&:=\bigwedge_{i=0}^{m-1}
+             \bigl(B_i(y)\leftrightarrow (B_i(x)\mathbin{\oplus}C_i(x))\bigr),
+\end{align*}
+where $\oplus$ abbreviates exclusive disjunction. In a model of $\zeta$, $\bkintUp(x,y)$ states that the counter at $y$ is obtained by incrementing the counter at $x$ modulo $2^m$. All these formulas have size $O(m)$; the carry predicates avoid a quadratic expression for increment.
+
+Using a fresh unary predicate $M$, let $\varphi_m$ be the conjunction of $\zeta$ and the following sentences:
+\begin{align*}
+ &\forall x\bigl(P(x)\to(M(x)\land\operatorname{Zero}(x))\bigr),\\
+ &\bigwedge_{T\in\{R,S\}}\forall x\forall y\bigl(T(x,y)\to
+   ((M(x)\land\neg\operatorname{Max}(x))\to
+                        (M(y)\land\bkintUp(x,y)))\bigr),\\
+ &\forall x\bigl((M(x)\land\operatorname{Max}(x))\to\neg Q(x)\bigr).
+\end{align*}
+In every model of $\varphi_m$, along any path of length $\ell$ starting at a $P$-element, all vertices satisfy $M$ and their counters increase from 0 to $\ell$. Thus no such path ends at a $Q$-element.
+
+Next use a fresh copy $\zeta',\operatorname{Zero}',\operatorname{Max}',\bkintUp'$ of the counter construction, and a new unary predicate $M^\prime$, all disjoint from the private predicates of $\varphi_m$. Let $\xi_m$ be the conjunction of $\zeta'$ and
+\begin{align*}
+ &\exists x\bigl(P(x)\land M^\prime(x)\land\operatorname{Zero}'(x)\bigr),\\
+ &\forall x\bigl((M^\prime(x)\land\neg\operatorname{Max}'(x))\to
+        (\exists y(R(x,y)\land M^\prime(y))\lor\exists y(S(x,y)\land M^\prime(y)))\bigr),\\
+ &\bigwedge_{T\in\{R,S\}}\forall x\forall y\bigl(T(x,y)\to
+       ((M^\prime(x)\land M^\prime(y)\land\neg\operatorname{Max}'(x))\to\bkintUp'(x,y))\bigr),\\
+ &\forall x\bigl((M^\prime(x)\land\operatorname{Max}'(x))\to Q(x)\bigr).
+\end{align*}
+Every model of $\xi_m$ contains a path of length $\ell$ from a $P$-element to a $Q$-element: start at the element provided by its existential conjunct and repeatedly use the successor constraint until the maximal counter value is reached.
+
+Let $\psi_m=\neg\xi_m$. Clearly $\varphi_m,\psi_m\in\bkintGF^2$, their combined size is $O(m)$, their common vocabulary is $\sigma_0=\{R,S,P,Q\}$, and
+\begin{equation}\label{int:eq:entail}
+ \varphi_m\models\psi_m.
+\end{equation}
+Using the formulas $d_j$ from the introduction, one interpolant is $\neg\exists x(P(x)\land d_\ell(x))$. Its ordinary size is at most $2^{O(\ell)}$ and its DAG-size is $O(\ell)$. This gives the desired orders of growth for one particular interpolant. The next step is to establish matching lower bounds for every interpolant.
+
+\subsection{The structures to be separated}
+Let $T_\ell$ be the full binary tree of depth $\ell$ whose vertices are words in $\{R,S\}^{\leq\ell}$. The root is the empty word $\varepsilon$. The $R$-successor of a vertex $v$ is $vR$ when $|v|<\ell$, and its $S$-successor is $vS$. No loops or other edges are present.
+
+For each $w\in\{R,S\}^\ell$, define two $\sigma_0$-structures $\bkintA_w$ and $\bkintB_w$ as follows. Both consist of two disjoint copies of $T_\ell$, with domains $\{0,1\}\times\{R,S\}^{\leq\ell}$. The interpretations of $R,S$ are the corresponding tree edges. The only difference between the two structures is the interpretation of $P$:
+\[
+ \begin{array}{c|cc}
+ &P&Q\\ \hline
+ \bkintA_w&\{(0,\varepsilon)\}&\{(1,w)\}\\
+ \bkintB_w&\{(1,\varepsilon)\}&\{(1,w)\}.
+ \end{array}
+\]
+Figure~\ref{int:fig:trees} illustrates the construction. In $\bkintA_w$ the two marked vertices are in different trees, whereas in $\bkintB_w$ they are in the same tree.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.8cm,y=0.7cm,every node/.style={font=\small}]
+\foreach \r/\lab in {0/{$\bkintA_w$},1/{$\bkintB_w$}} {
+ \node at (-2.7,-3.1*\r-0.8) {\lab};
+ \foreach \c in {0,1} {
+  \begin{scope}[shift={({6.5*\c}, {-3.1*\r})}]
+   \draw[gray] (0,0)--(-1.25,-.65) (0,0)--(1.25,-.65);
+   \draw[gray] (-1.25,-.65)--(-1.85,-1.3) (-1.25,-.65)--(-.65,-1.3)
+               (1.25,-.65)--(.65,-1.3) (1.25,-.65)--(1.85,-1.3);
+   \foreach \p in {-1.85,-.65,.65,1.85}{\draw[densely dotted,gray] (\p,-1.3)--(\p,-1.85);}
+   \draw[gray] (-2.2,-1.9)--(2.2,-1.9);
+   \foreach \xx/\yy in {0/0,-1.25/-.65,1.25/-.65,-1.85/-1.3,-.65/-1.3,.65/-1.3,1.85/-1.3}{\fill[gray] (\xx,\yy) circle (1.5pt);}
+   \node[font=\scriptsize] at (-.9,-.12) {$R$}; \node[font=\scriptsize] at (.9,-.12) {$S$};
+   \ifnum\r=\c
+    \fill (0,0) circle (3pt); \node[above] at (0,0) {$P$};
+   \fi
+   \ifnum\c=1
+    \fill (1.25,-1.9) circle (3pt); \node[below] at (1.25,-1.9) {$Q$ (leaf $w$)};
+   \fi
+  \end{scope}
+ }
+}
+\end{tikzpicture}
+\caption[Moving a mark between tree copies]{The two structures have identical unmarked tree geometry. The mark $P$ is moved from the first copy to the second copy, while $Q$ is unchanged. The actual depth is $\ell=2^m-1$.}\label{int:fig:trees}
+\end{figure}
+
+It is straightforward to expand $\bkintA_w$ to a model of $\varphi_m$. Let $M$ mark all vertices of the first tree and interpret their counters as their depths. These vertices do not satisfy $Q$. Choose arbitrary counter values on the second tree and interpret the carry predicates accordingly. Similarly, expand $\bkintB_w$ to a model of $\xi_m$ by letting $M^\prime$ mark precisely the path from the root of its second tree to leaf $w$, with counter values given by depths.
+
+Consequently every interpolant $\vartheta$ for \eqref{int:eq:entail} satisfies
+\begin{equation}\label{int:eq:sepw}
+ \bkintA_w\models\vartheta\quad\text{and}\quad
+ \bkintB_w\not\models\vartheta\qquad(w\in\{R,S\}^\ell).
+\end{equation}
+
+\subsection{Traces in a formula}\label{int:subsec:traces}
+On $T_\ell$ we view the edge relations $R,S$ as partial bijections on vertex addresses. Their inverses are partial bijections as well: each nonroot vertex has precisely one predecessor, and only one of the two incoming edge labels is possible. A \emph{trace} is a finite sequence of movements from
+\[
+ R,\quad S,\quad R^{-1},\quad S^{-1},\quad\mathrm{id},
+\]
+also viewed as the partial map obtained by composing them in order. The empty trace is the identity and the length of a trace is the number of movements. Write $p(v)$ for the address reached by a trace $p$ from a vertex address $v$, when defined.
+
+In our binary tree structures, a guard introducing one variable while keeping another fixed determines at most one value for the new variable. Consequently a local formula determines a finite collection of traces describing which vertices it can inspect. For example, a test $\exists y(R(x,y)\land Q(y))$ inspects $Q$ along the one-step trace $R$. We will call traces associated with occurrences of $P$ and $Q$ \emph{$P$-traces} and \emph{$Q$-traces}, respectively. The precise association is given in the proof below.
+
+The role of the two tree copies is the following. If a local expression starting at address $v$ cannot inspect the root mark $P$, pair its starting element with the element at address $v$ in the same copy of the other structure. If it cannot inspect the leaf mark $Q$, pair it with the element at address $v$ in the other copy. In either case all inspected marks are preserved. Figure~\ref{int:fig:matching} illustrates this matching. A distinguishing local expression must be able to inspect both marks from some address. The lemma below extends this reasoning to sentences with global quantifiers.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm, every node/.style={font=\small}]
+\foreach \shift/\name/\case in {0/{No $P$-trace reaches the root}/0,7.05/{A $P$-trace reaches the root; no $Q$-trace reaches the leaf}/1}{
+  \begin{scope}[shift={(\shift,0)}]
+  \node[font=\small,align=center,text width=6.25cm] at (2.65,1.95) {\name};
+  \node[anchor=east] at (-.05,.8) {$\bkintA_w$};
+  \node[anchor=east] at (-.05,-1.4) {$\bkintB_w$};
+  \foreach \i/\x/\topmarks/\botmarks in {0/1.2/{$P$}/{none},1/4.1/{$Q$}/{$P,Q$}} {
+    \node[draw,rounded corners=2pt,minimum width=2.5cm,minimum height=1.05cm,align=center] (t\i) at (\x,.8) {$(\i,v)$\\[-1pt]\scriptsize marks: \topmarks};
+    \node[draw,rounded corners=2pt,minimum width=2.5cm,minimum height=1.05cm,align=center] (b\i) at (\x,-1.4) {$(\i,v)$\\[-1pt]\scriptsize marks: \botmarks};
+  }
+  \ifnum\case=0
+   \draw[->,thick] (t0.south)--(b0.north);
+   \draw[->,thick] (t1.south)--(b1.north);
+  \else
+   \draw[->,thick] (t0.south)--(b1.north);
+   \draw[->,thick] (t1.south)--(b0.north);
+  \fi
+  \end{scope}
+}
+\end{tikzpicture}
+\caption[Matching initial elements at a fixed address]{The matching of initial elements at a fixed vertex address $v$. The marks listed inside a box are the marks in its entire tree copy, not necessarily at $v$. The left panel keeps the copy index and preserves the $Q$-values inspected by the expression. The right panel exchanges the copy index and preserves the inspected $P$-values. In either panel the other mark is not inspected.}\label{int:fig:matching}
+\end{figure}
+
+\begin{lemma}[Trace lemma]\label{int:lem:trace}
+Let $\vartheta$ be a sentence of $\bkintUGF[\sigma_0]$ of ordinary size $s$. There are at most $O(s^3)$ words $w\in\{R,S\}^\ell$ such that $\bkintA_w$ and $\bkintB_w$ disagree on $\vartheta$. Moreover, if they disagree for any $w$, then $\bkintqr(\vartheta)\geq\ell/2$.
+\end{lemma}
+\begin{proof}
+Use only existential guarded blocks and Boolean connectives, writing universal guards via negation. This changes the formula size by at most a constant factor and preserves quantifier rank. Remove vacuous quantifiers.
+
+\emph{Step 1: Isolating a local expression.} Fix a word $w$ on which the structures disagree. Among the occurrences of closed subformulas of $\vartheta$ which have different truth values in the two structures, choose one, $\eta$, that has no proper closed subformula with different truth values. Replace every maximal proper closed subformula of $\eta$ by the truth constant giving its (common) truth value in the two structures. Denote the resulting sentence by $\eta'$. It still distinguishes the two structures. Since $\eta$ was minimal and there are no nullary relation symbols, the outermost operator of $\eta'$ is an existential guarded block. A Boolean connective with only closed operands could not have differing truth values unless one of its operands also differed.
+
+Because the common vocabulary is binary, every nonvacuous guarded block has at most two distinct variables. An outer existential sentence first chooses an element and then, if there is a second variable, chooses a value for it according to the guard. An inner quantified block has at most one free variable, by one-dimensionality, and it cannot be closed (such blocks were replaced by constants). Hence all inner guarded quantification is deterministic on the structures once the element for its free variable has been fixed: a guard $R(x,y)$, $R(y,x)$, $S(x,y)$, $S(y,x)$ or $x=y$ determines at most one value for the other variable. The same is true of the second variable of the outer block once the first has been chosen. A unary guard of the outer block is just a test at the chosen element.
+
+\emph{Step 2: Associating traces with atoms.}
+We can view $\eta'$ as an existential quantification of an initial element, followed by a local Boolean expression. Its evaluation uses the movements defined above.
+
+Each occurrence of an atom $P(z)$ or $Q(z)$ (where $z$ denotes its argument variable) in the local expression is associated with a fixed trace from the initial element. More formally, associate the empty trace with the first variable of the outer block. If the outer block has a second variable, associate with it the movement prescribed by its guard. When a one-free-variable subformula is evaluated, the trace of its free variable is inherited from its surrounding context; if its guard introduces a second variable, append the movement prescribed by that guard. Boolean connectives do not change the associations. By induction on the syntax this assigns a trace to each occurrence of a $P$- or $Q$-atom. If a required movement is undefined, the corresponding existential block fails, independently of the interpretations of $P,Q$. Binary relational atoms and equality atoms can be evaluated from the tree geometry alone. The traces thus depend only on the syntax and the chosen closed subformula, not on $w$ or the values of the substituted truth constants. There are at most $O(s)$ traces, each of length at most $\bkintqr(\vartheta)$.
+
+\emph{Step 3: Matching initial elements.} Suppose that there is no vertex address $v$ in $T_\ell$ from which a $P$-trace reaches the root $\varepsilon$ and a $Q$-trace reaches the leaf $w$. We claim that for each initial element in $\bkintA_w$ there is an initial element in $\bkintB_w$ at which the local expression has the same truth value, and conversely. For a given address $v$, make one of the following choices.
+\begin{itemize}
+ \item If no $P$-trace reaches $\varepsilon$, match $(c,v)$ with $(c,v)$, i.e., use the same copy. All inspected $Q$-values agree, and all inspected $P$-values agree because no trace inspects the root.
+ \item Otherwise, by the supposition no $Q$-trace reaches $w$. Match $(c,v)$ with $(1-c,v)$, i.e., exchange the copies. All inspected $P$-values agree, and all inspected $Q$-values agree because no trace inspects $w$.
+\end{itemize}
+This is a bijective matching of initial elements (Figure~\ref{int:fig:matching}). In both cases the tree geometry, definedness of the movements, binary atoms and equality tests are unchanged. All substituted truth constants also agree. By Step 2, the expression has the same truth value at matched elements. This contradicts the fact that $\eta'$ distinguishes the two structures.
+
+\emph{Step 4: Counting the distinguishable words.} It follows that there are a vertex address $v$ and a $P$-trace $p$ and a $Q$-trace $q$ of $\eta'$ such that
+\[p(v)=\varepsilon,\qquad q(v)=w.\]
+As the movements are partial bijections, the inverse trace $p^{-1}$ is well defined at $\varepsilon$ and $w=q(p^{-1}(\varepsilon))$. Thus each pair of traces determines at most one leaf $w$. There are at most $O(s)$ choices of the closed subformula $\eta$ and at most $O(s^2)$ pairs of traces per choice. These bounds give the claimed $O(s^3)$ estimate. Finally, the combined length of $p$ and $q$ is at least the distance $\ell$ from $\varepsilon$ to $w$. Since each length is at most $\bkintqr(\vartheta)$, we obtain the quantifier rank lower bound.\end{proof}
+
+
+\begin{proof}[Proof of Theorem~\ref{int:thm:lower}]
+Take the sentences constructed in Section~\ref{int:subsec:counter}. By \eqref{int:eq:sepw}, every interpolant distinguishes $\bkintA_w$ and $\bkintB_w$ for all $2^\ell$ words $w$. Lemma~\ref{int:lem:trace} implies $O(|\vartheta|^3)\geq 2^\ell$ and therefore $|\vartheta|\geq 2^{\Omega(\ell)}$. Since $\ell=2^m-1$, this gives the ordinary size lower bound. The unfolding of a DAG of size $s$ has ordinary size at most $2^{O(s)}$, giving the DAG-size lower bound. The quantifier rank bound follows from the last statement of Lemma~\ref{int:lem:trace}.\end{proof}
+
+Combining Theorem~\ref{int:thm:lower} with Theorems~\ref{int:thm:ordinaryupper} and \ref{int:thm:bounded}, we conclude that the worst-case running time of constructing an ordinary interpolant is doubly exponential, whereas it is singly exponential for DAG-represented interpolants when all relation arities, or the numbers of variables per guard, are bounded (Corollary~\ref{int:cor:width}). These assertions concern the time needed to produce the output and are not completeness statements about a decision problem.
+
+\section{Unbounded arity and circuit complexity}\label{int:sec:circuits}
+When relation arities are bounded, we can write down all the local witnesses at singly exponential cost. With unbounded common arity this is no longer possible: a single support can carry exponentially many distinct common atoms, hence doubly exponentially many different tables. To obtain a better bound, we would need a compact description of the relevant sets of tables rather than a disjunction listing them individually.
+
+This suggests using propositional interpolation. Once the 1-types in a table have been fixed, its remaining entries are just Boolean values, and the constraints on those values form a singly exponentially large propositional formula. We make this observation precise below. Conversely, high-arity relations can encode the computation of a nondeterministic machine on a long input, giving a reduction from the problem of separating disjoint NP languages by small Boolean circuits. These two connections explain why the unrestricted DAG-size problem is different from the ordinary-size problem; they do not settle it.
+
+\subsection{A reduction to propositional interpolation}
+For a logic $L$ let $c_L(n)$ denote the maximum, over all valid implications between sentences of $L$ of combined ordinary size at most $n$, of the minimum DAG-size of an $L$-interpolant (where such interpolants exist). In the case $L=\bkintPL$ we mean ordinary propositional logic. Propositional formulas may use the truth constants $\top,\bot$, each of size one, so interpolants are available even for disjoint propositional vocabularies.
+
+\begin{theorem}[Reduction to propositional interpolation]\label{int:thm:reduction}
+For a logic $L$ let $c_L(n)$ be the maximum, over valid implications between $L$-sentences of combined size at most $n$, of the minimum DAG-size of an $L$-interpolant, and let $\bkintPL$ be propositional logic. There is a polynomial $p$ such that
+\[
+ c_{\bkintUGF}(n)\leq 2^{p(n)}\bigl(1+c_{\bkintPL}(2^{p(n)})\bigr).
+\]
+\end{theorem}
+\begin{proof}
+Use the elimination procedure of Section~\ref{int:sec:upper}, and consider a pair $(\pi,\pi')$ deleted because a chase constraint active at $\pi$ has no compatible witness in $Z_i$. The arguments concerning singleton witnesses and the global obstruction sentence $H^i$ remain unchanged. We only modify the disjunction over left witness tables in \eqref{int:eq:delta}.
+
+Fix a support size $k\geq 2$ and a list $\bar\pi=(\pi_1,\ldots,\pi_k)$ of left types, with $\pi_1=\pi$, each belonging to $\operatorname{dom}(Z_i)$. Regard the full-support relation atoms on $x_1,\ldots,x_k$ as propositional variables. Define a propositional formula $F_{\bar\pi}$ expressing that the values of the left-hand relation atoms, together with the given list of 1-types, form an admissible witness table for the failed chase constraint. This formula is formed by grounding the universal constraints under all surjections onto the $k$ variables, and conjoining the disjunction of possible witness assignments. Interpret diagonal atoms according to the prescribed 1-types and equalities according to the assignments.
+
+For each list $\bar\pi'=(\pi'_1,\ldots,\pi'_k)$ with $\pi'_1=\pi'$ and $(\pi_j,\pi'_j)\in Z_i$ for all $j$, construct in the same way a propositional formula expressing right-hand admissibility for that list. Let $G_{\bar\pi,\pi'}$ be the disjunction of these formulas. The propositional variables shared between $F_{\bar\pi}$ and $G_{\bar\pi,\pi'}$ correspond to common full-support relation atoms. As the pair was deleted,
+\[ F_{\bar\pi}\land G_{\bar\pi,\pi'}\models\bot. \]
+Otherwise a satisfying assignment would define a compatible witness table. There are only singly exponentially many relevant groundings and lists, so both propositional formulas have size $2^{n^{O(1)}}$.
+
+Let $I_{\bar\pi,\pi'}$ be a propositional interpolant for $F_{\bar\pi}\models\neg G_{\bar\pi,\pi'}$, interpreted as a Boolean combination of the corresponding common full-support atoms. For each common full-support atom $\gamma$ use the formula
+\begin{equation}\label{int:eq:propsep}
+ \exists x_2\cdots x_k\left(\gamma\land I_{\bar\pi,\pi'}\land
+       \bigwedge_{j<l}x_j\ne x_l\land\bigwedge_{j=1}^k D^i_{\pi_j}(x_j)\right).
+\end{equation}
+The formula is guarded and uniform, and the block leaves only $x_1$ free. Replace \eqref{int:eq:delta} by $H^i$ disjoined with all formulas \eqref{int:eq:propsep}, over $k$, lists $\bar\pi$ and common guards $\gamma$.
+
+To verify correctness, a left witness with types without partners is handled by $H^i$. Any other witness is uniformly $\sigma_0$-live by Lemma~\ref{int:lem:visibility}. Its list $\bar\pi$ and a positive common guard $\gamma$ appear in the new disjunction. The table satisfies $F_{\bar\pi}$ and hence $I_{\bar\pi,\pi'}$, so the witness satisfies \eqref{int:eq:propsep}. On the other hand, a right model with distinguished type $\pi'$ satisfying \eqref{int:eq:propsep} would provide a list $\bar\pi'$ with $(\pi_j,\pi'_j)\in Z_i$, by the conjuncts $D^i_{\pi_j}$ and Lemma~\ref{int:lem:round}(ii). Its actual table satisfies $G_{\bar\pi,\pi'}$, contradicting the truth of $I_{\bar\pi,\pi'}$.
+
+There are only singly exponentially many choices of lists and guards per elimination round, and singly exponentially many rounds and normal form pairs. Sharing subformulas, including the propositional interpolants and the earlier type separators, gives total DAG-size at most
+\[2^{p(n)}\bigl(1+c_{\bkintPL}(2^{p(n)})\bigr)\]
+for a suitable polynomial $p$.\end{proof}
+
+\begin{corollary}[Small propositional interpolants give small interpolants]\label{int:cor:conditional}
+If propositional Craig interpolants have quasipolynomial DAG-size, then every valid implication between sentences of the uniform one-dimensional guarded fragment $\bkintUGF$ of combined size $n$ has an interpolant of DAG-size $2^{n^{O(1)}}$. In particular, this conclusion follows from $\bkintNP\subseteq\bkintPpoly$.
+\end{corollary}
+\begin{proof}
+The first statement follows directly from Theorem~\ref{int:thm:reduction}. For the second statement, recall that under $\bkintNP\subseteq\bkintPpoly$, the Boolean function which tests whether a given common assignment extends to a satisfying assignment of the left-hand propositional input formula has polynomial-size circuits. Fixing the left-hand formula in such a circuit gives a propositional interpolant of polynomial DAG-size. Equivalently, one can use the known polynomial bound for propositional uniform interpolants under this hypothesis; see \cite[Theorem~3.4 in arXiv:2511.04577v1]{int:TKW26}.\end{proof}
+
+Thus an unconditional super-singly-exponential DAG-size lower bound for $\bkintUGF$ would imply $\bkintNP\not\subseteq\bkintPpoly$. This is a difference between the ordinary-size and DAG-size problems: the ordinary-size lower bound in Theorem~\ref{int:thm:lower} does not depend on Boolean circuit lower bounds.
+
+\subsection{Disjoint NP pairs}\label{int:subsec:np}
+We establish a converse connection: a singly exponential DAG upper bound in the unrestricted case would itself imply nontrivial bounds on Boolean circuits. Let $L_0,L_1\subseteq\{0,1\}^*$ be disjoint languages. A Boolean circuit $C_N$ is a \emph{circuit separator} for $(L_0,L_1)$ at length $N$ if it accepts every $w\in L_0\cap\{0,1\}^N$ and rejects every $w\in L_1\cap\{0,1\}^N$.
+
+\begin{lemma}[Succinct tableau encoding]\label{int:lem:tableau}
+Let $L_0,L_1$ be disjoint NP languages. For every $m\geq 1$ there are sentences $\alpha_m,\beta_m\in\bkintUGF$ of combined size $m^{O(1)}$ over vocabularies of maximum arity $O(m)$, and common-vocabulary structures $\bkintC_w$ on a two-element domain, for $w\in\{0,1\}^{2^m}$, such that:
+\begin{enumerate}[label=(\roman*)]
+\item $\alpha_m\land\beta_m$ is unsatisfiable;
+\item if $w\in L_0$, then $\bkintC_w$ admits an expansion satisfying $\alpha_m$;
+\item if $w\in L_1$, then $\bkintC_w$ admits an expansion satisfying $\beta_m$.
+\end{enumerate}
+Moreover, for each tuple in the two-element domain, the truth value of each common relation atom in $\bkintC_w$ is either a fixed constant or a designated input bit of $w$.
+\end{lemma}
+\begin{proof}
+Fix nondeterministic polynomial-time Turing machines for $L_0$ and $L_1$, respectively. We may assume that both are one-tape machines with a leftmost cell, and that an accepting computation returns the head to the leftmost cell and enters an accepting state in which it can remain. Choose an integer $r=O(m)$ large enough that a tableau with $2^r$ time rows and $2^r$ tape cells suffices for the machines on all inputs of length $2^m$. The tableau addresses are pairs of $r$-bit numbers $(t,i)$ specifying a time and a cell. Put $k=2r$.
+
+The main issue is to express the verification of the tableau using only uniform formulas. We do this by representing each bit of an address by the order of two variables, rather than by replacing one variable by another.
+
+Consider the tuple of distinct variables
+\[\bar v=(z,o,x_1,y_1,\ldots,x_k,y_k).\]
+Let $\operatorname{Addr}(\bar v)$ be the quantifier-free formula saying $z\ne o$ and that for each $j$ the pair $(x_j,y_j)$ is either $(z,o)$ or $(o,z)$. In the first case the $j$th address bit is 0, and in the second case it is 1. This is a Boolean combination of equalities. Let $s_j\bar v$ be the tuple obtained from $\bar v$ by exchanging $x_j$ and $y_j$. Introduce a common relation symbol $G$ of arity $2k+2$ and the sentence
+\begin{equation}\label{int:eq:closure}
+ \forall\bar v\left(G(\bar v)\to
+     \left(\operatorname{Addr}(\bar v)\to\bigwedge_{j=1}^kG(s_j\bar v)\right)\right).
+\end{equation}
+The atom $G(s_j\bar v)$ uses exactly the same variables as $G(\bar v)$. Hence \eqref{int:eq:closure} is uniform. If a tuple satisfying $G$ and $\operatorname{Addr}$ exists for an ordered pair of distinct elements $(z,o)$, closure under the swaps makes every address guarded for that ordered pair. We call such an ordered pair an active pair.
+
+Introduce a common relation symbol $I$ of the same arity. For an active pair, it encodes an input string of length $2^m$: use the atoms $I(\bar v)$ at addresses $(0,i)$ with $0\leq i<2^m$ to represent the input bits. The machines for the two languages read the same input string at that active pair. No conditions on the remaining $I$-atoms are needed.
+
+For each machine separately, introduce a finite collection of private relation symbols $T_a$, also of arity $2k+2$, where $a$ ranges over a finite set of cell labels. A cell label records the symbol on a tape cell and whether the head is at that cell; if the head is present, it also records the state and the nondeterministic transition chosen for that step. Legal labels and a finite local transition relation between three consecutive labels in a row and the central label in the next row suffice to verify a computation. This is the usual tableau description of a Turing machine: the annotation of the unique head determines its chosen transition, so the local checks in neighboring cells agree on the same transition. The initial row has a unique head; every transition specified by the local checks produces exactly the next legal machine configuration, with a unique head.
+
+We enforce the following by guarded universal constraints with guard $G(\bar v)$, conditional on $\operatorname{Addr}(\bar v)$.
+\begin{enumerate}[label=(\alph*)]
+\item At each address exactly one of the labels $T_a(\bar v)$ holds. When the head occurs, the annotated transition must be legal for the state and tape symbol.
+\item At time zero, the tape contains the input bits specified by $I$ at cells $0\leq i<2^m$, the input delimiter at cell $2^m$, and blank symbols thereafter. The head is at cell zero in the initial state. The tests on time and cell addresses are Boolean combinations of equalities of the address variables with $z$ or $o$.
+\item At every time other than the last, the labels of the current cell, its predecessor and successor cells (where they exist) and the same cell at the next time form an allowed local transition. Boundary cells use the corresponding fixed boundary rule, so no transition may move the head out of the tableau.
+\item At the last time, the head is at cell zero in the accepting state.
+\end{enumerate}
+
+For completeness, the constraints in (c) have polynomial size in $m$. For an $r$-bit number not equal to its maximum, its successor is obtained by flipping its trailing 1-bits and the immediately preceding 0-bit. There are $r$ cases, each described by a conjunction of equalities in $\bar v$. In that case, the tuple for the successor address is obtained by swapping precisely the corresponding variable pairs. Predecessors are treated symmetrically. To check a local transition we enumerate the cases for a time successor and for a cell predecessor and successor, at most $O(r^3)$ cases. In each case the required labels are expressed by atoms $T_a(\kappa\bar v)$, for appropriate permutations $\kappa$ of the same variables. The local transition relation is fixed and finite for each machine. At the boundaries there are fewer neighboring labels, and the same construction works. Thus the formula grows only polynomially with $m$. Every relational atom in such a constraint contains all the variables of the guard: even when a case fixes some address bits by equalities, we do not substitute away those variables. This proves uniformity, and all these quantifier blocks are closed, so one-dimensionality holds as well.
+
+Let $\alpha_m$ assert \eqref{int:eq:closure} and the constraints (a)--(d) for the $L_0$-machine. Let $\beta_m$ assert \eqref{int:eq:closure}, the analogous constraints with disjoint private relation symbols for the $L_1$-machine, and the existence of an active pair. The last requirement is just $\exists\bar v(G(\bar v)\land\operatorname{Addr}(\bar v))$. Both sentences have polynomial size in $m$ and the indicated arity bound. Each requires accepting computations on every active pair; in particular, a joint model would supply a common active pair and an input string accepted by both machines. This contradicts disjointness, proving (i).
+
+To obtain $\bkintC_w$ for a string $w$ of length $2^m$, take a domain $\{0,1\}$. Interpret $G$ as exactly the address tuples for the ordered pair $(0,1)$. Interpret $I$ according to $w$ at time zero on the first $2^m$ cells, and set the remaining tuples to false. If $w\in L_0$, an accepting computation of the $L_0$-machine supplies the interpretations of its label predicates on this unique active pair, which proves (ii). The analogous accepting computation gives (iii) for $w\in L_1$. By construction $G$ is fixed and each value of $I$ is either fixed or a specified input bit.\end{proof}
+
+\begin{theorem}[Small interpolants give circuit separators for NP]\label{int:thm:reverse}
+If every valid implication between sentences of the uniform one-dimensional guarded fragment $\bkintUGF$ of combined size $n$ has an interpolant of DAG-size $2^{n^{O(1)}}$, then every disjoint pair of NP languages admits quasipolynomial-size circuit separators. In particular, every language in $\bkintNP\cap\bkintcoNP$ has quasipolynomial-size circuits.
+\end{theorem}
+\begin{proof}
+Use Lemma~\ref{int:lem:tableau}. Every interpolant $\vartheta_m$ for $\alpha_m\models\neg\beta_m$ separates the structures $\bkintC_w$ for $w\in L_0$ from those for $w\in L_1$. We can compile evaluation of a DAG representation of $\vartheta_m$ on $\bkintC_w$ into a Boolean circuit with input $w$ of length $N=2^m$.
+
+Indeed, for every node of the formula DAG, compute its truth value under every assignment of its free variables to the two-element domain. A closed $\bkintUGF$-formula over this common vocabulary has at most $O(m)$ free variables in any subformula: inside a guarded quantifier block they are among the guard variables, and outside blocks the formula is a Boolean combination of sentences. Vacuous bound variables can be deleted. Guarded quantification can be evaluated by taking the disjunction over all assignments to the bound variables compatible with the given free assignment and satisfying the guard. There are at most $2^{O(m)}$ such assignments. The Boolean nodes are handled in the usual way by referring to their children with the corresponding assignments. Atomic evaluations are either constants or inputs of the circuit, by the last assertion of Lemma~\ref{int:lem:tableau}. The resulting circuit has size at most
+\[\bkintdaglen{\vartheta_m}\cdot 2^{O(m)}.\]
+By hypothesis, $\bkintdaglen{\vartheta_m}\leq 2^{m^{O(1)}}$, since the input sentences have size $m^{O(1)}$. This gives circuit separators of size $2^{(\log N)^{O(1)}}$ for lengths that are powers of two. For arbitrary lengths we can use padding: replace each word $w$ by $w1 0^j$ of the next sufficiently large power-of-two length, and consider the disjoint NP languages of such padded words (decoding by the last 1). Restrict the circuits on padded inputs to obtain the claimed bounds at all lengths. Finally take $L_1$ to be the complement of $L_0$ when $L_0\in\bkintNP\cap\bkintcoNP$.\end{proof}
+
+\begin{corollary}[Conditional doubly exponential lower bound]\label{int:cor:lowerconditional}
+If there exists a disjoint pair of NP languages for which circuit separators require size at least $2^{N^\epsilon}$ for some $\epsilon>0$ at infinitely many lengths $N$, then the uniform one-dimensional guarded fragment $\bkintUGF$ has valid implications of size $n$ all of whose interpolants have DAG-size at least $2^{2^{n^{\Omega(1)}}}$ for infinitely many $n$.
+\end{corollary}
+\begin{proof}
+Using the padding argument in the proof of Theorem~\ref{int:thm:reverse} we may assume the lower bound holds at infinitely many power-of-two lengths, with a possibly smaller $\epsilon>0$. Apply Lemma~\ref{int:lem:tableau} and the circuit evaluation bound in the proof of Theorem~\ref{int:thm:reverse}. Writing $N=2^m$, every interpolant has DAG-size at least $2^{N^\epsilon}/2^{O(m)}=2^{2^{\Omega(m)}}$. The corresponding input sentences have size polynomial in $m$.\end{proof}
+
+Theorem~\ref{int:thm:reduction} and Theorem~\ref{int:thm:reverse} give two different conditional statements, not an equivalence. Neither a singly exponential upper bound nor a doubly exponential lower bound for the unrestricted DAG-size problem is established unconditionally here.
+
+\section{Conclusions}
+Type elimination constructs interpolants for $\bkintUGF$ by recording a separating formula for each eliminated pair of types. Repeatedly copying these formulas yields a doubly exponential bound, which is optimal for ordinary formulas. Sharing them gives a singly exponential construction for bounded arity. The same DAG-size bound holds when only the common vocabulary has bounded arity, though a matching time bound in that case has not been established here.
+
+The ordinary-size lower bound holds already for $\bkintGF^2$, and even with unbounded arity the quantifier rank remains singly exponential. The remaining problem concerns the Boolean structure of interpolants: how compactly can we describe the relevant full-support tables over the common vocabulary? Theorems~\ref{int:thm:reduction} and~\ref{int:thm:reverse} relate the exact DAG-size bound for unrestricted $\bkintUGF$ to open questions in circuit complexity.

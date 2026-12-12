@@ -1,0 +1,62 @@
+% title: Interpolant existence with a unary interface
+% topic: Model theory and interpolation
+\label{ch:unaryinterp}
+\summary{For the equality-free fluted and forward fragments, which lack Craig interpolation, deciding whether two sentences have an interpolant is \textsc{Tower}-complete when their shared vocabulary is unary.}
+
+In the fluted and forward fragments an entailment need not have an interpolant, unlike in the prefix fragment, which even has uniform interpolation (\ref{ch:preproject}). Restricting the interface, that is, the common vocabulary, to unary predicates isolates a case where this issue reduces to finite collections of types.
+
+\workedexample{Why multiplicities do not matter here}{With common vocabulary $\{P\}$, a structure realizes either only $P$, only $\neg P$, or both types. The sentence $(\exists x_1 P(x_1))\land(\exists x_1\neg P(x_1))$ describes the third case without distinguishing whether there are two elements or two hundred. Equality-free sentences cannot count duplicates of the same type in a purely unary signature. The decision procedure below uses this fact even when the private predicates have much higher arity.}
+
+The general interpolant-existence problem for these fragments is posed in~\cite[Section 5]{mc:BednarczykJ22}. Their failure of Craig interpolation makes it necessary to test whether an interpolant exists. In the following case the test succeeds precisely when there is a separator of finite collections of monadic types.
+
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[mathfig]
+
+\node[figlabel] at (1,1.8) {$\mathfrak A$};\node[figlabel] at (7,1.8) {$\mathfrak B$};
+\node[selected] (a1) at (0,.8) {$a_1$};\node[selected] (a2) at (1,.8) {$a_2$};\node[bluevertex] (a3) at (2,.8) {$a_3$};
+\node[selected] (b1) at (6,.8) {$b_1$};\node[bluevertex] (b2) at (7,.8) {$b_2$};\node[bluevertex] (b3) at (8,.8) {$b_3$};
+\node[flow] (t1) at (4,1.35) {$P\land\neg Q$};\node[flow,draw=figblue,fill=figblue!8] (t2) at (4,-.05) {$\neg P\land Q$};
+\foreach \v in {a1,a2,b1}{\draw[wire] (\v)--(t1);}\foreach \v in {a3,b2,b3}{\draw[wire] (\v)--(t2);}
+\node[figlabel] at (4,-.8) {same realized types; different multiplicities};
+
+\end{tikzpicture}
+\caption[Two structures with the same unary types]{Two structures over the common unary vocabulary $\{P,Q\}$. They realize the same two unary types but different numbers of elements of each type. Equality-free monadic sentences cannot distinguish these multiplicities, so only the set of realized types matters.}\label{fig:reader:unary-interface}
+\end{figure}
+
+\begin{theorem}\label{new:unaryinterp}\noarchive
+Given two sentences $\varphi,\psi$ of either the equality-free fluted fragment $\bkmcLsuffix$ or the equality-free forward fragment $\bkmcLinfix$, if their common vocabulary $\sigma$ has arity at most one, it is decidable whether they admit an interpolant in the same fragment. When one exists it can effectively be constructed. This also holds with entailment restricted to finite structures.
+\end{theorem}
+
+\begin{proof}
+For simplicity first consider a purely unary $\sigma$ with $m$ symbols. A complete unary type is a conjunction containing one literal of each symbol. Write $T$ for the $2^m$ such types. Each non-empty-domain structure realizes a non-empty subset $S\subseteq T$. The characteristic sentence
+\[
+ \chi_S=
+ \bigwedge_{t\in S}\exists x_1\,t(x_1)
+ \ \land\!
+ \bigwedge_{t\in T\setminus S}\neg\exists x_1\,t(x_1)
+\]
+belongs to both fragments. It defines precisely the structures with realized set $S$, irrespective of multiplicities. In an empty unary vocabulary the empty type is $\top$. If nullaries occur, additionally enumerate their truth values and conjoin the prescribed literals.
+
+Two equality-free monadic structures realizing the same types (and assigning the same nullary values) agree on every equality-free first-order sentence over that vocabulary. Indeed, assignments with matching unary types have identical atomic truth, and any quantifier choice in either structure can be matched by an element of the same type in the other. Boolean and quantifier induction then gives equality of truth.
+
+Enumerate the non-empty type sets and decide satisfiability in the corresponding ordered fragment for both $\varphi\land\chi_S$ and $\neg\psi\land\chi_S$. Both fragment satisfiability problems are decidable. If any $S$ gives two satisfiable sentences, no common-vocabulary interpolant exists: the two models agree on every candidate sentence, but an interpolant would separate them. Otherwise take the disjunction of $\chi_S$ over the sets for which $\varphi\land\chi_S$ is satisfiable. It is entailed by $\varphi$, and no model of it satisfies $\neg\psi$. Hence it is an interpolant. The empty disjunction handles unsatisfiable $\varphi$. The finite-model property of both fragments makes the same satisfiability tests equivalent to finite satisfiability, and the same proof applies to finite entailment.
+\end{proof}
+
+The bound on the number of characteristic sentences is doubly exponential in the number of common unary symbols (times the number of nullary valuations). The theorem makes no claim about the full interpolant-existence problem with shared relations of higher arity.
+
+\section{Complexity of the unary-interface interpolant-existence problem}
+
+The preceding decision procedure gives an exact worst-case complexity classification. We use the usual class \textsc{Tower} and elementary many-one reductions, with arbitrary finite input vocabularies and no bound on the arities of private predicates.
+
+\begin{theorem}[Interpolant existence is \textsc{Tower}-complete]\label{cont:unarycomplex}
+Interpolant existence for the equality-free fluted fragment $\bkmcLsuffix$ or the equality-free forward fragment $\bkmcLinfix$, that is, deciding for given sentences $\varphi,\psi$ of the fragment whether some sentence $\theta$ of the fragment over their common vocabulary satisfies $\varphi\models\theta\models\psi$, is \textsc{Tower}-complete when the common vocabulary has arity at most one. Hardness holds with one fixed shared unary predicate (and with empty common vocabulary if truth constants are admitted). The classification also holds for finite entailment.
+\end{theorem}
+\begin{proof}
+The algorithm of Theorem~\ref{new:unaryinterp} enumerates at most $2^{2^m}$ realized unary-type sets, for $m$ common unary symbols, with at most an additional $2^m$ factor for nullaries after increasing $m$ to count all common symbols. Each characteristic sentence has size $2^{O(m)}$ in explicit syntax, including the enumeration of literals. For each profile it tests two satisfiability instances of singly exponential length in the original input. The deterministic tower-time upper bounds for fluted and forward satisfiability are closed under elementary input blowups and an elementary number of sequential calls: a composition of elementary height bounds is elementary, and increasing a tower's height by an elementary constant absorbs the multiplicative overhead. This gives membership.
+
+For hardness, rename the input sentence $\varphi$ to avoid a fixed unary predicate $P$. Set $\eta=\exists x_1 P(x_1)$ and use the pair $(\varphi\land(\eta\lor\neg\eta),\eta\land\neg\eta)$. Its common vocabulary is exactly $\{P\}$, and it admits an interpolant if and only if $\varphi$ is unsatisfiable: in that case the consequent itself is an interpolant, while a satisfiable antecedent cannot entail an inconsistent consequent through any interpolant. These formulas are legal in both fragments without logical truth constants. If truth constants are admitted, the pair $(\varphi,\bot)$ gives the same hardness with empty common vocabulary. Deterministic \textsc{Tower} is closed under complement, and unsatisfiability is \textsc{Tower}-complete by the established satisfiability classifications. Finite semantics gives the same answer by the finite model property. This is a restricted-interface result, not an unrestricted interpolation-existence algorithm.
+\end{proof}
+
+The lower bound uses the decision problem on arbitrary pairs, not the promise problem in which $\varphi\models\psi$ is supplied as a promise. A hardness proof for the latter would require a separate reduction.

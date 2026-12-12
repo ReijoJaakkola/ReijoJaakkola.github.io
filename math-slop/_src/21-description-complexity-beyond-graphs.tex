@@ -1,0 +1,67 @@
+% title: Description complexity beyond graphs
+% topic: Description complexity and explanations
+\label{ch:polycomplex}
+\summary{For every relational vocabulary of maximum arity $r\ge2$, the shortest first-order sentence defining an $n$-element structure has size $\Theta(n^r/\log n)$ in the worst case and on average. This closes a logarithmic gap left in~\cite{graph:entropy}.}
+
+The graph upper bound of \ref{ch:graph} is a special case of a general block-decomposition theorem, proved here by flattening a relation into a matrix.
+
+\workedexample{A ternary table as a matrix}{A ternary relation on $n$ elements can be represented as a matrix with $n^2$ rows indexed by ordered pairs and $n$ columns indexed by the final coordinate. A strip of columns can be compressed by grouping the $n^2$ rows according to their Boolean patterns on the strip. Figure~\ref{fig:reader:flatten} displays the indexing for a two-element domain. The same idea works at arity $r$, with $n^{r-1}$ rows, so the graph argument is not inherently binary.}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[mathfig]
+
+\foreach \off/\zz in {0/0,2.8/1}{
+ \node[figlabel] at (\off+.7,.55) {$z=\zz$};
+ \foreach \i in {0,1}{\foreach \j in {0,1}{\draw[wire] (\off+.7*\j,-.7*\i) rectangle ++(.7,-.7);}}
+ \foreach \j in {0,1}{\node[figlabel] at (\off+.7*\j+.35,.2) {$\j$};\node[figlabel,anchor=east] at (\off-.12,-.7*\j-.35) {$\j$};}
+}
+\fill[figblue!45] (0,-.7) rectangle ++(.7,-.7);\fill[figblue!45] (2.8,0) rectangle ++(.7,-.7);\fill[figblue!45] (3.5,-.7) rectangle ++(.7,-.7);
+\draw[arrow] (4.7,-.7)--(6.1,-.7);
+\foreach \i/\lab in {0/00,1/01,2/10,3/11}{\node[figlabel,anchor=east] at (6.65,-.5*\i-.25) {$\lab$};\foreach \j in {0,1}{\draw[wire] (6.8+.65*\j,-.5*\i) rectangle ++(.65,-.5);}}
+\foreach \i/\j in {0/1,2/0,3/1}{\fill[figblue!45] (6.8+.65*\j,-.5*\i) rectangle ++(.65,-.5);}
+\node[figlabel] at (7.45,.55) {column $z$};\node[figlabel] at (7.125,.2) {$0$};\node[figlabel] at (7.775,.2) {$1$};
+
+\end{tikzpicture}
+\caption[Flattening a ternary relation]{For $D=\{0,1\}$, a ternary relation has eight entries. Each ordered pair $(x,y)$ indexes a row and $z$ indexes a column. The example relation contains $(0,0,1),(1,0,0),(1,1,1)$. Flattening only indexes the entries; the vocabulary is unchanged.}\label{fig:reader:flatten}
+\end{figure}
+
+Remark~5.3 of~\cite{graph:entropy} leaves a logarithmic gap between a worst-case upper bound and a high-probability lower bound. \ref{ch:graph} treats graphs. Here we apply the same classical rectangle-decomposition technique~\cite{audit:Lupanov56} to arbitrary fixed finite relational vocabularies. In~\cite{graph:entropy}, FO description complexity is measured in negation normal form, with unit cost for each literal, binary connective and quantifier. Here one may instead charge each variable and predicate occurrence as a unit symbol: with fixed arities the two measures agree up to constant factors after pushing negations to atoms. This does not change the asymptotic bounds below. In contrast to the fixed-cardinality comparison class in \ref{ch:una}, we construct sentences defining structures among all structures; this implies the same upper bound for the fixed-cardinality version, and the counting lower bound applies there as well.
+
+\begin{theorem}[Description complexity is $\Theta(n^r/\log n)$]\label{new:polycomp}
+Let $\tau$ have maximum arity $r\ge2$. Every $n$-element $\tau$-structure has a first-order sentence with equality defining its isomorphism class among all finite or infinite structures, of size $O_\tau(n^r/\log n)$ as $n\to\infty$. The maximum description complexity, and the expected complexity for both uniformly random labeled structures and uniformly random isomorphism classes, are $\Theta_\tau(n^r/\log n)$. The same expected bound holds if every tuple of a fixed $r$-ary relation is independently included with a fixed probability $p\in(0,1)$, regardless of the other relations.
+\end{theorem}
+
+\begin{proof}
+It is enough to consider $n\ge4$. Existentially quantify names $a_1,\ldots,a_n$ and require $\forall x\bigvee_i x=a_i$. Require distinctness of the names in size $O(n\log n)$, for example by numbering their indices in binary and, for each bit position, requiring that no $x$ belongs to both lists of names with bit zero and bit one. Each pair of names differs at some bit, so the condition is equivalent to distinctness. These assertions fix the domain size and identify a labeling of the domain.
+
+Consider a $k$-ary relation $R$ with $k\ge2$. Partition the first-coordinate indices into blocks $B$ of size at most $b=\lfloor(\log_2 n)/2\rfloor$. For each $S\subseteq B$ let
+\[
+ Y_{B,S}=\{(i_2,\ldots,i_k)\in[n]^{k-1}:
+             \{i\in B:(i,i_2,\ldots,i_k)\in R\}=S\},
+\]
+where membership in $R$ refers to the target labeled structure. For this fixed block the $Y_{B,S}$ partition $[n]^{k-1}$. Express $R(x_1,\ldots,x_k)$ by a biconditional, universally quantified over the $k$ coordinates, with right-hand side
+\[
+ \bigvee_B\bigvee_{S\subseteq B}
+ \left[
+  \left(\bigvee_{i\in S}x_1=a_i\right)\land
+  \left(\bigvee_{\bar i\in Y_{B,S}}\bigwedge_{j=2}^k x_j=a_{i_j}\right)
+ \right].
+\]
+Empty disjunctions can be omitted. For a tuple of named elements, its first coordinate lies in a unique block and its other coordinates in a unique class $Y_{B,S}$. The formula is therefore exact. In one block the first-coordinate tests cost $O(b2^b)$ and the other tests cost $O_k(n^{k-1})$ in total, because the classes partition the tuples. Thus the size for $R$ is
+\[
+ O_k\left(\frac{n}{b}(b2^b+n^{k-1})\right)
+ =O_k(n^k/\log n).
+\]
+Unary predicates require $O(n)$ symbols and nullaries constant size. Since $\tau$ is fixed, conjoining every relation description and the naming conditions gives $O_\tau(n^r/\log n)$. Any model of the resulting sentence is isomorphic to the target.
+
+For the lower bound, a length-$L$ sentence of a fixed finite vocabulary can, after systematic renaming, use at most $L$ variable names. There are at most $2^{O_\tau(L\log(L+2))}$ possible sentences of length at most $L$. Each defining sentence specifies at most one isomorphism class, which has at most $n!$ labeled representatives. For uniform labeled structures the number of possibilities is $2^{\sum_{R\in\tau} n^{\operatorname{ar}(R)}}\ge2^{n^r}$. Hence the probability of description complexity at most $L$ is bounded above by
+\[
+ n!\,2^{O_\tau(L\log(L+2))-n^r}.
+\]
+There are at least $2^{n^r}/n!$ isomorphism classes, so the same bound holds under uniform sampling of classes. For $L=\lfloor c n^r/\log n\rfloor$ with sufficiently small fixed $c>0$, this tends to zero exponentially in $n^r$. The worst-case and expected lower bounds follow, while the pointwise upper bound applies to each outcome.
+
+For the biased law, put $q=\max(p,1-p)<1$. Each prescribed labeled interpretation of the distinguished relation has probability at most $q^{n^r}$. Thus the union bound over short sentences and permutations gives $n!\,2^{O_\tau(L\log(L+2))}q^{n^r}$. Taking $c$ small enough in terms of $p$ again yields a probability tending to zero. No independence with the other relation interpretations is needed. The same pointwise upper bound completes the proof.
+\end{proof}
+
+The labeled and unlabeled uniform laws need not agree. The argument treats both directly. It does not produce a deterministic explicit family attaining the lower bound.

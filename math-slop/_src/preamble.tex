@@ -1,0 +1,230 @@
+% Shared preamble for Math Slop sources: packages, colours, TikZ styles and macros.
+% The build reads \usepackage, \usetikzlibrary, \definecolor, \tikzset and \newcommand{\bk...} lines.
+% !TeX program = pdflatex
+% Standalone monograph -- all mathematical arguments and references are in this file.
+% Compile with pdfLaTeX twice or until all cross-references stabilize.
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=25mm,top=26mm,bottom=26mm,headheight=23pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,tabularx,longtable,enumitem,needspace,tikz}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{colortbl}
+\usetikzlibrary{arrows.meta,positioning,calc,backgrounds,fit,patterns}
+\definecolor{figblue}{HTML}{406C8B}
+\definecolor{figochre}{HTML}{B17A38}
+\definecolor{figgray}{HTML}{68746F}
+\tikzset{mathfig/.style={font=\small,>=Latex,line cap=round,line join=round},
+  vertex/.style={circle,draw=ink,fill=white,minimum size=6mm,inner sep=1pt,semithick},
+  selected/.style={vertex,fill=sage!45},
+  bluevertex/.style={vertex,draw=figblue,fill=figblue!12},
+  orangevertex/.style={vertex,draw=figochre,fill=figochre!16},
+  wire/.style={draw=figgray,semithick},
+  figlabel/.style={font=\footnotesize\sffamily,text=secondary},
+  flow/.style={draw=ink,rounded corners=2pt,fill=partpaper,minimum height=8mm,inner sep=5pt,align=center},
+  arrow/.style={->,semithick,draw=ink}}
+\newcommand{\readeridea}[1]{\par\medskip\noindent\textit{Proof idea.}\enspace #1\par\medskip}
+\newcommand{\workedexample}[2]{\par\smallskip\Needspace{4\baselineskip}\noindent\textit{#1.}\enspace #2\par\smallskip}
+\newcommand{\readersbridge}[1]{\par\smallskip\noindent\textit{#1}\par\medskip}
+
+\usepackage{titlesec,fancyhdr}
+\usepackage{hyperref}
+\definecolor{sage}{HTML}{6BAF8D}
+\definecolor{ink}{HTML}{285841}
+\definecolor{secondary}{HTML}{4B6358}
+\definecolor{coverink}{HTML}{173D2F}
+\definecolor{partpaper}{HTML}{EFF6F1}
+\definecolor{tablehead}{HTML}{E8F2EC}
+\definecolor{bodyink}{HTML}{202824}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+pdftitle={Open Problems in Logic and Complexity: A Research Monograph},pdfsubject={Advanced research monograph, December 2026},pdfdisplaydoctitle=true,bookmarksopen=true,
+pdfauthor={Research problems of Reijo Jaakkola; AI-assisted mathematical arguments}}
+% Publication typography
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{topsep=4pt,itemsep=2pt,parsep=0pt}
+\raggedbottom
+\setlength{\textfloatsep}{13pt plus 3pt minus 3pt}
+\setlength{\intextsep}{10pt plus 3pt minus 2pt}
+\setlength{\floatsep}{12pt plus 3pt minus 2pt}
+\frenchspacing
+\linespread{1.0}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+% Chapter and section hierarchy
+\titleformat{\chapter}[display]{\normalfont\raggedright\color{coverink}\Huge\bfseries}
+  {\normalfont\sffamily\small\bfseries\color{secondary}\MakeUppercase{\chaptertitlename}\enspace\thechapter}
+  {9pt}{}[\vspace{7pt}{\color{sage}\titlerule[1.2pt]}]
+\titleformat{name=\chapter,numberless}[display]{\normalfont\raggedright\color{coverink}\Huge\bfseries}{}{0pt}{}[\vspace{7pt}{\color{sage}\titlerule[1.2pt]}]
+\titlespacing*{\chapter}{0pt}{0pt}{18pt}
+\titleformat{\section}{\normalfont\Large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\normalfont\large\bfseries\color{coverink}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{15pt plus 4pt minus 2pt}{7pt}
+\titlespacing*{\subsection}{0pt}{12pt plus 3pt minus 2pt}{5pt}
+
+% Consistent running heads and folios
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{secondary}\nouppercase{\leftmark}}
+\fancyfoot[R]{\small\sffamily\color{secondary}\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{sage}\leaders\hrule height\headrulewidth\hfill}\vskip-\headrulewidth}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[R]{\small\sffamily\color{secondary}\thepage}\renewcommand{\headrulewidth}{0pt}}
+\renewcommand{\chaptermark}[1]{\markboth{\thechapter.\ #1}{}}
+\makeatletter
+\let\original@l@part\l@part
+\renewcommand*\l@part[2]{\original@l@part{\color{coverink}#1}{\color{coverink}#2}}
+\makeatother
+
+% Uniform theorem and definition styles
+\newtheoremstyle{bookresult}{8pt plus 2pt}{8pt plus 2pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.6em}{}
+\newtheoremstyle{bookdefinition}{8pt plus 2pt}{8pt plus 2pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.6em}{}
+\newtheoremstyle{bookremark}{6pt plus 2pt}{6pt plus 2pt}{\normalfont}{}{\itshape\color{ink}}{.}{.6em}{}
+\theoremstyle{bookresult}
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{bookdefinition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{bookremark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\chapterlead}[1]{\noindent{\color{secondary}\itshape #1}\par\vspace{8pt}}
+
+% Part dividers: a local table of contents with linked chapter titles
+\newcommand{\partentry}[2]{%
+  \noindent\begin{tabularx}{\linewidth}{@{}>{\sffamily\bfseries\color{ink}}lX>{\sffamily\color{secondary}}r@{}}
+  \makebox[12mm][l]{\ref*{#1}} & \hyperref[#1]{#2} & \pageref*{#1}\\
+  \end{tabularx}\par\vspace{4pt}}
+\newcommand{\partnote}[2]{\par\vspace{8mm}{\normalfont\color{coverink}\large\itshape #1\par}\vspace{4mm}{\normalfont\normalsize\color{bodyink}\noindent #2\par}}
+\newcommand{\bookpart}[2]{%
+  \clearpage\refstepcounter{part}%
+  \addcontentsline{toc}{part}{\thepart\hspace{1em}#1}%
+  \markboth{#1}{}%
+  \thispagestyle{empty}\pagecolor{partpaper}%
+  \noindent{\color{sage}\rule{\linewidth}{2pt}}\par
+  \vspace*{12mm}%
+  \noindent{\sffamily\bfseries\large\color{secondary} PART\enspace\thepart\par}
+  \vspace{7mm}%
+  \noindent{\raggedright\rmfamily\bfseries\fontsize{32}{37}\selectfont\color{coverink}#1\par}
+  \vspace{10mm}%
+  \noindent{\sffamily\small\bfseries\color{secondary} CHAPTERS\par}
+  \vspace{4mm}%
+  \noindent{\color{sage}\rule{\linewidth}{0.8pt}}\par
+  \vspace{3mm}%
+  {\normalsize\setlength{\parindent}{0pt}#2}
+  \vfill
+  \noindent{\sffamily\footnotesize\color{secondary}Open Problems in Logic and Complexity\hfill\thepage}\par
+  \clearpage\nopagecolor}
+% Notation: ordered_algebra_decidability
+\newcommand{\bkalgNN}{\mathbb N}
+\newcommand{\bkalgCard}[1]{\lvert #1\rvert}
+\newcommand{\bkalgExp}{\operatorname{exp}}
+\newcommand{\bkalgHead}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\newcommand{\bkalgNb}{\overline{\mathbb N}}
+\newcommand{\bkalgGRA}{\mathrm{GRA}}
+\newcommand{\bkalgInf}{\infty}
+\newcommand{\bkalgA}{\mathfrak A}
+\newcommand{\bkalgT}{\mathcal T}
+% Notation: gra_without_rotation
+\newcommand{\bkrotG}{\mathrm{GRA}}
+\newcommand{\bkrotOrd}{\mathcal O}
+\newcommand{\bkrotNEXP}{\textsc{NExpTime}}
+\newcommand{\bkrotar}{\operatorname{ar}}
+\newcommand{\bkrotxx}{\bar x}
+\newcommand{\bkrotap}{\operatorname{app}}
+\newcommand{\bkrotres}{\mathbin{\upharpoonright}}
+% Notation: ugf1_interpolation
+\newcommand{\bkintUGF}{\mathrm{UGF}_1}
+\newcommand{\bkintGF}{\mathrm{GF}}
+\newcommand{\bkintPL}{\mathrm{PL}}
+\newcommand{\bkintA}{\mathfrak A}
+\newcommand{\bkintB}{\mathfrak B}
+\newcommand{\bkintC}{\mathfrak C}
+\newcommand{\bkintU}{\mathfrak U}
+\newcommand{\bkintFree}{\operatorname{Free}}
+\newcommand{\bkinttp}{\operatorname{tp}}
+\newcommand{\bkintsig}{\operatorname{sig}}
+\newcommand{\bkintqr}{\operatorname{qr}}
+\newcommand{\bkintdaglen}[1]{\lvert #1\rvert_{\mathrm{dag}}}
+\newcommand{\bkintE}{\mathsf E}
+\newcommand{\bkintNExp}{\textsc{NExpTime}}
+\newcommand{\bkintPpoly}{\mathrm{P/poly}}
+\newcommand{\bkintNP}{\mathrm{NP}}
+\newcommand{\bkintcoNP}{\mathrm{coNP}}
+\newcommand{\bkintUp}{\operatorname{Inc}}
+% Notation: polyadic_modal_satisfiability
+\newcommand{\bkmodPML}{\mathrm{PML}}
+\newcommand{\bkmodML}{\mathrm{ML}}
+\newcommand{\bkmodEXP}{\textsc{ExpTime}}
+\newcommand{\bkmodNEXP}{\textsc{NExpTime}}
+\newcommand{\bkmodE}{\langle E\rangle}
+\newcommand{\bkmodA}{\langle U\rangle}
+\newcommand{\bkmoddia}[1]{\langle #1\rangle}
+\newcommand{\bkmodarity}{\operatorname{ar}}
+\newcommand{\bkmodsupp}{\operatorname{supp}}
+\newcommand{\bkmodbbN}{\mathbb N}
+\newcommand{\bkmodpowers}{\{0,1\}}
+\newcommand{\bkmodst}{\operatorname{st}}
+\newcommand{\bkmodsect}[1]{\smallskip\noindent\textbf{#1}\enspace}
+% Notation: counterfactual_explanation_complexity
+\newcommand{\bkexpPL}{\mathrm{PL}}
+\newcommand{\bkexpCNF}{\mathrm{CNF}}
+\newcommand{\bkexpNEXP}{\textsc{NExpTime}}
+\newcommand{\bkexpEXP}{\textsc{ExpTime}}
+\newcommand{\bkexpSAT}{\mathrm{sat}}
+\newcommand{\bkexpcost}{\operatorname{cost}}
+\newcommand{\bkexpopt}{\operatorname{opt}}
+\newcommand{\bkexpsi}{\operatorname{si}}
+\newcommand{\bkexpdnf}{\operatorname{dnf}}
+\newcommand{\bkexpcnf}{\operatorname{cnf}}
+\newcommand{\bkexpdiagc}{\operatorname{diag}}
+% Notation: weighted_unary_complexity
+\newcommand{\bkunaE}{\mathbb E}
+\newcommand{\bkunaM}{\mathfrak M}
+\newcommand{\bkunaAtL}{\operatorname{AtLeast}}
+\newcommand{\bkunasize}[1]{\operatorname{size}(#1)}
+\newcommand{\bkunadoiurl}{https://doi.org/10.4230/LIPIcs.CSL.2025.17}
+% Notation: new_solutions
+\newcommand{\bksupGRA}{\mathrm{GRA}}
+\newcommand{\bksupUGF}{\mathrm{UGF}}
+\newcommand{\bksupSCL}{\mathrm{SCL}}
+\newcommand{\bksupBool}{\mathcal B}
+\newcommand{\bksupsupp}{\operatorname{supp}}
+\newcommand{\bksupdom}{\operatorname{dom}}
+\newcommand{\bksuptype}{\operatorname{tp}}
+% Notation: ordered model checking
+\newcommand{\bkmcLogic}[1]{\ensuremath{\mathrm{#1}}}
+\newcommand{\bkmclogicL}{\bkmcLogic{L}}
+\newcommand{\bkmcLinfix}{\bkmcLogic{L}_{\mathrm{inf}}}
+\newcommand{\bkmcLsuffix}{\bkmcLogic{L}_{\mathrm{suf}}}
+\newcommand{\bkmcLprefix}{\bkmcLogic{L}_{\mathrm{pre}}}
+\newcommand{\bkmcGinfix}{\bkmcLogic{G}_{\mathrm{inf}}}
+\newcommand{\bkmcGsuffix}{\bkmcLogic{G}_{\mathrm{suf}}}
+\newcommand{\bkmcGprefix}{\bkmcLogic{G}_{\mathrm{pre}}}
+\newcommand{\bkmcFO}{\bkmcLogic{FO}}
+\newcommand{\bkmccomplexityclass}[1]{\textnormal{\textsc{#1}}}
+\newcommand{\bkmcLogSpace}{\bkmccomplexityclass{LogSpace}}
+\newcommand{\bkmcPSpace}{\bkmccomplexityclass{PSpace}}
+\newcommand{\bkmcPTime}{\bkmccomplexityclass{PTime}}
+\newcommand{\bkmcstr}[1]{{\mathfrak{#1}}}
+\newcommand{\bkmcarity}{\operatorname{ar}}
+\newcommand{\bkmcrelsymbol}[1]{\mathrm{#1}}
+\newcommand{\bkmcrelsymbolR}{\bkmcrelsymbol{R}}
+\newcommand{\bkmcsig}{\operatorname{sig}}
+\newcommand{\bkmcdomelem}[1]{\mathrm{#1}}
+\newcommand{\bkmcdomelema}{\bkmcdomelem{a}}
+\newcommand{\bkmcdomelemb}{\bkmcdomelem{b}}
+\newcommand{\bkmcdomelemtuplea}{\overline{\bkmcdomelema}}
+\newcommand{\bkmcdomelemtupleb}{\overline{\bkmcdomelemb}}
+\newcommand{\bkmcvar}[1]{\mathit{#1}}
+\newcommand{\bkmcvarx}{\bkmcvar{x}}
+\newcommand{\bkmcmenc}{\mathrm{menc}}
+\newcommand{\bkmcdbenc}[1]{||#1||}
+\newcommand{\bkmcDiag}{\mathrm{Diag}}

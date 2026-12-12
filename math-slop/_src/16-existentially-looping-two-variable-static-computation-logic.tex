@@ -1,0 +1,127 @@
+% title: Existentially looping two-variable static computation logic
+% topic: Games, inductive definability and ordinals
+\label{ch:loop}
+\summary{Satisfiability for the existentially looping two-variable fragment of static computation logic is \textsc{NExpTime}-complete. Choosing rank-minimizing representatives gives models of exponential size.}
+
+\workedexample{Existential reachability with two registers}{In a directed graph with a marked set $P$, the formula $\forall x\,L(P(x)\lor\exists y(R(x,y)\land\exists x(x=y\land C_L)))$ says that every vertex can reach a marked vertex by a finite directed walk. The rebinding of $x$ stores the chosen successor. The outer universal quantifier is outside the loop, and the path from $L$ to $C_L$ contains only existential quantifiers. If no marked vertex can be reached from some start, simply looping forever does not win. The finite-model proof exploits precisely the absence of universal quantifiers along such return paths.}
+
+We use the static evaluation-game semantics of static computation logic (SCL)~\cite{sup:scl} and the definition of existentially looping SCL$^2$ from \cite[p.~105]{int:Jaakkola26}. Sentences are in strong negation normal form, so only ordinary FO atoms are negated; all claims are positive. The syntactic restriction, imposed on the input already in this normal form, is that no universal quantifier lies on a path from a binding label to a claim referring to it. We do not assume that an arbitrary normalization preserves the restriction. A free claim, if allowed, is a draw and can be treated as a nonwinning terminal for Verifier.
+
+\begin{theorem}[Satisfiability of existentially looping $\mathrm{SCL}^2$ is \textsc{NExpTime}-complete]\label{loop:thm:main}
+Satisfiability and finite satisfiability of existentially looping $\bksupSCL^2$, the two-variable fragment of static computation logic in which no universal quantifier lies on a path from a binding label to a claim referring to it, are \textsc{NExpTime}-complete under polynomial-time many-one reductions. Moreover, there exists a polynomial $p$ such that every satisfiable sentence $\varphi$ of the fragment has a model of cardinality at most $2^{p(|\varphi|)}$.
+\end{theorem}
+
+\noindent\textit{Proof.}\enspace
+The proof is for arbitrary non-empty relational structures, with equality. We construct a finite model by selecting representatives according to the ranks of winning positions. The matching hardness follows from the inclusion of ordinary $\mathrm{FO}^2$.
+
+\section{Underlying control and winning information}
+Fix a sentence $\varphi$ satisfied in a (possibly infinite) model $\mathfrak A$. Its finite control graph consists of subformula occurrences and their successor edges, including the claim-to-label edges. Universal-quantifier occurrences belong to no directed cycle. Indeed a cycle through such an occurrence would have to leave its syntactic subtree by a claim edge to a strict ancestor; the binding label of that claim would then have the universal occurrence on its path to the claim, contrary to the restriction. Use two registers for the current values of variables $x,y$. A position is a control state and a pair $(a,b)\in A^2$. FO literals, positive or negated, are treated as terminals. Giving arbitrary initial values to both registers has no effect on a closed sentence.
+
+For each state $v$ write $W_v(a,b)$ for the assertion that Verifier wins from that position. This winning set is the reachability attractor of true terminal literals. Nonwinning positions admit an opponent survival strategy, even on infinite arenas: the complement of the least attractor is closed under all Verifier moves and contains a successor of each of its opponent positions. At an existential or universal quantifier over $x$, winning status depends only on the value of $y$, and vice versa.
+
+Give each element $a$ an \emph{extended $1$-type} consisting of its relevant diagonal and unary atomic facts and all these unary winning-status bits (one bit per quantifier occurrence, for the register that is not overwritten). We call this an extended $1$-type rather than an atomic $1$-type, since it includes semantic information about the evaluation game. An extended $2$-type (called a pair type below) records all relevant binary atomic facts in both orientations, equality, and the two extended $1$-types. For arbitrary relational arity we need only atoms whose arguments are $x,y$ and which occur in the sentence, together with variable-swaps and identifications; thus at most polynomially many atomic patterns suffice. Set any nullary facts globally from $\mathfrak A$. By construction the numbers of extended $1$-types and ordered atomic patterns are at most singly exponential.
+
+\begin{lemma}
+For every control state $v$, $W_v(a,b)$ is determined by the pair type just defined.
+\end{lemma}
+\begin{proof}
+Cut the evaluation game at its first quantifier state, declaring this state winning exactly when its known unary winning bit is true. Before a quantifier is reached, the assignment never changes. Thus the cut game is a finite control game determined by the atoms of the pair and its two extended $1$-types. It is won by Verifier exactly when the original game is: a winning cut strategy can be continued by a winning strategy at a true quantifier state, and an original winning strategy cannot reach a nonwinning quantifier state. An infinite play before any quantifier or terminal is a draw in both games.
+\end{proof}
+Denote the winning bit determined by a realized pair type $t$ at $v$ by $W_v(t)$.
+
+\section{Ranks within strongly connected components}
+Consider the strongly connected components of the control graph. Each component containing a universal quantifier consists of that occurrence alone and has no loop. Let $C$ be any other component. In the evaluation game on $\mathfrak A$, stop a play when it leaves $C$, declaring the exit winning for Verifier if and only if the corresponding position is winning in the full evaluation game. Within $C$, the winning terminals are the true literals. The positions in $C$ from which Verifier wins this restricted game are precisely those from which Verifier wins the full game. Indeed, a winning strategy in the full game can only leave $C$ at winning positions, and a winning strategy in the restricted game can be continued by a winning strategy at any such exit.
+
+Every winning position of the restricted game has finite winning rank. Fix a winning strategy: the tree of plays consistent with it is finitely branching, since existential moves are fixed by the strategy, and the only remaining choices of Falsifier within $C$ are Boolean choices. The tree has no infinite branch and hence, by K\H{o}nig's lemma, has finite height. We use the rank convention of \cite[Proposition~4.3]{int:Jaakkola26}, with winning terminals of rank zero. For an existential quantifier occurrence $q\in C$ and an element $a$ of $A$ for which its unary winning bit is true, write $r_C(q,a)$ for the minimum winning rank of this restricted game when $a$ is assigned to the variable not quantified at $q$. The rank is independent of the value of the overwritten variable, since the legal successors and their ranks are independent of that value.
+
+\section{Choosing representatives}
+An element is called a \emph{king} if it is the unique realization of its extended $1$-type in $\mathfrak A$. Let $K$ denote the set of kings, and call an extended $1$-type \emph{royal} if a king realizes it. We keep all kings. Recording the pair types of every element with respect to all kings could yield doubly exponentially many different records. Instead, we select elements that minimize ranks for specified sets of quantifier occurrences, imposing a pair-type requirement involving at most one king.
+
+For each realized nonroyal extended $1$-type $\pi$, each component $C$ without universal quantifiers and each subset $S$ of the existential quantifier occurrences in $C$ whose winning bits are true in $\pi$, put
+\[
+ \rho_{C,S}(a)=\max\{r_C(q,a)\mid q\in S\},\qquad \max\emptyset=0,
+\]
+for elements $a$ of extended $1$-type $\pi$. Select one element minimizing $\rho_{C,S}$ among elements of extended $1$-type $\pi$. In addition, for each king $k$ and each pair type $t$ realized by $(k,b)$ with $b$ of extended $1$-type $\pi$, select an element minimizing $\rho_{C,S}$ among those $a$ of extended $1$-type $\pi$ such that $\operatorname{tp}_{\mathfrak A}(k,a)=t$. Here $\operatorname{tp}_{\mathfrak A}$ denotes the ordered pair type defined above. All these minima exist because they are minima of non-empty sets of natural numbers. Also select an arbitrary element of each realized nonroyal extended $1$-type, whether or not the formula contains existential quantifiers. Let $D\subseteq A$ be the set of selected nonkings together with $K$. There are singly exponentially many extended $1$-types, kings and pair types, at most $n=|\varphi|$ components and at most $2^n$ subsets per component. Consequently,
+\[
+ |D|\leq 2^{n^{O(1)}}.
+\]
+
+\paragraph{Witnesses.} For each $a\in D$ and each existential quantifier occurrence $q\in C$ whose unary winning bit at $a$ is true, choose a minimum-height winning strategy in the restricted game, starting with surviving element $a$. Let $b\in A$ be the witness chosen by the strategy at $q$. Following the strategy after this move, stop at the first subsequent quantifier occurrence, terminal, or exit from $C$. Until then the ordered assignment is fixed. Let $S_b$ consist of all existential quantifier occurrences in $C$ at which these stopped plays end with the newly chosen element $b$ as the surviving element (that is, the variable quantified at $q$ is not overwritten at this later quantifier). Each such occurrence is reached at positive depth, so
+\begin{equation}\label{loop:eq:witness-ranks}
+ r_C(q',b)<r_C(q,a)\qquad(q'\in S_b).
+\end{equation}
+When $a=b$, the two register positions are still distinguished in defining $S_b$. The corresponding inequalities also hold for all subsequent quantifiers that retain the original surviving register, with $a$ in place of $b$.
+
+Choose a representative $b^\ast$ as follows. If $b=a$ or $b\in K$, take $b^\ast=b$. Otherwise use the representative of the extended $1$-type of $b$ minimizing $\rho_{C,S_b}$; if $a\in K$, use the representative subject to the condition $\operatorname{tp}_{\mathfrak A}(a,b^\ast)=\operatorname{tp}_{\mathfrak A}(a,b)$. The condition is realizable by $b$ itself. Thus, for every $q'\in S_b$,
+\begin{equation}\label{loop:eq:min-ranks}
+ r_C(q',b^\ast)\leq \rho_{C,S_b}(b^\ast)
+ \leq \rho_{C,S_b}(b)<r_C(q,a).
+\end{equation}
+In the cases $b^\ast=b$ the same inequality follows directly from \eqref{loop:eq:witness-ranks}. When $S_b$ is empty there is no rank requirement. Notice that the choice is made for a set of occurrences, rather than separately for each occurrence: the same new element must accommodate every continuation that Falsifier can select.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[mathfig]
+\node[flow,fill=partpaper] (start) at (0,2.1) {$(q,a)$, rank $12$};
+\foreach \x/\i/\r in {-3/1/9,0/2/11,3/3/7}{
+ \node[flow,fill=figblue!7] (q\i) at (\x,.7) {$(q_{\i},b)$, rank $\r$};
+ \draw[arrow] (start.south)--(q\i.north);
+ \draw[figblue,semithick] (q\i.south)--(\x,.02);
+}
+\draw[figblue,semithick] (-3,.02)--(3,.02);
+\node[figlabel,text=figblue] at (0,-.27) {$\rho_{C,S_b}(b)=11$};
+\node[flow,fill=sage!15] (rep) at (0,-1.15) {$\rho_{C,S_b}(b^\ast)\leq 11<12$};
+\draw[arrow] (0,-.45)--(rep.north);
+\node[figlabel,anchor=west] at (3.4,1.42) {possible continuations};
+\end{tikzpicture}
+\caption[Rank minimization for several continuations]{Illustrative finite ranks for three possible next quantifiers retaining the new witness. A single representative minimizing the maximum over $S_b=\{q_1,q_2,q_3\}$ keeps all three ranks below the rank of the starting position. The individual ranks need not decrease relative to the corresponding individual original ranks.}\label{fig:loop:minrank}
+\end{figure}
+
+\section{Constructing the finite model}
+Let $Q$ be the set of existential quantifier occurrences of $\varphi$ and let $m=\max(1,|Q|)$. Enumerate $Q$ using distinct indices $j(q)\in\{1,\ldots,m\}$. The domain $B$ consists of one vertex for each king and the vertices $(a,i,j)$ for every selected nonking $a\in D$, $i\in\{0,1,2\}$ and $1\leq j\leq m$. Let $h:B\to D$ map a vertex to its representative, and call $i$ its layer when it is a nonking. Give each vertex the unary and diagonal atomic facts of its representative. Copy all nullary facts. Assign each distinct pair involving a king the ordered pair type of its representatives in $\mathfrak A$. These representatives are distinct, since a nonking vertex represents a nonking element and kings occur only once.
+
+For every vertex $u\in B$ and every existential occurrence $q$ whose unary winning bit at $h(u)=a$ is true, install a witness using the choice of $b$ and $b^\ast$ from the preceding section. We specify both the target vertex $v$ and the ordered pair type in the order (surviving element, newly chosen element); if the evaluation assignment has the reverse order, use the reversed type.
+\begin{enumerate}[label=\arabic*.]
+ \item If $b=a$, set $v=u$. The diagonal type is already correct.
+ \item If $b\ne a$ is a king, take $v$ to be that king. The pair type is already correct, since $h(v)=b$.
+ \item If $b\ne a$ is a nonking and $u$ is a king, take any copy $v$ of $b^\ast$. By the conditional selection of representatives its pair type with $u$ is the required one.
+ \item Otherwise $u=(a,i,j)$ is a nonking and $b\ne a$ is a nonking. Take $v=(b^\ast,i+1\bmod 3,j(q))$ and assign $(u,v)$ the pair type $\operatorname{tp}_{\mathfrak A}(a,b)$.
+\end{enumerate}
+The last case gives distinct vertices even when $a=b^\ast$. Its assigned type has the correct extended $1$-types of its endpoints and declares the two endpoints distinct. There is no conflict with the pair types involving kings. For a fixed $u$, distinct existential occurrences prescribe distinct targets in the last case, by their indices. For different sources an unordered pair could be prescribed twice only if the two prescriptions had opposite orientations. This is impossible because the prescribed edges go from layer $i$ to layer $i+1\bmod 3$. Figure~\ref{fig:reader:offsets} illustrates this property.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[mathfig]
+\foreach \x/\y/\i in {0/1.65/0,-3/0/2,3/0/1}{
+ \begin{scope}[shift={(\x,\y)}]
+ \draw[figgray,rounded corners=3pt,fill=partpaper] (-1,-.38) rectangle (1,.38);
+ \foreach \k in {1,2,3}{\node[bluevertex,minimum size=5.5mm] (v\i\k) at ({(\k-2)*.65},0) {\scriptsize\k};}
+ \node[figlabel] at (0,.66) {layer $\i$};
+ \end{scope}
+}
+\draw[figochre,very thick,->] (v02) to[bend left=12] (v11);
+\draw[figblue,very thick,->] (v02) to[bend left=22] (v13);
+\draw[arrow] (v12) to[bend left=14] (v23);
+\draw[arrow] (v21) to[bend left=12] (v01);
+\node[figlabel,text=figochre] at (2.05,1.52) {$q_1$};
+\node[figlabel,text=figblue] at (2.85,1.08) {$q_2$};
+\node[figlabel] at (0,-.75) {each prescribed edge advances one layer modulo $3$};
+\end{tikzpicture}
+\caption[Three layers for existential witnesses]{Schematic copies of selected representatives. Different quantifier occurrences at a fixed source use different target indices; the cyclic choice of layers prevents two sources from prescribing opposite orientations of the same unordered pair. Only a few of the required edges are shown.}\label{fig:reader:offsets}
+\end{figure}
+
+For every remaining unordered pair of distinct vertices, choose an arbitrary realized distinct-element pair type between their extended $1$-types in $\mathfrak A$, using the reverse type for the reverse order. Such a type exists: different extended $1$-types have distinct realizations, and equal extended $1$-types on distinct vertices must be nonroyal. As the ordered atomic patterns are closed under swapping and identification of the variables, these prescriptions define a relational structure $\mathfrak B$ on $B$ for all relevant tuples of support at most two. The diagonal atomic facts in each prescribed type agree with the facts already assigned to its endpoints. Other tuples may be assigned arbitrary truth values. Every ordered pair type in $\mathfrak B$ is realized in $\mathfrak A$, and $|B|\leq 3m|D|$. The extended $1$-types are auxiliary data, not additional relation symbols of the resulting structure.
+
+\section{Transfer of winning positions}
+For each control state $v$ and assignment in $\mathfrak B$, call the corresponding position \emph{marked} if $W_v(t)$ holds, where $t$ is the assigned pair type. We show that every marked position is winning in $\mathfrak B$. We need only this implication; the construction does not assert preservation of the nonwinning positions. In particular, we have not installed witnesses for false universal winning bits.
+
+Process the strongly connected components of the control graph in reverse topological order, so that all proper successor components have already been treated. If a component consists of a universal quantifier, consider a marked position there. Every successor assignment has a pair type realized in $\mathfrak A$, at an element with the same surviving extended $1$-type. The universal winning bit is true in that extended $1$-type, and therefore every such successor type has a true winning bit at the successor control state. By the component induction all these successors win in $\mathfrak B$. This proves the claim at the universal occurrence.
+
+Let $C$ be a component with no universal quantifier. We first prove the claim at its existential quantifier occurrences by induction on $r_C(q,h(u))$, where $u$ is the surviving vertex. The rank is defined because the position is marked. Choose the installed witness $v$, and follow the fixed original strategy from the witness choice until the first subsequent quantifier, terminal or exit. The pair type at $(u,v)$ is the original witness pair type (in the corresponding register order), so the same choices and terminal tests can be used up to this stopping point. This finite segment of the strategy is well-founded. A true literal still holds. An exit is marked and winning by the component induction, since the pair type at the exit agrees with the original one. At a subsequent existential quantifier in $C$, there are two cases. If the original surviving register is retained, the representative remains $h(u)=a$, and the original rank strictly decreases. If the register of the new witness is retained, its representative is $h(v)=b^\ast$ and \eqref{loop:eq:min-ranks} gives strict decrease. (For a diagonal witness both registers retain the same element.) In either case the rank induction supplies a winning strategy from that position. Combining these strategies gives a winning strategy from the marked existential position.
+
+Finally, let a marked position at any other control state of $C$ be given. Choose an original winning position with the same pair type and follow a winning strategy in the restricted game until the first quantifier, terminal or exit. As before, the assignment does not change until then. A terminal is winning by the assigned atoms; an exit is handled by the component induction; and a quantifier inside $C$ is handled by the preceding rank induction. The restricted strategy cannot produce an infinite play before reaching one of these stopping points. Thus all marked positions of $C$ are winning, completing the component induction.
+
+Choose any diagonal pair in $\mathfrak B$ and consider the initial control state of the sentence $\varphi$. Its pair type is realized by a diagonal pair of $\mathfrak A$. Since $\mathfrak A\models\varphi$, the position is marked, so $\mathfrak B\models\varphi$. This proves the exponential finite-model bound.
+
+\section{Complexity}
+Satisfiability and finite satisfiability coincide by the finite-model bound. Nondeterministically guess a structure of the stated size and compute the winning region of the evaluation game by the ordinary reachability attractor algorithm. The arena has $O(n|B|^2)$ positions and at most $O(n|B|^3)$ edges. Even with relation arities not bounded by a fixed constant, the relevant arities are at most $n$ in the explicit encoding of atoms, so the guessed tables have size $2^{n^{O(1)}}$. This gives the \textsc{NExpTime} upper bound. Ordinary $\mathrm{FO}^2$ in negation normal form is a subfragment (the restriction on loops is vacuous), and its satisfiability problem is \textsc{NExpTime}-hard \cite{mc:GradelKV97}. The reduction is polynomial and holds for finite satisfiability as well. This completes the proof. \qed

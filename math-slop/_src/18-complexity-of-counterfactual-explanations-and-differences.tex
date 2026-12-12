@@ -1,0 +1,275 @@
+% title: Complexity of counterfactual explanations and differences
+% topic: Description complexity and explanations
+\label{ch:exp}
+\summary{Two counterfactual explanation problems for propositional formulas are $\Sigma_2^p$-complete, except for arbitrary inputs with CNF outputs and a size budget written in binary, where they are \textsc{NExpTime}-complete.}
+
+\workedexample{A shortest implicant}{For $F=q\lor r$, the literal $q$ implies $F$ regardless of $r$. Its length is one. Lemma~\ref{exp:lem:marker} transfers this cost to both explanation problems.}
+
+Geibinger, Jaakkola, Kuusisto, Liu and Vilander leave open the complexity of the
+non-simplified counterfactual problems immediately before Theorem~8 of their
+JELIA 2025 paper \cite{exp:jelia}. In the full version this is Theorem~4.10.
+The following classification uses the paper's size measure and threshold question.
+
+\begin{theorem}[Complexity of counterfactual explanations]\label{exp:thm:main}
+The counterfactual contrastive explanation problem and the counterfactual
+difference problem of Geibinger, Jaakkola, Kuusisto, Liu and Vilander~\cite{exp:jelia},
+in their versions with a size budget $k$, have the following complexities under polynomial-time
+many-one reductions. Each table entry applies to both problems.
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+\rowcolor{tablehead} \textbf{Input formulas} & \textbf{Output formulas} & \textbf{Encoding of \(k\)} & \textbf{Complexity}\\
+\midrule
+Arbitrary & Arbitrary & Unary or binary & \(\Sigma_2^p\)-complete\\
+CNF & CNF & Unary or binary & \(\Sigma_2^p\)-complete\\
+Arbitrary & CNF & Unary & \(\Sigma_2^p\)-complete\\
+Arbitrary & CNF & Binary & \(\bkexpNEXP\)-complete\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+
+
+\textbf{Decision problem.} The conditions and size convention are those of~\cite[Sections~2 and~3.2]{exp:jelia} (Definitions~3.7 and~3.8 in the full version).
+For an input consisting of a finite set \(S\) of formulas and two formulas \(\varphi,\psi\), let \(s=\bigwedge S\), \(A=\varphi\land\neg\psi\), and \(B=\neg\varphi\land\psi\).
+For a proposed triple \((\theta,\theta',\chi)\), write
+\(E=\theta\land\chi\) and \(E'=\theta'\land\chi\).
+Both problems require
+\[
+s\models E,\qquad E\models A,\qquad E'\models B,\qquad
+\bkexpSAT(E')\ \Longleftrightarrow\ \bkexpSAT(s).
+\]
+The difference problem also requires \(E\models s\).
+The question is whether
+\[
+ \bkexpcost=\operatorname{size}(\theta)+\operatorname{size}(\theta')+\operatorname{size}(\chi)\le k.
+\]
+Here $\operatorname{size}(\xi)$ counts occurrences of proposition symbols in $\xi\in\mathrm{PL}[\tau]$, as in~\cite[Section~2]{exp:jelia}: $\operatorname{size}(\bot)=0$, $\operatorname{size}(p)=1$, negation preserves size, and conjunction and disjunction add the sizes of their arguments. We write $\top=\neg\bot$. Maximizing $\operatorname{size}(\chi)$ among minimum-cost triples preserves the minimum
+total cost, hence preserves the threshold answer.
+
+\textbf{Shortest implicants.}
+A term is a consistent conjunction of literals. For a Boolean formula \(F\),
+let \(\bkexpsi(F)\) be the fewest literals in a term implying \(F\), with value
+\(\infty\) for an unsatisfiable \(F\). Use the same convention for infeasible triples.
+
+\begin{lemma}\label{exp:lem:marker}
+Let \(p\) be fresh for \(F\), let \(s=p\), and suppose
+\(p\models A\) and \(B\equiv\neg p\land F\). For either problem, the optimum is
+\(\bkexpsi(F)+2\). This holds for arbitrary outputs and for CNF outputs.
+\end{lemma}
+\begin{proof}
+A shortest implicant \(T\) gives \((p,\neg p\land T,\top)\).
+Conversely, take a feasible triple in negation normal form and a model \(a\) of
+\(E'\). Then \(a(p)=0\). Since \(A\land B\) is inconsistent, \(E\) is false at
+\(a\), and \(p\models E\) makes \(E\) true after changing just \(p\) to \(1\).
+Thus \(E\) contains a positive \(p\). The same change makes \(E'\) false,
+so \(E'\) contains a negative \(p\). These are distinct occurrences even when
+they belong to the shared formula \(\chi\). This uses monotonicity of an NNF
+formula in a variable that occurs with only one polarity.
+
+The restriction \(E'|_{p=0}\) is satisfiable and implies \(F\). Fixing every
+variable that still occurs in this restriction to its value in \(a\) gives
+an implicant. Its length is at most the total number of non-\(p\) occurrences
+in the triple, hence at most \(\bkexpcost-2\). Any irrelevant fresh variables in this
+term can be dropped. If \(F\) is unsatisfiable, the required foil has no model.
+\end{proof}
+
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[mathfig]
+
+\foreach \i in {0,1}{\foreach \j in {0,1}{\node[draw=figgray,minimum size=9mm,fill=white] at (.95*\i,-.95*\j) {$(\i,\j)$};}}
+\node[draw=ink,fill=sage!35,minimum size=9mm] at (0,-.95) {$(0,1)$};\node[draw=ink,fill=sage!35,minimum size=9mm] at (.95,0) {$(1,0)$};\node[draw=ink,fill=sage!35,minimum size=9mm] at (.95,-.95) {$(1,1)$};
+\draw[figochre,very thick,rounded corners=3pt] (.43,.52) rectangle (1.47,-1.47);
+\node[figlabel] at (.48,.85) {assignments $(p,q)$};
+\node[anchor=west] at (2.1,.2) {$F=p\lor q$};\node[anchor=west] at (2.1,-.38) {$p\models F$};\node[anchor=west,align=left,font=\small] at (2.1,-1.12) {A one-literal implicant fixes $p=1$,\\leaving $q$ unconstrained.};
+
+\end{tikzpicture}
+\caption[A one-literal implicant]{A shortest implicant of $p\lor q$. The outlined subcube is described by the single literal $p$ and lies entirely inside the satisfying assignments. The cost of an implicant is the length of this description, not the number of assignments it covers.}\label{fig:reader:implicant}
+\end{figure}
+
+\section{The polynomial-size cases}
+For arbitrary propositional inputs, take
+\[
+ S=\{p\},\qquad \varphi=p,\qquad \psi=\neg p\land F.
+\]
+Here \(A\equiv p\) and \(B\equiv\neg p\land F\).
+Lemma~\ref{exp:lem:marker} maps a Shortest Implicant instance \((F,h)\)
+to an instance with budget \(h+2\). Umans proved that Shortest Implicant for
+formula input is \(\Sigma_2^p\)-complete \cite{exp:umans}. A satisfiable formula on
+\(n\) variables has an implicant of length at most \(n\), so the source budget
+can be capped at \(n\), even if the target budget is in unary.
+
+\textbf{Membership.}
+For unary \(k\), guess a triple of cost at most \(k\). Pushing negations inward
+and simplifying constants gives a representation of length polynomial in the
+input and \(k\). Each entailment is checked by asking a SAT oracle for a
+counterexample. Two further SAT queries compare the satisfiability of \(s\)
+and \(E'\). This is an \(\mathrm{NP}^{\mathrm{NP}}\) procedure.
+
+For binary \(k\), suppose the output syntax admits \(s\), as it does both for
+arbitrary formulas and for CNF inputs with CNF outputs. If \(s\) is inconsistent,
+\((\bot,\bot,\top)\) is feasible. Otherwise feasibility entails \(s\models A\)
+and gives a model of \(B\). Take \(T\) to fix such a model on all input
+variables. Then \((s,T,\top)\) is feasible for both problems. Thus, whenever
+an optimum exists, it is at most \(\operatorname{size}(s)+n\), where \(n\) is the number of
+input variables. The smaller of this bound and \(k\) suffices. One may use the
+input vocabulary throughout. If fresh symbols were allowed, fix their values
+from a model of \(E'\) and simplify the entire triple. This preserves the
+entailments and that model whenever \(s\) is satisfiable.
+
+\textbf{Hardness with CNF inputs.}
+Start from a \(\Sigma_2^p\)-complete quantified formula
+\[\exists x_1\cdots x_m\,\forall\bar y\,\xi(\bar x,\bar y),\]
+where \(\xi\) is in 3-DNF. Give each \(x_i\) two positive signals \(u_i,v_i\). Put
+\[
+ H=\bigwedge_{i=1}^{m}(u_i\lor v_i),\qquad
+ D=\xi[x_i\mapsto u_i,\ \neg x_i\mapsto v_i],\qquad F=H\land D,
+\]
+where the substitution acts on signed literals. We claim \(\bkexpsi(F)\le m\)
+exactly when the quantified formula is true.
+
+A witnessing assignment selects \(u_i\) when \(x_i=1\) and \(v_i\) when
+\(x_i=0\). The conjunction of the selected signals implies \(H\). When every
+unselected signal is zero, \(D\) agrees with \(\xi\) for every \(\bar y\).
+Raising any unselected signal preserves \(D\), since both signals occur
+positively. Conversely, an implicant of \(F\) must contain a positive signal
+from each pair to force \(H\). A budget of \(m\) leaves exactly one per pair
+and leaves every \(y\)-variable free. Setting the other signals to zero
+therefore extracts a witnessing assignment.
+
+Take \(s=p,\ \varphi=p\lor\neg D,\ \psi=\neg p\land H\). Distributing \(p\)
+over the clauses of \(\neg D\) writes \(\varphi\) in 4-CNF with linear
+overhead, and \(\psi\) is in 2-CNF. We have \(p\models A\) and
+\(B\equiv\neg p\land F\). Lemma~\ref{exp:lem:marker} with budget \(m+2\)
+proves hardness for both problems, even with these input widths and \(S=\{p\}\).
+This completes the proof of the first three rows of Theorem~\ref{exp:thm:main}.
+
+\section{Binary bounds with CNF outputs}
+For a Boolean formula \(G\) let \(\bkexpdnf(G)\) be the minimum number of literal
+occurrences in an equivalent DNF over its variables. We first prove the
+bound needed when the input is a general formula.
+
+\begin{proposition}[Minimum equivalent DNF is \textsc{NExpTime}-complete]\label{exp:prop:dnf}
+Given a Boolean formula \(G\) and a binary integer \(K\), deciding whether \(G\) has an equivalent DNF with at most \(K\) literal occurrences is \(\bkexpNEXP\)-complete.
+\end{proposition}
+
+\textbf{From succinct 3-SAT to a hypergraph.}
+In succinct 3-SAT, a polynomial-size circuit on a clause address returns the
+three variable indices and their signs. This version is \(\bkexpNEXP\)-complete
+\cite[Prop.~5.2.2]{exp:haase}. Three parallel evaluations give this encoding
+from one that also takes a literal-position input. Write \(N=2^m\) for the
+number of variable addresses, with \(m\ge1\).
+
+Construct a hypergraph with six parts indexed by
+\((j,b)\in\{1,2,3\}\times\{0,1\}\). Vertex \(v_{j,b,i}\) means selecting
+truth value \(b\) for variable \(i\) in position \(j\). Add the following edges.
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\item For every \(i,j\), add \(\{v_{j,0,i},v_{j,1,i}\}\).
+\item For each \(i\) and \(j\in\{2,3\}\), add
+\(\{v_{1,0,i},v_{j,1,i}\}\) and \(\{v_{1,1,i},v_{j,0,i}\}\).
+\item For each clause, add \(\{v_{1,b_1,i_1},v_{2,b_2,i_2},v_{3,b_3,i_3}\}\),
+where its \(j\)-th literal is true at \(x_{i_j}=b_j\).
+\end{enumerate}
+The first family comprises \(3N\) disjoint edges. A cover of size \(3N\)
+must select one endpoint from each. The second family then forces the three
+choices for each variable to agree. The third family asks that every clause
+be satisfied. Hence the minimum vertex cover size \(\tau\) equals \(3N\)
+on satisfiable instances and is at least \(3N+1\) on the other instances.
+
+\textbf{Representing vertices by subcubes.}
+For \(i\in\{0,1\}^m\), encode \(i\) by \((i,i)\) of length \(r=2m\).
+Use one \(r\)-bit block per part. An edge has the code of its vertex in each
+occupied part and a fixed invalid code (the \emph{sentinel}), say \((0^m,1^m)\), in each other part.
+Let \(P(x)\) say that at least one of the six blocks has equal halves.
+We also use auxiliary bits in \(x\) for a clause address and the gate values
+of the input circuit. The predicate \(P\) ignores these bits.
+
+There is a polynomial-size formula \(R(x)\) that marks representatives of
+the edges. For the first two families, check the two specified active blocks,
+equality of their indices, and the sentinel in every other block. These
+checks have seven fixed patterns. For the third, check one local truth-table
+constraint per circuit gate on the supplied address and gate values. Match
+each output literal to its active block, checking its two copies of the
+index and the sentinel in the opposite sign block. The three outputs and
+three positions give a polynomial-size formula. Every satisfying input of
+\(R\) represents an edge, every edge has at least one representative, and
+\(R\models P\). This describes the reduction without enumerating the clauses.
+
+\textbf{Subcube property.}
+A non-empty subcube contained in \(P\) fixes all \(r\) bits of at least one block
+to a valid vertex code. Otherwise each projected block would admit an
+invalid code, since a subcube contained in the equal-halves relation is a
+singleton. Combining the six invalid choices gives a point outside \(P\).
+Consequently a term implying \(P\) can cover representatives only of edges
+incident with one fixed vertex. Fixing a single vertex block to its code
+gives a term of exactly \(r\) literals.
+
+\textbf{Converting the edge condition to a total Boolean function.}
+Let \(d=|x|\) count all bits, including auxiliary bits. Set \(t=d+1\) and let
+\(\bkexpdiagc_t(z)\) test equality of the two \(t\)-bit halves of \(z\). Define
+\[
+ G(x,z)=P(x)\land\bigl(\neg R(x)\lor\bkexpdiagc_t(z)\bigr),\qquad
+ L=2^t(r+2t).
+\]
+All tests here are ordinary polynomial-size Boolean formulas. We prove
+\begin{equation}
+  L\tau\ \le\ \bkexpdnf(G)\ \le\ L\tau+d\,2^d
+  \ <\ L(\tau+1).                                      \tag{1}
+\end{equation}
+
+For the lower bound, fix one of the \(2^t\) values \(z=(w,w)\). Every edge
+representative \(x\) gives a true point \((x,z)\). Any DNF term covering
+such a point must fix all \(2t\) bits of \(z\), since flipping one free bit
+would make the two halves different at the same \(x\). The term also implies
+\(P\) and therefore fixes a vertex block. Choose one such vertex per term
+that covers an edge representative in this slice. Those vertices cover the
+hypergraph, so at least \(\tau\) terms are needed. Each costs at least \(r+2t\).
+A term counted in this way belongs to just one slice. Summing gives \(L\tau\).
+
+For the upper bound, choose a minimum cover. For each of its vertices and
+each \(z=(w,w)\), use the term fixing that vertex block and all bits of \(z\).
+These terms imply \(G\) and cover all its points with \(R(x)\) true. For
+each \(x\) satisfying \(P\land\neg R\), add the \(d\)-literal term specifying
+\(x\), leaving \(z\) free. These terms cover every remaining true point.
+Their total cost is at most \(d\,2^d<L\), proving (1).
+
+Take \(K=L(3N+1)-1\). It has polynomial binary length and can be constructed
+in polynomial time. By (1), \(\bkexpdnf(G)\le K\) exactly when the succinct 3-SAT
+instance is satisfiable. For membership, guess an explicit DNF within the
+binary bound and evaluate it and \(G\) on every assignment. This takes
+nondeterministic exponential time and proves Proposition~\ref{exp:prop:dnf}.
+
+\textbf{Transfer to the two explanation problems.}
+The function \(G\) just built is false when all six blocks contain
+the sentinel. Take a fresh \(p\) and put
+\[
+ s=\varphi=p\land\neg G,\qquad \psi=\neg p .
+\]
+Here \(A=s\) and \(B=\neg p\). Both problems force \(E\equiv p\land\neg G\)
+and require a satisfiable \(E'\models\neg p\). If \(C\) is a minimum CNF for
+\(\neg G\), the triple \((p\land C,\neg p,\top)\) has cost \(\bkexpdnf(G)+2\)
+by De Morgan duality.
+
+Conversely, satisfiability and the opposite forced values of \(p\) require a
+positive occurrence in \(E\) and a negative occurrence in \(E'\).
+Setting \(p=1\) in \(E\) and simplifying its clauses gives a CNF for \(\neg G\).
+Its cost is at most the total triple cost minus two, even if the two
+occurrences lie in \(\chi\). Thus the optimum equals \(\bkexpdnf(G)+2\).
+Use the budget \(K+2\). To verify membership in \(\bkexpNEXP\), guess the three
+CNFs and check the defining conditions by exhaustive evaluation. Both their
+normalized length and the number of assignments are at most exponential in
+the input length. This proves the last row of Theorem~\ref{exp:thm:main}.
+
+\section{References and relation to earlier results}
+The Shortest Implicant theorem used above concerns an arbitrary formula as
+input \cite{exp:umans}. Normal-form minimization with an input already in that same
+normal form has an immediate polynomial upper bound on witness length.
+Allender et al.\ give a set-cover reduction for a truth-table representation
+of the target function \cite{exp:allender}. Proposition~\ref{exp:prop:dnf} instead
+constructs a succinct formula and gives an explicit gap for literal cost.
+
+\enlargethispage{2\baselineskip}
+Goldsmith, Hagen and Mundhenk assert after Theorem~14 that minimum DNF literal size for arbitrary formula input is in deterministic \(\bkexpEXP\) \cite{exp:goldsmith}, without giving an algorithm in that passage. Together with Proposition~\ref{exp:prop:dnf} this would imply \textsc{ExpTime}${}={}$\textsc{NExpTime}. Our upper bound instead guesses the DNF nondeterministically. The polynomial-budget classification is independent of this issue.
