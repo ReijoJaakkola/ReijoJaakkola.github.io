@@ -1,0 +1,119 @@
+\workedexample{Why exact support matters}{For distinct $a,b,c$, the atoms $R(a,b,c)$ and $R(c,a,b)$ share the exact-support table for $\{a,b,c\}$. But $R(a,a,b)$ belongs to the table for $\{a,b\}$. Assigning a new three-element witness must not overwrite this pair table. Figure~\ref{fig:reader:exact-support} distinguishes the two supports.}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[mathfig]
+
+\coordinate (a) at (0,0);\coordinate (b) at (3.4,0);\coordinate (c) at (1.7,2.1);
+\fill[figochre!10] (a)--(b)--(c)--cycle;
+\draw[figochre,thick] (a)--(b)--(c)--cycle;
+\draw[figblue,line width=2.2pt] (a)--(b);
+\node[vertex] at (a) {$a$};\node[vertex] at (b) {$b$};\node[vertex] at (c) {$c$};
+\node[anchor=west,text=figblue] at (4.3,.0) {$R(a,a,b)$};
+\node[anchor=west,text=figochre] at (4.3,1.3) {$R(a,b,c),\ R(c,a,b)$};
+\draw[figblue,->] (1.7,-.12) to[out=-60,in=180] (4.12,-.04);
+\draw[figochre,->] (2.7,1.0)--(4.12,1.27);
+
+\end{tikzpicture}
+\caption[Tables on nested exact supports]{The support of $R(a,a,b)$ is the pair $\{a,b\}$ (blue), while $R(a,b,c)$ and $R(c,a,b)$ use the whole triple (ochre). A table is indexed by the actual set of distinct elements, not by the number of argument positions. Assigning the triple table does not assign the pair table.}\label{fig:reader:exact-support}
+\end{figure}
+
+\begin{theorem}[Exponential finite model property]\label{model:thm:exp}
+There is a polynomial $p$ such that every satisfiable sentence $\varphi$ of the uniform guarded fragment, as defined in \cite{int:Jaakkola22}, has a finite model of cardinality at most $2^{p(|\varphi|)}$.
+\end{theorem}
+
+\noindent\textit{Proof.}\enspace
+The idea is to complete the local witnessing construction underlying \cite[Lemmas 6--9]{int:Jaakkola22} by arranging finite witness templates in a finite linear hypergraph. We retain a coherent map from each template into a fixed original model. This coherence is particularly useful in checking the universal requirements.
+
+\section{Normal form and exact supports}
+Use the polynomial nondeterministic normal form of \cite[Lemma 6]{int:Jaakkola22} and fix one successful expansion $A$ of a model of $\varphi$. Write $N$ for the length of the normal-form sentence, $w\le N$ for the largest number of distinct variables in a guard, and $P$ for the set of realized one-types. Include all diagonal relational facts in one-types; thus $|P|\le 2^{O(N)}$. If nullaries are allowed, fix them to their values in $A$. The normal form requires witnesses of specified one-types, together with clauses
+\begin{align}
+ &\forall\bar x\bigl(\alpha_i(\bar x)\to
+     \exists\bar y(\beta_i(\bar x,\bar y)\wedge
+       \psi_i(\bar x,\bar y))\bigr),\label{sup:E}\\
+ &\forall\bar x\bigl(\kappa_j(\bar x)\to
+     (\theta_j(\bar x)\to
+     \forall\bar y(\gamma_j(\bar x,\bar y)\to
+       \eta_j(\bar x,\bar y)))\bigr).\label{sup:U}
+\end{align}
+The displayed guards are atomic; the inner formulas are quantifier-free and uniform in their displayed contexts, with the unary and equality exceptions. The original normal form permits both tuples to be empty (cf.~\cite[Definition~2.25 and Remark~2.26]{int:Jaakkola26}). We can assume additionally that the outer tuple is non-empty. To see this, consider a clause with empty outer tuple. Its outer conditions are fixed truth values in the chosen expansion. If these conditions are false, drop the clause. Otherwise, a closed existential block $\exists\bar y(\beta(\bar y)\land\psi(\bar y))$ with non-empty $\bar y=(y_1,\bar z)$ can be replaced by $\exists y_1 U(y_1)$ and
+\[
+ \forall y_1\bigl(U(y_1)\to\exists\bar z(\beta(y_1,\bar z)\land\psi(y_1,\bar z))\bigr),
+\]
+where $U$ is a fresh unary relation symbol. In the chosen model interpret $U$ as a singleton containing the first element of a witnessing tuple. Conversely, every model of the replacement satisfies the original block. For a closed universal block with a non-empty tuple, separate its first variable as the outer tuple, using the outer guard $y_1=y_1$ and the outer condition $\top$. Empty blocks with no variables reduce to Boolean conditions on nullaries. These transformations preserve uniformity and increase the normal-form length by at most a polynomial. Recompute $N,w,P$ after this preprocessing; the existential requirements $\exists y_1U(y_1)$ can be recorded by selecting the required realized one-types. An inner tuple may still be empty. Every relational guard uses all the variables of its respective context (an equality guard is true only on singleton support). The key point of uniformity is that the truth of a matrix under an assignment depends only on equality, one-types and the relational table on its \emph{exact} support. A table on a set $S$ of size at least two records the values of all relational atoms whose set of argument elements is precisely $S$. We may set any otherwise unassigned such table constantly false.
+
+\section{Finite centered templates}
+For each $\pi\in P$ build a finite template $T_\pi$ with a center $c_\pi$ of type $\pi$, and a map $h_\pi:T_\pi\to A$. Initially choose a single center mapped to an element of type $\pi$. Every vertex will have its one-type copied from its image. Maintain a collection of assigned exact supports of size at least two, each containing the center; on each, $h_\pi$ is injective and its exact table is copied from $A$. No other nonsingleton support is assigned.
+
+Process the singleton center and all assigned supports, each once. For every instance of an existential requirement \eqref{sup:E} in which the outer tuple has that exact support, and its guard is true, use $h_\pi$ to map the tuple to $A$. There choose witnesses. For each distinct witness value outside the image of the outer support introduce one fresh template vertex with that image, using the same new vertex for repetitions. The outer support together with these new vertices is a set $S'$ on which $h_\pi$ is injective. If $S'$ equals the outer support, the correct witness is already present. Otherwise add exactly the table of $S'$ copied from $A$, together with the one-types of the fresh vertices. Do not copy multi-element tables on arbitrary proper subsets of $S'$. Uniformity ensures that the witness makes the entire existential matrix true, including equalities and unary conditions. Since old tables cannot be affected, all processed obligations stay satisfied.
+
+Each new nonsingleton assigned support contains the center and has strictly greater cardinality than its parent support. Its size is at most $w$. One support generates at most $Nw^w$ instances of the existential requirements: count maps from the outer variables to its at most $w$ elements. Each creates at most $w$ fresh vertices. Consequently the number of supports and vertices in a template is bounded by
+\[
+ 1+w\sum_{k=1}^{w}(Nw^w)^k=2^{N^{O(1)}}.
+\]
+There is no need to process singleton vertices other than the center within this template: they will be centers of their own templates in the final model. Distinct local vertices may have the same image in $A$, but the map is injective on each assigned support, and it is a \emph{single} map on the whole template, so the exact tables of different supports agree with their values in $A$ on their respective images. This distinction avoids the need for the entire template to embed into $A$.
+
+\section{A finite system of block copies}
+Let $L$ be the total number of noncentral positions across all the $T_\pi$; this number is singly exponential. Number these positions by $1,\ldots,L$. Assign them distinct integer offsets $d_i$ and give every center offset $d_0=0$. Choose, for example,
+\[
+ d_i=2(L+1)^2i+i^2\qquad(0\le i\le L).
+\]
+The positive differences $d_i-d_j$, $i>j$, are all distinct: division by $2(L+1)^2$ gives quotient $i-j$ and remainder $i^2-j^2=(i-j)(i+j)$, determining both indices. Choose $M=2d_L+1$ (so $M=1$ if $L=0$), so the directed nonzero differences remain unique modulo $M$. The center value 0 appears in all templates but every positive-index position belongs to just one template.
+
+The domain of the desired model $B$ is
+\[
+ P\times\mathbb Z/M\mathbb Z.
+\]
+The one-type at $(\pi,a)$ is $\pi$. For every $(\pi,a)$ make a block by mapping the center of $T_\pi$ to $(\pi,a)$ and a noncentral position $i$ of type $\rho$ to $(\rho,a+d_i)$. This map is injective. Distinct blocks intersect in at most one element: if two points are common, their ordered index differences coincide modulo $M$, hence the two indices within each block coincide with the corresponding indices of the other block. At least one of the indices is noncentral, so the template is the same. The equality of one of their translated coordinates then forces the same translation $a$. Thus the blocks would be identical, a contradiction. Figure~\ref{fig:research:offset} illustrates the modular construction for two noncentral positions.
+
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[mathfig,x=.15cm,y=1cm]
+\draw[wire] (0,0)--(64,0);
+\foreach \x in {0,19,38,40,59}{\draw[wire] (\x,-.12)--(\x,.12);}
+\foreach \x in {0,19,59}{\node[figlabel] at (\x,-.36) {$\x$};}
+\node[figlabel,anchor=north east,inner sep=0pt] at (38,-.20) {$38$};
+\node[figlabel,anchor=north west,inner sep=0pt] at (40,-.20) {$40$};
+\draw[figblue,line width=1.5pt] (0,0) to[bend left=22] (19,0);
+\draw[figblue,line width=1.5pt] (19,0) to[bend left=22] (40,0);
+\draw[figochre,line width=1.5pt] (19,0) to[bend right=22] (38,0);
+\draw[figochre,line width=1.5pt] (38,0) to[bend right=22] (59,0);
+\foreach \x in {0,40}{\fill[figblue] (\x,0) circle[radius=2.2pt];}
+\foreach \x in {38,59}{\fill[figochre] (\x,0) circle[radius=2.2pt];}
+\draw[fill=white,draw=ink,line width=1pt] (19,0) circle[radius=3.1pt];
+\node[text=figblue] at (23,1.22) {$\{0,19,40\}$};
+\node[text=figochre] at (38,-1.25) {$\{19,38,59\}$};
+\node[figlabel,anchor=west] at (0,1.75) {$L=2,\ d_0=0,\ d_1=19,\ d_2=40,\ M=81$};
+\end{tikzpicture}
+\caption[The unique-difference construction in a concrete instance]{For two noncentral positions the offset formula gives $0,19,40$ modulo $81$. Their positive differences are $19,21,40$; the directed nonzero differences are distinct modulo $81$. The two blocks translated by $0$ and $19$ meet only at residue $19$. The example suppresses type coordinates; retaining them cannot create new overlaps.}\label{fig:research:offset}
+\end{figure}
+
+Copy the assigned exact tables of each template to each of its translated blocks. Exact supports of size at least two belong to at most one block, so the prescription is consistent. One-types agree at all shared vertices. Set all other nonsingleton exact tables false. The cardinality $|P|M$ is singly exponential because $M=O((L+1)^3)$.
+
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[mathfig]
+
+\coordinate (a) at (0,0);\coordinate (b) at (1.35,1.05);\coordinate (c) at (1.35,-1.05);\coordinate (d) at (3.45,0);\coordinate (e) at (4.8,1.05);\coordinate (f) at (4.8,-1.05);
+\begin{scope}[on background layer]
+\filldraw[fill=sage!20,draw=ink,rounded corners=14pt,semithick] (-.5,0)--(1.35,1.65)--(2.4,0)--(1.35,-1.65)--cycle;
+\filldraw[fill=figblue!12,draw=figblue,rounded corners=14pt,semithick] (1.35,-1.05)--(3.45,-1.75)--(5.35,-.65)--(5.35,1.65)--(3.45,1.45)--cycle;
+\end{scope}
+\foreach \p/\lab in {a/c_1,b/u,c/v,d/c_2,e/w,f/z}{\node[vertex] at (\p) {$\lab$};}
+\node[selected] at (c) {$v$};\node[figlabel] at (.45,1.82) {block $B_1$};\node[figlabel] at (4.7,1.95) {block $B_2$};
+\draw[arrow] (1.35,-2.05) -- (1.35,-1.4);\node[figlabel] at (1.35,-2.3) {one shared element};
+\node[align=left,anchor=west,font=\small] at (6.1,.2) {No shared support\\of size $\ge2$.\\[4pt] One-types agree\\at the intersection.};
+
+\end{tikzpicture}
+\caption[The one-point overlap invariant]{Two translated witness blocks may share a vertex, but never two. Hence no exact relational table on a support of size at least two can receive incompatible prescriptions from the two blocks.}\label{fig:reader:blocks}
+\end{figure}
+
+\section{Verification of the normal form}
+The requirements for witnesses of specified one-types hold since every type in $P$ is realized.
+For an instance of \eqref{sup:E}, if its guard has singleton support, its element is the center of a block; that block supplies the witness. If its guard has nonsingleton support, that exact support is assigned by a unique block and contains its center. It was processed in that template, so the witness again exists. Uniform matrices see the same exact table, equality pattern and one-types as in the template. The same reasoning covers the empty-inner-tuple case.
+
+Consider \eqref{sup:U} with both guards true and with $\theta_j$ true. Let $S$ and $T$ be the exact supports of the outer and inner guards; $S\subseteq T$. If $T$ is a singleton, all atoms are determined by its one-type and equality, and the requirement holds as in $A$. If $|T|\ge2$, its true inner guard belongs to a unique block. Map $T$ to $A$ by the map of that template. It is injective on $T$ and preserves the exact table and all the one-types. If $|S|\ge2$, the true outer guard must also belong to a block containing $S$. By the one-point intersection property, this is the same block. Its exact table on $S$ is therefore copied from the \emph{same} template map, and its image in $A$ is the restriction of the image of $T$. If $S$ is a singleton the one-type suffices. In all cases both guards and $\theta_j$ are true of the image assignment in $A$. It follows that $\eta_j$ holds in $A$. Uniformity transfers it back along the table of $T$, including equality and unary facts. This proves every universal requirement.
+
+We have thus obtained a finite model of exponential size for the normal form. The reduct satisfies the original sentence by the normal-form lemma; the normal-form length is polynomial in the input length. \qed

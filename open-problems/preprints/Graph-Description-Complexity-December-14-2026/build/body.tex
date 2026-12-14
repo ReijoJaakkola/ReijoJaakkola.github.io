@@ -1,0 +1,54 @@
+\workedexample{One rectangle describes four edges}{On four vertices, suppose that both $a_1,a_2$ have edges to both $a_3,a_4$. Rather than listing four ordered pairs separately, the block is described by $(x=a_1\lor x=a_2)\land(y=a_3\lor y=a_4)$. Here the $a_i$ stand for quantified names, not added constant symbols. Grouping common patterns in a larger adjacency matrix is the idea behind the upper bound. Its quantitative cost is the sum of the sizes of the two sides of each rectangle, rather than merely the number of rectangles.}
+
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[mathfig]
+
+\foreach \i/\j in {0/2,0/3,0/5,1/2,1/5,2/0,2/1,3/0,5/0,5/1}{\fill[sage!55] (.55*\j,-.55*\i) rectangle ++(.55,-.55);}
+\foreach \i in {0,...,6}{\draw[wire] (0,-.55*\i)--(3.3,-.55*\i);\draw[wire] (.55*\i,0)--(.55*\i,-3.3);}
+\foreach \i in {0,...,5}{\pgfmathtruncatemacro\n{\i+1}\node[figlabel] at (.55*\i+.275,.3) {\n};\node[figlabel] at (-.3,-.55*\i-.275) {\n};}
+\draw[figblue,very thick] (0,0) rectangle (3.3,-1.1);
+\foreach \j in {2,5}{\draw[figochre,very thick] (.55*\j,0) rectangle ++(.55,-1.1);}
+\draw[arrow] (3.65,-.55)--(4.65,-.55);
+\node[anchor=west] at (4.9,.05) {$B=\{1,2\}$};
+\node[anchor=west,text=figochre] at (4.9,-.6) {$Y_{B,\{1,2\}}=\{3,6\}$};
+\node[anchor=west] at (4.9,-1.25) {$Y_{B,\{1\}}=\{4\}$};
+\node[anchor=west] at (4.9,-1.9) {$Y_{B,\varnothing}=\{1,2,5\}$};
+\node[anchor=west,align=left,font=\small] at (4.9,-2.9) {Equal column patterns in a block\\share one description.};
+
+\end{tikzpicture}
+\caption[Rectangle compression of adjacency]{A symmetric adjacency matrix of a six-vertex graph. In the first two rows, columns 3 and 6 have the same nonzero pattern. The rectangle $\{1,2\}\times\{3,6\}$ is encoded by two short disjunctions of vertex names. Here $Y_{B,S}$ is the set of columns that, within the rows in $B$, are nonzero exactly in the rows in $S$. The sets need not be consecutive intervals.}\label{fig:reader:rectangles}
+\end{figure}
+
+\section{A uniform upper bound and the typical lower bound}
+\begin{theorem}
+Every simple $n$-vertex graph $G$, $n\ge2$, has a first-order sentence of size $O(n^2/\log n)$ defining $G$ up to isomorphism. For almost all labeled $n$-vertex graphs the minimum size is $\Theta(n^2/\log n)$. The result also holds for almost all unlabeled graphs. Here atoms, connectives and quantifiers have unit cost; variable indices are not charged by their bit length.
+\end{theorem}
+\begin{proof}
+
+\par\smallskip\noindent\textbf{Upper bound.}\enspace Apply the pointwise upper bound of \cite[Theorem~1]{ms:polycomplex} with one binary predicate. Its general block decomposition specializes to the rectangles in Figure~\ref{fig:reader:rectangles}, and defines the given graph among all structures. This yields $O(n^2/\log n)$.
+
+\par\smallskip\noindent\textbf{Lower bound.}\enspace Modulo systematic renaming of bound variables, the number of FO sentences of size at most L over a fixed graph vocabulary is at most $2^{O(L\log(L+2))}$: each syntax tree has O(L) nodes, and only O(L) possible variable names are needed. Every defining sentence specifies at most one isomorphism class, which contains at most $n!$ labeled graphs. For $L=cn^2/\log n$ with a sufficiently small fixed $c>0$, the fraction of labeled graphs with complexity \ensuremath{\le} L is at most
+
+\[
+\frac{n!\,2^{O(L\log(L+2))}}{2^{n(n-1)/2}}=2^{-\Omega(n^2)}.
+\]
+
+For unlabeled graphs use the lower bound $2^{n(n-1)/2}/n!$ on the number of classes instead. This proves the claimed typical bound. The argument is a formula-size result, not a bit-length compression to $o(n^2)$ bits. \end{proof}
+\section{Explicit graphs and Boolean circuit complexity}
+The arguments in the preceding section settle the almost-all bound, but give no polynomial-time deterministic construction. The following elementary reduction quantifies the obstacle.
+
+\begin{theorem}[Small circuits give short descriptions]\label{graph:thm:circuit}
+Write $C_{\mathrm{FO}}(G)$ for the minimum size of a first-order sentence defining the graph $G$ up to isomorphism. Let $G$ have $n$ vertices, and suppose that its adjacency function on binary vertex indices has a Boolean circuit of size $s$ with bounded fan-in. Then
+\[
+ C_{\mathrm{FO}}(G)=O(n\log n+s)
+\]
+where formula size counts atoms, connectives and quantifiers at unit cost. Consequently a deterministic polynomial-time construction (in $n$) of graphs with $C_{\mathrm{FO}}(G_n)=\Omega(n^2/\log n)$ would yield a language in $\mathrm E=\mathrm{DTIME}(2^{O(m)})$ with Boolean circuit complexity $\Omega(2^m/m)$ at all sufficiently large input lengths $m$.
+\end{theorem}
+\begin{proof}
+Existentially name the vertices $a_0,\ldots,a_{n-1}$, enforce that they enumerate the domain bijectively with the bit-partition distinctness conditions in \cite[Theorem~1]{ms:polycomplex}, and use $a_0,a_1$ as Boolean truth values (the case $n<2$ is trivial). Under $\forall x\forall y$, existentially choose variables encoding the bits of the indices of $x,y$. For each of the $O(\log n)$ bits require that its variable equals $a_1$ if and only if the corresponding vertex is one of the names with that bit set; require that it equals either $a_0$ or $a_1$. This costs $O(n\log n)$. Existentially choose one Boolean-valued variable for each circuit gate, enforce every gate's truth table by a constant-size formula using its input and output variables, and require $E(x,y)$ if and only if the output equals $a_1$. The gate constraints have size $O(s)$, so the resulting defining FO formula has the claimed size.
+
+Take $n=2^k$ and define a language whose length-$2k$ strings encode ordered pairs of vertex indices of $G_{2^k}$. Polynomial-time generation of the graph means membership can be decided in $2^{O(k)}$ time; the adjacent vertex lookup also takes at most that time. The assumed FO lower bound and the upper bound just proved imply a circuit lower bound $\Omega(2^{2k}/k)$, since $n\log n=o(n^2/\log n)$. On odd lengths ignore the final bit and apply the even-length function; restriction of circuits gives the same asymptotic lower bound. This is the asserted near-maximal general Boolean circuit lower bound.
+\end{proof}
+A randomized construction, by contrast, follows immediately from the previous counting proof: output independent fair edge bits, and with probability $1-2^{-\Omega(n^2)}$ the output meets the lower bound for a sufficiently small fixed constant. This does not give a deterministic explicit family or efficient certification of a specific output. We do not claim the deterministic problem solved.

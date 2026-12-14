@@ -1,0 +1,200 @@
+The construction below constrains definability differently from the preservation theorem of \emph{Preservation in guarded ordered logic}~\cite{ms:preservation}: an interpolant may use only the shared predicates and only their common signs.
+
+\workedexample{Polarity in a guard}{In $\exists y(R(x,y)\land P(y))$, both $R$ and $P$ are positive. In $\forall y(R(x,y)\to P(y))$, $R$ is negative and $P$ is positive. Enlarging $R$ can help the first formula and hurt the second. An ordinary interpolant may use any shared symbol in either sign; a Lyndon interpolant cannot. The matching lemma below therefore transfers positive guards from the antecedent side and negative guards in the opposite direction. Figure~\ref{fig:reader:guard-polarity} illustrates these two requirements.}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[mathfig]
+
+\node[figlabel] at (1.6,2.5) {positive guard $R$};\node[figlabel] at (7,2.5) {negative guard $S$};
+\foreach \off/\i in {0/p,5.4/n}{
+\node[vertex] (\i a) at (\off,1.45) {$a$};\node[vertex] (\i b) at (\off+3.2,1.45) {$b$};
+\node[bluevertex] (\i c) at (\off,0) {$c$};\node[bluevertex] (\i d) at (\off+3.2,0) {$d$};
+\draw[figgray,dashed] (\i a)--(\i b);\draw[figgray,dashed] (\i c)--(\i d);
+}
+\draw[figblue,thick,->] (pa)--node[left] {$R$}(pc);\draw[figblue,thick,->] (pb)--node[right] {$R$}(pd);
+\draw[figochre,thick,->] (na)--node[left] {$S$}(nc);\draw[figochre,thick,->] (nb)--node[right] {$S$}(nd);
+\draw[arrow] (.55,-.65)--node[below,figlabel]{request}(2.65,-.65);
+\draw[arrow] (8.05,-.65)--node[below,figlabel]{request}(5.95,-.65);
+
+\end{tikzpicture}
+\caption[The directions of signed guard matching]{For corresponding anchors $a,b$, a positive shared guard true at an extension on the antecedent side must admit a matching extension on the consequent side. For a negative shared guard the demand travels in the opposite direction. The dashed connectors represent matching of the extended tuples, not edges in either original structure.}\label{fig:reader:guard-polarity}
+\end{figure}
+
+Section~5 of~\cite{mc:BednarczykJ22} asks whether guarded ordered logics have interpolation properties stronger than Craig interpolation. Here we address Lyndon interpolation for two of the three guarded ordered fragments. The central issue is that a guard private to one side may have no matching guard on the other side. The construction below pairs precisely the portions of such a branch that can reach a guard of the appropriate shared polarity.
+
+\section{Statement and signed theories}
+
+Throughout, let $G$ be the guarded prefix fragment $\bkmcGprefix$ or the guarded forward fragment $\bkmcGinfix$, as defined in~\cite{mc:BednarczykJ22}. Vocabularies are finite, relational and equality-free, and domains are non-empty. We use logical truth constants. A permitted affix is a prefix in the former logic and a contiguous infix in the latter; the empty tuple is permitted in either. As in \emph{Preservation in guarded ordered logic}~\cite{ms:preservation}, we write guarded quantifier blocks as extensions of an affix by final coordinates. In negation normal form they are of the shapes
+\[
+  \exists\bar y\,(R(\bar x\bar y)\land\eta),
+  \qquad
+  \forall\bar y\,(R(\bar x\bar y)\to\eta).
+\]
+Here the guard contains every free variable of the body and all variables of the block (vacuous quantifiers can be removed). Unguarded quantification of a single free variable is also allowed. In the displayed shapes, guard occurrences have positive sign in existential blocks and negative sign in universal blocks. Boolean combinations of formulas on permitted affixes of a tuple are allowed in its context. In the forward fragment we use the appropriate consecutive indices when shifting a formula to an infix; sentences are always usable as closed subformulas.
+
+\begin{theorem}[Lyndon interpolation in guarded ordered logic]\label{res:guardlyndon}
+Let $G$ be the equality-free guarded prefix fragment $\bkmcGprefix$ or guarded forward fragment $\bkmcGinfix$, and write $\operatorname{Pos}(\xi)$ and $\operatorname{Neg}(\xi)$ for the sets of predicates occurring positively and negatively in $\xi$, guards included. If $\varphi,\psi\in G$ are sentences and $\varphi\models\psi$, there is a sentence $\theta\in G$ with
+\[
+ \varphi\models\theta\models\psi,
+ \qquad
+ \begin{aligned}
+ \operatorname{Pos}(\theta)&\subseteq
+ \operatorname{Pos}(\varphi)\cap\operatorname{Pos}(\psi),\\
+ \operatorname{Neg}(\theta)&\subseteq
+ \operatorname{Neg}(\varphi)\cap\operatorname{Neg}(\psi).
+ \end{aligned}
+\]
+The same conclusion holds for formulas $\varphi(\bar x),\psi(\bar x)$ in a common tuple $\bar x$ of free variables permitted by $G$, with the interpolant $\theta(\bar x)$ in the same tuple.
+\end{theorem}
+
+Fix $\beta=\neg\psi$ and write
+\[
+ A^+=\operatorname{Pos}(\varphi),\quad A^-=\operatorname{Neg}(\varphi),
+ \qquad B^+=\operatorname{Pos}(\beta),\quad B^-=\operatorname{Neg}(\beta).
+\]
+The allowed positive and negative symbols of the desired interpolant are
+\[
+ P=A^+\cap B^-,\qquad N=A^-\cap B^+.
+\]
+Let $S$ consist of the $G$-formulas with positive predicates only from $P$ and negative predicates only from $N$. Equivalently, use negation normal form with positive atoms from $P$, negative atoms from $N$, conjunctions, disjunctions, truth constants, existential blocks with guards from $P$, universal blocks with guards from $N$, and the allowed unguarded singleton quantifiers. The empty signature causes no difficulty.
+
+For corresponding tuples of structures $\mathfrak A$ and $\mathfrak B$ put $\bar a\sqsubseteq\bar b$ if every $S$-formula on any permitted affix of $\bar a$ that holds there holds on the corresponding affix of $\bar b$. Include the empty affix. This relation restricts to affixes, since an affix of an affix is again an affix. In particular, for a predicate of matching arity,
+\begin{align}
+ R\in P,\quad \bar a\sqsubseteq\bar b,\quad R^{\mathfrak A}(\bar a)
+ &\ \Longrightarrow\ R^{\mathfrak B}(\bar b),\label{res:pos}\\
+ R\in N,\quad \bar a\sqsubseteq\bar b,\quad R^{\mathfrak B}(\bar b)
+ &\ \Longrightarrow\ R^{\mathfrak A}(\bar a).\label{res:neg}
+\end{align}
+
+\begin{lemma}[Signed extension matching]\label{res:signedmatch}
+Suppose both structures are countably saturated over finite parameter sets and $\bar a\sqsubseteq\bar b$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If $R\in P$ and $\mathfrak A\models R(\bar a\bar c)$, where $\bar c$ is non-empty, there exists $\bar d$ with $\mathfrak B\models R(\bar b\bar d)$ and $\bar a\bar c\sqsubseteq\bar b\bar d$.
+\item If $R\in N$ and $\mathfrak B\models R(\bar b\bar d)$, where $\bar d$ is non-empty, there exists $\bar c$ with $\mathfrak A\models R(\bar a\bar c)$ and $\bar a\bar c\sqsubseteq\bar b\bar d$.
+\item From the empty tuple, either side can request a singleton, and the other side has a matching singleton, with the same direction of inclusion.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For (i), collect all $S$-formulas on affixes of $\bar a\bar c$ that are true at the indicated positions in $\mathfrak A$. Each finite collection $\chi_1,\ldots,\chi_m$ is witnessed by the actual extension, so
+\[
+ \mathfrak A\models
+ \exists\bar y\bigl(R(\bar a\bar y)\land\textstyle\bigwedge_i\chi_i\bigr).
+\]
+The displayed formula, with variables in place of parameters, belongs to $S$. Consequently its counterpart holds at $\bar b$. The type requiring the guard and all collected formulas is finitely satisfiable in $\mathfrak B$; saturation supplies $\bar d$.
+
+For (ii), collect all $S$-formulas $\chi$ on affixes of $\bar b\bar d$ that are false there. We seek a tuple in $\mathfrak A$ realizing the guard and all negations $\neg\chi$. If a finite collection of these requirements were inconsistent at $\bar a$, then
+\[
+ \mathfrak A\models
+ \forall\bar y\bigl(R(\bar a\bar y)\to\textstyle\bigvee_i\chi_i\bigr).
+\]
+This formula belongs to $S$ because $R\in N$. It would hold at $\bar b$, contradicting the chosen $\bar d$. Saturation provides the required tuple, since the finite vocabulary and finite parameter set make the collected type countable. The absence of any $S$-formula true on the $A$-tuple and false on the $B$-tuple is exactly inclusion. For (iii) repeat (i) and (ii) using unguarded singleton quantification from the empty tuple, with the guard omitted.
+\end{proof}
+
+\section{Signed amalgamation}
+
+\begin{lemma}[Amalgamation]\label{res:signedamalg}
+Let $\mathfrak A,\mathfrak B$ be as in Lemma~\ref{res:signedmatch}, with $\bar a_0\sqsubseteq\bar b_0$. There is a structure $\mathfrak C$ and an equally long tuple $\bar w_0$ such that:
+\begin{itemize}
+\item every $G$-formula with signs confined to $A^+,A^-$ true at $\bar a_0$ is true at $\bar w_0$;
+\item every $G$-formula with signs confined to $B^+,B^-$ true at $\bar b_0$ is true at $\bar w_0$.
+\end{itemize}
+For sentences take the three designated tuples to be empty.
+\end{lemma}
+
+\begin{proof}
+\emph{The invariants.}
+We build a domain from finite ordered bags of distinct elements, adding fresh elements whenever a bag is extended. A tuple is recorded if it is an affix of some bag (also record the empty tuple and every singleton). Its record contains one or both images $a(t)$ and $b(t)$, of the same length as $t$, in the respective source structures.
+The requirements on records are:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item Each existing image restricts to images on all permitted affixes of the record, and these restrictions are coherent whenever a tuple is encountered again.
+\item If both images exist, $a(t)\sqsubseteq b(t)$.
+\item An $A$-only record $t$ has no extension $a(t)\bar c$ in any relation $R\in P$, including $\bar c=\epsilon$. A $B$-only record has the analogous property for $N$.
+\item The empty tuple and all singletons have both images.
+\end{enumerate}
+In particular, (3) forbids a shared guard of the relevant sign anywhere along a forward continuation of an unpaired tuple. The prohibition includes the case where the tuple itself is a guard.
+
+Initialize the empty record with the empty images. If a distinguished non-empty tuple is specified, take a bag $\bar w_0$ of fresh distinct elements with images $\bar a_0,\bar b_0$, recording the restrictions to all its affixes. For the prefix logic a singleton at an internal position is not a prefix of that bag; record such a singleton independently with a pair of matched images supplied by Lemma~\ref{res:signedmatch}(iii). There is no requirement that its image as a singleton agree with its coordinate in a longer tuple of which it is not an allowed affix. For the forward logic all singletons are already covered. This establishes the invariants initially.
+
+\emph{Witness requests.}
+At every stage, for each record $t$ with an $A$-image, and each extension $a(t)\bar c$ with $\bar c\ne\epsilon$ satisfying an $A$-positive guard, make a bag $t\bar u$ where $\bar u$ consists of fresh distinct elements. The new bag has $A$-image $a(t)\bar c$. Perform the analogous requests for $B$-images and $B$-positive guards. Also realize every singleton request from the empty record on each side, using the matched singleton from Lemma~\ref{res:signedmatch}(iii). In the following we explain how to assign records for an $A$-led guard request. For a $B$-led request interchange the sides, replace $P$ by $N$, and use the backward half of Lemma~\ref{res:signedmatch}. All requests at a stage use mutually disjoint sets of fresh elements.
+
+\emph{Which parts must be paired.}
+For a newly created $A$-led bag $t\bar u$, the $A$-image of each permitted affix is determined by restriction. Every wholly old affix is already an affix of the anchor $t$, so its image is unchanged. Call a non-empty permitted affix $I$ active if either $|I|=1$ or its $A$-image can be extended (possibly by zero coordinates) to a tuple in some relation $R\in P$. All non-empty prefixes of an active affix are active. In the prefix logic only prefixes of the bag are considered here; its omitted singleton records will be added last.
+
+Consider the inclusion-maximal active affixes of the new bag. In the prefix logic there is at most one. In the forward logic they are intervals, and two distinct maximal intervals cannot have the same left or right endpoint. When ordered by increasing left endpoint, their right endpoints strictly increase as well. Process them in this order.
+
+For such an interval $I$ wholly inside the old anchor, its record is already paired: either it is a singleton, or it is not allowed to be $A$-only by (3). So skip it. Otherwise its intersection with the old anchor is a prefix of $I$, if non-empty, and its intersection with any previously processed maximal interval is also a prefix of $I$, if non-empty. Every non-empty such intersection is active and paired: for the anchor use (3) and (4); for a previously processed interval use the recorded restrictions of its two images. In the prefix case the same assertion holds with the old prefix as the only possible constraint.
+
+These prefixes form a chain under containment. Let $K$ be the longest of them, or the empty tuple if all intersections are empty. It is paired, and every previously assigned $B$-image on an affix of $I$ is contained in $K$. Indeed, an old-only affix must lie inside the old anchor, and the only other existing $B$-records involving new elements were assigned as affixes of earlier processed intervals. Those restrictions agree by (1).
+
+If $K=I$ no assignment is necessary. Otherwise, when the $A$-image of $I$ admits a $P$-guard extension, choose one. It is a proper extension of $a(K)$, since $K$ is shorter than $I$. Apply Lemma~\ref{res:signedmatch}(i) at $K$ to that extension. Restrict its matching $B$-image first to the prefix corresponding to $I$, then to all permitted affixes of $I$. The inclusion condition holds on all these restrictions. The existing $B$-image of $K$ is preserved, and thus all earlier assignments in the intersection are preserved. If $I$ is active only as a singleton with no $P$-guard extension, then $K$ is empty and Lemma~\ref{res:signedmatch}(iii) gives its $B$-image directly.
+
+This finishes the processing of active intervals. All are contained in maximal ones, so every still-unpaired affix of the bag satisfies (3). Add omitted singleton records in the prefix case, using a matched pair from the empty record. These singleton records are not affixes of the longer bag at the internal positions in question, so they introduce no competing restriction. In the forward case every singleton is already paired.
+
+We have thus extended the records without violating any of the invariants. In particular, the assignment to a wholly old tuple is never changed: the only affixes of active intervals lying entirely in the anchor are contained in the already paired intersection. Nor can two new bags interfere, since their fresh elements are disjoint. This proves that the stage construction can be continued for all requests, through countably many stages. Every record at any stage has all its requests realized at a subsequent stage. Each stage is set-sized.
+
+\emph{Interpreting the relations.}
+Use the union of the constructed domains, which is non-empty by singleton requests. On a recorded tuple $t$ of the arity of $R$, put
+\begin{equation}\label{res:union}
+\begin{split}
+ R^{\mathfrak C}(t)\quad\Longleftrightarrow\quad&
+ \bigl(R\in A^+\text{ and }a(t)\text{ exists and }R^{\mathfrak A}(a(t))\bigr)\\
+ &\lor\bigl(R\in B^+\text{ and }b(t)\text{ exists and }R^{\mathfrak B}(b(t))\bigr).
+\end{split}
+\end{equation}
+Set all unrecorded tuples false. For nullary predicates use the empty record in~\eqref{res:union}. At any record with an $A$-image, every $A$-positive atom true in the source is true in $\mathfrak C$. Moreover, if $R\in A^-$ and $R^{\mathfrak C}(t)$, then $a(t)$ exists and $R^{\mathfrak A}(a(t))$. To see this, if the first disjunct holds the assertion is immediate. Otherwise the second disjunct holds, so $R\in A^-\cap B^+=N$. A $B$-only record would contradict (3) using the zero-coordinate extension. Hence the record is paired, and~\eqref{res:neg} gives the assertion. The symmetric argument using~\eqref{res:pos} proves that every $B$-positive atom true in the source survives, and for $R\in B^-$ every true $C$-atom has a $B$-image satisfying it. These assertions are stronger than the preservation of all signed literals at recorded images: they guarantee the existence of the necessary image at a target of a negative guard.
+
+\emph{Transfer of signed formulas.}
+We show by induction on negation normal form that truth of every formula with signs confined to $A^+,A^-$ on any record with an $A$-image implies truth at the record in $\mathfrak C$. The simultaneous statement for $B$ follows by the same reasoning. Atomic and Boolean cases follow from~\eqref{res:union}, the preceding assertions, and the coherence on permitted affixes. Consider an existential guarded block whose free tuple is the current affix. A witnessing guard belongs to $A^+$, so the corresponding witness request was realized if there are new coordinates. Its guard is true in $\mathfrak C$, its image is the prescribed witness, and the body transfers by induction. A block with no new coordinates requires only the already verified atomic and Boolean cases.
+
+For a universal guarded block, let an arbitrary extension of the current affix satisfy the guard in $\mathfrak C$. This guard belongs to $A^-$. By the assertion just proved its target is recorded with an $A$-image and the same guard is true there. The anchor is a prefix of the target, hence a permitted affix for either of the two logics. By coherence its image is the current source anchor. The source universal formula therefore entails the body on that image, and induction transfers the body. Unguarded singleton existentials are handled by the singleton requests, and unguarded singleton universals by (4). Closed subformulas use the empty record. This proves the two transfer statements, in particular at $\bar w_0$.
+\end{proof}
+
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[mathfig]
+
+\foreach \i in {1,...,8}{\node[vertex] (w\i) at (\i*.9,0) {$w_{\i}$};}
+\draw[ink,very thick,rounded corners=3pt] (.65,.45)--(.65,.8)--(4.75,.8)--(4.75,.45);
+\node[figlabel] at (2.7,1.08) {earlier interval $I$};
+\draw[figblue,very thick,rounded corners=3pt] (3.35,-.45)--(3.35,-.8)--(7.45,-.8)--(7.45,-.45);
+\node[figlabel,text=figblue] at (5.4,-1.1) {later interval $J$};
+\begin{scope}[on background layer]\fill[sage!25,rounded corners=4pt] (3.25,-.36) rectangle (4.85,.36);\end{scope}
+\node[figlabel] at (4.05,1.75) {$I\cap J=(w_4,w_5)$};\draw[arrow] (4.05,1.5)--(4.05,.4);
+\node[align=left,anchor=west,font=\small] at (8.0,0) {The overlap is\\a prefix of $J$.};
+
+\end{tikzpicture}
+\caption[Overlaps of maximal active intervals]{The interval-overlap invariant in signed forward amalgamation. Maximal active intervals are processed from left to right with increasing right endpoints. Each intersection with an earlier interval is a prefix of the later one. Such prefixes are nested, so their longest member determines the matching constraint.}\label{fig:reader:intervals}
+\end{figure}
+
+\section{Consequences}
+
+\begin{proof}[Proof of Theorem~\ref{res:guardlyndon}]
+Suppose no signed interpolant exists. Let $\Gamma$ consist of all $S$-consequences of $\varphi$ in the designated context. The set $\Gamma\cup\{\beta\}$ has a model $\mathfrak B,\bar b_0$: otherwise a finite conjunction from $\Gamma$ entails $\psi$ and is the desired interpolant. This is just first-order compactness, using fresh parameter constants for the designated free variables if there are any.
+
+The theory consisting of $\varphi$ and the negations of all $S$-formulas on the designated tuple (including its affixes) false at $\mathfrak B,\bar b_0$ is consistent. If a finite subset were inconsistent, $\varphi$ would entail the disjunction of those false formulas. That disjunction belongs to $\Gamma$, contrary to its falsity in $\mathfrak B$. Choose a model $\mathfrak A,\bar a_0$ of this theory. Thus $\bar a_0\sqsubseteq\bar b_0$. Pass to countably saturated elementary extensions, preserving this inclusion on the designated tuples. Lemma~\ref{res:signedamalg} yields $\mathfrak C,\bar w_0\models\varphi\land\beta$, contradicting the original entailment.
+\end{proof}
+
+\begin{corollary}[Finite entailment and effectivity]\label{res:finiteinter}
+Lyndon interpolation for sentences of the guarded prefix fragment $\bkmcGprefix$ or the guarded forward fragment $\bkmcGinfix$ also holds when entailment is taken over finite structures. A Lyndon interpolant of an entailment can be computed effectively.
+\end{corollary}
+\begin{proof}
+Every Boolean combination involved is a sentence of the guarded fragment, which has the finite model property~\cite{new:Guarded99}. Thus finite entailment between the input sentences is equivalent to unrestricted entailment; the interpolant for unrestricted entailment works also over finite models. To compute it, enumerate syntactically valid $S$-sentences and decide the two guarded satisfiability problems $\varphi\land\neg\theta$ and $\theta\land\neg\psi$. Guarded satisfiability is decidable, and Theorem~\ref{res:guardlyndon} guarantees eventual success on entailments. No size or time bound is asserted here.
+\end{proof}
+
+\begin{corollary}[Monotone sentences have positive equivalents]\label{res:positivity}
+A sentence of the guarded prefix fragment $\bkmcGprefix$ or the guarded forward fragment $\bkmcGinfix$ that is monotone increasing in a relation $R$ has an equivalent sentence of the same fragment in which $R$ occurs only positively. Dually, monotone decrease gives an equivalent sentence with only negative occurrences. These conclusions also hold for any specified family of predicates with prescribed directions of monotonicity.
+\end{corollary}
+\begin{proof}
+Let $R'$ be fresh, of the same arity $r$ as $R$, and write $\varphi'$ for $\varphi$ with $R$ renamed to $R'$. For monotone increase, the entailment
+\[
+ \varphi'\land\forall x_1\cdots\forall x_r
+       (R'(x_1,\ldots,x_r)\to R(x_1,\ldots,x_r))
+ \ \models\ \varphi
+\]
+holds by hypothesis. The inclusion sentence is in both fragments, with $R'$ as its guard (for arity zero it is an implication of atoms). In the left premise $R$ occurs only positively and the fresh $R'$ is absent from the conclusion. Apply Theorem~\ref{res:guardlyndon} to obtain a signed interpolant $\theta$ in the original vocabulary with only positive $R$-occurrences. Taking $R'=R$ in any model of $\varphi$ shows $\varphi\models\theta$; the reverse entailment is part of interpolation. For monotone decrease reverse the inclusion, making $R$ the guard and negative on the left. For simultaneous directions introduce one fresh copy per specified predicate and conjoin the appropriate inclusion sentences. Changing their interpretations one at a time proves the initial entailment; the same interpolation argument gives all prescribed signs.
+\end{proof}
+
+The proof of Lemma~\ref{res:signedamalg} relies on prefixes of guard tuples being permitted affixes and on the ordered overlap property of intervals. It does not settle Lyndon interpolation for the guarded suffix fragment $\bkmcGsuffix$. \emph{Beth definability and relativized interpolation}~\cite{ms:bethotto} establishes a fixed-guard-vocabulary analogue of Otto interpolation by modifying the signed construction; other formulations are not treated.

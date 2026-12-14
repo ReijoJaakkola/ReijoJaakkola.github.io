@@ -1,0 +1,312 @@
+# Catalog of the open-problems collection.
+# _tools/build_open_problems.py reads this file to write CONTENTS.md, the README.md of every
+# manuscript and the title page (build/paper.tex) of every PDF.
+#
+# A family is one open problem, stated explicitly in a paper or the dissertation.
+#   quote / quote_tex          verbatim quotation (Markdown / LaTeX); "[…]" marks omissions
+#   statement / statement_tex  used instead of a quotation when none has been checked yet
+#   status                     "candidate" (claims a full answer) or "partial"
+# Strings in ''' ... ''' are literal: backslashes are kept as typed.
+
+[collection]
+date = "December 14, 2026"
+byline = "Curated by Reijo Jaakkola"
+bib_author = "{AI-written manuscript}"
+bib_note = "Curated by Reijo Jaakkola. Not peer reviewed"
+repo = "https://github.com/ReijoJaakkola/ReijoJaakkola.github.io"
+path = "open-problems"
+
+[status]
+candidate = "Candidate answer, written by AI. Not peer reviewed and not independently verified."
+partial = "Partial answer, written by AI. Not peer reviewed and not independently verified."
+
+# ---------------------------------------------------------------- 001
+[[family]]
+id = "001"
+title = "Is the ordered algebraic fragment GRA(s, E, ¬, C, ∩, ∃) decidable?"
+short = "Decidability of GRA(s, E, ¬, C, ∩, ∃)"
+source_short = "MFCS 2021"
+source = "R. Jaakkola, [*Ordered Fragments of First-Order Logic*](https://doi.org/10.4230/LIPIcs.MFCS.2021.62), MFCS 2021, Table 1 (p. 62:7) and Section 8 (p. 62:13)"
+source_tex = '''R.~Jaakkola, \emph{Ordered Fragments of First-Order Logic}, MFCS 2021, Table~1 (p.~62:7) and Section~8 (p.~62:13)'''
+quote = "Perhaps the most immediate technical problem is whether the logic GRA(s, E, ¬, C, ∩, ∃) is decidable."
+quote_tex = '''Perhaps the most immediate technical problem is whether the logic $\mathrm{GRA}(s, E, \neg, C, \cap, \exists)$ is decidable.'''
+answer = "Yes. Satisfiability is 4-NExpTime-complete; finite satisfiability is undecidable."
+status = "candidate"
+
+[[family.manuscript]]
+folder = "Ordered-Algebraic-Fragment-December-14-2026"
+title = "Satisfiability of the ordered algebraic fragment"
+abstract = "Satisfiability for the fragment GRA(s, E, ¬, C, ∩, ∃) of general relation algebra is 4-NExpTime-complete, and finite satisfiability is undecidable. The lower bound uses arithmetic gadgets, the upper bound a quantitative extension lemma for profiles."
+
+# ---------------------------------------------------------------- 002
+[[family]]
+id = "002"
+title = "What is the complexity of general relation algebra without cyclic permutation?"
+short = "GRA without cyclic permutation"
+source_short = "CSL 2023"
+source = "R. Jaakkola and A. Kuusisto, [*Complexity Classifications via Algebraic Logic*](https://doi.org/10.4230/LIPIcs.CSL.2023.27), CSL 2023, Section 1 (p. 27:3)"
+source_tex = '''R.~Jaakkola and A.~Kuusisto, \emph{Complexity Classifications via Algebraic Logic}, CSL 2023, Section~1 (p.~27:3)'''
+quote = "The only open case concerning the removal of a single operator is GRA \\ p. We leave the study of the complexity and decidability of subsystems of GRA there in this introductory article."
+quote_tex = '''The only open case concerning the removal of a single operator is $\mathrm{GRA}\setminus p$. We leave the study of the complexity and decidability of subsystems of GRA there in this introductory article.'''
+answer = "Satisfiability is NExpTime-complete. Every satisfiable term has a model of exponential size, and hardness holds already without equality and swap."
+status = "candidate"
+
+[[family.manuscript]]
+folder = "GRA-Without-Cyclic-Permutation-December-14-2026"
+title = "Relation algebra without cyclic permutation"
+abstract = "Without cyclic permutation, satisfiability in general relation algebra is NExpTime-complete. Every satisfiable term has a model of exponential size, and hardness holds already without equality and swap."
+
+# ---------------------------------------------------------------- 003
+[[family]]
+id = "003"
+title = "Satisfiability of polyadic Boolean modal logics with permutations"
+short = "Polyadic Boolean modal logics"
+source_short = "CSL 2023"
+source = "R. Jaakkola, [*Complexity of Polyadic Boolean Modal Logics: Model Checking and Satisfiability*](https://doi.org/10.4230/LIPIcs.CSL.2023.26), CSL 2023, Section 6 (pp. 26:16–26:17)"
+source_tex = '''R.~Jaakkola, \emph{Complexity of Polyadic Boolean Modal Logics: Model Checking and Satisfiability}, CSL 2023, Section~6 (pp.~26:16--26:17)'''
+quote = "For instance, one can most likely show that PML(p, s, ¬) has an ExpTime-complete satisfiability problem, which we have not yet been able to do. In this direction a natural intermediate problem would be to establish that PML(p, s) + ⟨E⟩ has an ExpTime-complete satisfiability problem […]. […] we are also quite confident that PML(p, s, ¬) could be extended with counting without affecting its ExpTime-completeness. Another obvious direction would be to show that if the number of accessibility relations and their arities are bounded by a constant, then the satisfiability problem of PML(p, s, ¬, ∩) extended with an equality operator I is ExpTime-complete."
+quote_tex = '''For instance, one can most likely show that $\mathrm{PML}(p, s, \neg)$ has an \textsc{ExpTime}-complete satisfiability problem, which we have not yet been able to do. In this direction a natural intermediate problem would be to establish that $\mathrm{PML}(p, s) + \langle E\rangle$ has an \textsc{ExpTime}-complete satisfiability problem [\dots]. [\dots] we are also quite confident that $\mathrm{PML}(p, s, \neg)$ could be extended with counting without affecting its \textsc{ExpTime}-completeness. Another obvious direction would be to show that if the number of accessibility relations and their arities are bounded by a constant, then the satisfiability problem of $\mathrm{PML}(p, s, \neg, \cap)$ extended with an equality operator $I$ is \textsc{ExpTime}-complete.'''
+answer = "PML(p, s) + ⟨E⟩ and PML(p, s, ¬) are ExpTime-complete, even with unbounded arities, and PML(I, p, s, ¬, ∩) is ExpTime-complete over bounded signatures. With tuple counting, which the paper expected to stay in ExpTime, the manuscript shows NExpTime-completeness."
+note = "The dissertation asks the question for PML(s, p, ¬) again, as Chapter 5, Question 2 (p. 149)."
+status = "candidate"
+
+[[family.manuscript]]
+folder = "Polyadic-Boolean-Modal-Logics-December-14-2026"
+title = "Satisfiability of polyadic Boolean modal logics"
+abstract = "Satisfiability of polyadic Boolean modal logic is ExpTime-complete when accessibility relations may be permuted and complemented, even with unbounded arities, and stays in ExpTime with equality and intersection over bounded signatures. It is NExpTime-complete with intersection when the arity is part of the input, and when successor tuples are counted."
+
+# ---------------------------------------------------------------- 004
+[[family]]
+id = "004"
+title = "Does every satisfiable sentence of the uniform guarded fragment have a model of exponential size?"
+short = "Exponential models for UGF"
+source_short = "Dissertation"
+source = "R. Jaakkola, [*Results on Computational Logics: Complexity, Expressivity and Model Theory*](https://urn.fi/URN:ISBN:978-952-03-4675-1), doctoral dissertation, Tampere University, 2026, Chapter 5, Question 1 (p. 149)"
+source_tex = '''R.~Jaakkola, \emph{Results on Computational Logics: Complexity, Expressivity and Model Theory}, doctoral dissertation, Tampere University, 2026, Chapter~5, Question~1 (p.~149)'''
+quote = "Does every satisfiable sentence φ of UGF have a model of size at most exponential with respect to the size of φ? We expect the answer to be yes and this would yield a new proof for the fact that the satisfiability problem for UGF is NExpTime-complete."
+quote_tex = '''Does every satisfiable sentence $\varphi$ of UGF have a model of size at most exponential with respect to the size of $\varphi$? We expect the answer to be yes and this would yield a new proof for the fact that the satisfiability problem for UGF is \textsc{NExpTime}-complete.'''
+answer = "Yes. For a fixed polynomial p, every satisfiable sentence φ has a finite model with at most 2<sup>p(|φ|)</sup> elements."
+status = "candidate"
+
+[[family.manuscript]]
+folder = "Exponential-Models-for-UGF-December-14-2026"
+title = "Exponential finite models for the uniform guarded fragment"
+abstract = "Every satisfiable sentence of the uniform guarded fragment has a finite model of exponential size. The construction assembles finite witnesses by controlling the exact supports of relational atoms, which uniformity makes possible."
+
+# ---------------------------------------------------------------- 005
+[[family]]
+id = "005"
+title = "How hard is it to construct Craig interpolants in the uniform one-dimensional guarded fragment?"
+short = "Craig interpolants in UGF₁"
+source_short = "Dissertation"
+source = "R. Jaakkola, [*Results on Computational Logics: Complexity, Expressivity and Model Theory*](https://urn.fi/URN:ISBN:978-952-03-4675-1), doctoral dissertation, Tampere University, 2026, Section 1.1.2 (p. 19)"
+source_tex = '''R.~Jaakkola, \emph{Results on Computational Logics: Complexity, Expressivity and Model Theory}, doctoral dissertation, Tampere University, 2026, Section~1.1.2 (p.~19)'''
+quote = "Our existence proofs for interpolants are non-constructive. They therefore leave open the computational complexity of constructing such interpolants, as well as the development of decision procedures for the corresponding interpolation problems."
+quote_tex = '''Our existence proofs for interpolants are non-constructive. They therefore leave open the computational complexity of constructing such interpolants, as well as the development of decision procedures for the corresponding interpolation problems.'''
+answer = "A type-elimination algorithm constructs interpolants of doubly exponential size and exponential quantifier rank, and of exponential DAG-size for bounded arity, within matching time bounds; lower bounds of the same exponential height hold. For unbounded arity the DAG-size question is tied to open problems in circuit complexity and remains open."
+status = "partial"
+
+[[family.manuscript]]
+folder = "Interpolants-in-UGF1-December-14-2026"
+title = "Craig interpolation in the uniform one-dimensional guarded fragment"
+abstract = "Craig interpolants for the uniform one-dimensional guarded fragment have doubly exponential size, exponential quantifier rank and, for bounded arity, exponential DAG-size, and lower bounds of the same exponential height hold. For unbounded arity, the DAG-size question is tied to open problems in circuit complexity."
+
+# ---------------------------------------------------------------- 006
+[[family]]
+id = "006"
+title = "Do the fluted and forward fragments have the projective Beth definability property?"
+short = "Projective Beth definability, fluted and forward logic"
+source_short = "MFCS 2022"
+source = "B. Bednarczyk and R. Jaakkola, [*Towards a Model Theory of Ordered Logics: Expressivity and Interpolation*](https://doi.org/10.4230/LIPIcs.MFCS.2022.15), MFCS 2022, Section 4.1 (p. 15:8)"
+source_tex = '''B.~Bednarczyk and R.~Jaakkola, \emph{Towards a Model Theory of Ordered Logics: Expressivity and Interpolation}, MFCS 2022, Section~4.1 (p.~15:8)'''
+quote = "We left open the question whether L<sub>suf</sub> and L<sub>inf</sub> have the Projective Beth Definability Property (PBDP)."
+quote_tex = '''We left open the question whether $L_{\mathrm{suf}}$ and $L_{\mathrm{inf}}$ have the Projective Beth Definability Property (PBDP).'''
+answer = "No. Projective Beth definability fails for both fragments, as the paper conjectured."
+status = "candidate"
+
+[[family.manuscript]]
+folder = "Ordered-Beth-Definability-December-14-2026"
+title = "Beth definability and relativized interpolation"
+abstract = "Projective Beth definability fails for the fluted and forward fragments. For the guarded prefix and guarded forward fragments, Lyndon interpolation holds even when all quantifiers must be guarded by a fixed set of relation symbols."
+
+# ---------------------------------------------------------------- 007
+[[family]]
+id = "007"
+title = "Łoś–Tarski and other preservation theorems for ordered logics"
+short = "Preservation theorems, ordered logics"
+source_short = "MFCS 2022"
+source = "B. Bednarczyk and R. Jaakkola, [*Towards a Model Theory of Ordered Logics: Expressivity and Interpolation*](https://doi.org/10.4230/LIPIcs.MFCS.2022.15), MFCS 2022, Section 5, item 1 (p. 15:13)"
+source_tex = '''B.~Bednarczyk and R.~Jaakkola, \emph{Towards a Model Theory of Ordered Logics: Expressivity and Interpolation}, MFCS 2022, Section~5, item~1 (p.~15:13)'''
+quote = "One example is to investigate the Łoś-Tarski Preservation Theorem as well as other preservation theorems. While we think that we already have a working construction for guarded ordered logics, the status of ŁTPT holding for L<sub>pre</sub>, L<sub>suf</sub>, and L<sub>inf</sub> is not clear."
+quote_tex = '''One example is to investigate the \L{}o\'{s}-Tarski Preservation Theorem as well as other preservation theorems. While we think that we already have a working construction for guarded ordered logics, the status of \L{}TPT holding for $L_{\mathrm{pre}}$, $L_{\mathrm{suf}}$, and $L_{\mathrm{inf}}$ is not clear.'''
+answer = "The Łoś–Tarski theorem holds for the guarded prefix and guarded forward fragments. Homomorphism preservation holds for both guarded fragments, also over finite structures, and for the unguarded prefix fragment. For the unguarded forward fragment, Ding's fluted counterexample transfers: Łoś–Tarski fails, while homomorphism preservation holds."
+note = "Later work by others settles the remaining cases: Yin (2026) proved the unguarded prefix case and, independently, the guarded suffix and forward cases; Ding (2026) refuted the fluted case. The manuscripts attribute these results."
+status = "partial"
+
+[[family.manuscript]]
+folder = "Guarded-Ordered-Los-Tarski-December-14-2026"
+title = "Preservation in guarded ordered logic"
+abstract = "The Łoś–Tarski theorem for the guarded prefix and guarded forward fragments: a sentence is preserved under substructures if and only if it is equivalent to a universal sentence of the same fragment. Related preservation results were obtained independently by Yin."
+
+[[family.manuscript]]
+folder = "Ordered-Homomorphism-Preservation-December-14-2026"
+title = "Homomorphisms and existential definability"
+abstract = "Homomorphism preservation for the guarded prefix and guarded forward fragments, also over finite structures, and for the unguarded prefix fragment. For the unguarded forward fragment, Ding's results on the fluted fragment transfer: homomorphism preservation holds, also over finite structures, and the Łoś–Tarski theorem fails."
+
+# ---------------------------------------------------------------- 008
+[[family]]
+id = "008"
+title = "Effective interpolation and interpolant existence for ordered logics"
+short = "Effective interpolation, interpolant existence"
+source_short = "MFCS 2022"
+source = "B. Bednarczyk and R. Jaakkola, [*Towards a Model Theory of Ordered Logics: Expressivity and Interpolation*](https://doi.org/10.4230/LIPIcs.MFCS.2022.15), MFCS 2022, Section 5, item 2 (p. 15:13)"
+source_tex = '''B.~Bednarczyk and R.~Jaakkola, \emph{Towards a Model Theory of Ordered Logics: Expressivity and Interpolation}, MFCS 2022, Section~5, item~2 (p.~15:13)'''
+quote = "Another work direction is to take a look at on effective interpolation, similarly to what has been proposed in […] as well as on the interpolant existence problem for L<sub>inf</sub> and L<sub>suf</sub> […]."
+quote_tex = '''Another work direction is to take a look at on effective interpolation, similarly to what has been proposed in [\dots] as well as on the interpolant existence problem for $L_{\mathrm{inf}}$ and $L_{\mathrm{suf}}$ [\dots].'''
+answer = "For the equality-free prefix fragment, uniform and Lyndon interpolants of exponential size are constructed explicitly. For the fluted and forward fragments, deciding whether an interpolant exists is Tower-complete when the shared vocabulary is unary. The general interpolant-existence problem remains open."
+note = "Yin (2026) independently established uniform interpolation and its effective construction for the ordered fragment; see also Schmidt and Yin (2026). The size bounds have not been compared with theirs."
+status = "partial"
+
+[[family.manuscript]]
+folder = "Prefix-Uniform-and-Lyndon-Interpolation-December-14-2026"
+title = "Uniform and Lyndon interpolation for the prefix fragment"
+abstract = "Uniform interpolants and Lyndon interpolants of exponential formula size for the equality-free prefix fragment of ordered first-order logic, by an explicit construction."
+
+[[family.manuscript]]
+folder = "Interpolant-Existence-Unary-Interface-December-14-2026"
+title = "Interpolant existence with a unary interface"
+abstract = "For the equality-free fluted and forward fragments, which lack Craig interpolation, deciding whether two sentences have an interpolant is Tower-complete when their shared vocabulary is unary."
+
+# ---------------------------------------------------------------- 009
+[[family]]
+id = "009"
+title = "Do guarded ordered logics have Lyndon or Otto interpolation?"
+short = "Lyndon and Otto interpolation, guarded ordered logics"
+source_short = "MFCS 2022"
+source = "B. Bednarczyk and R. Jaakkola, [*Towards a Model Theory of Ordered Logics: Expressivity and Interpolation*](https://doi.org/10.4230/LIPIcs.MFCS.2022.15), MFCS 2022, Section 5, item 2 (p. 15:13)"
+source_tex = '''B.~Bednarczyk and R.~Jaakkola, \emph{Towards a Model Theory of Ordered Logics: Expressivity and Interpolation}, MFCS 2022, Section~5, item~2 (p.~15:13)'''
+quote = "It is also interesting whether the guarded ordered logics enjoy stronger versions of interpolations, e.g. Lyndon’s interpolation or Otto’s interpolation."
+quote_tex = '''It is also interesting whether the guarded ordered logics enjoy stronger versions of interpolations, e.g.\ Lyndon's interpolation or Otto's interpolation.'''
+answer = "Lyndon interpolation holds for the guarded prefix and guarded forward fragments, and still holds when all quantifiers must be guarded by a fixed set of relation symbols, an analogue of Otto's interpolation. The guarded suffix (fluted) fragment is not covered."
+status = "partial"
+also = ["Ordered-Beth-Definability-December-14-2026"]
+
+[[family.manuscript]]
+folder = "Guarded-Ordered-Lyndon-Interpolation-December-14-2026"
+title = "Lyndon interpolation in guarded ordered logic"
+abstract = "Lyndon interpolation for the guarded prefix and guarded forward fragments: an interpolant exists that uses each shared predicate only with a sign it has in both sentences. The proof is a polarity-sensitive amalgamation."
+
+# ---------------------------------------------------------------- 010
+[[family]]
+id = "010"
+title = "Is every SCL sentence equivalent, over finite structures, to one that is determined on every finite structure?"
+short = "Determined SCL sentences, finite structures"
+source_short = "Dissertation"
+source = "R. Jaakkola, [*Results on Computational Logics: Complexity, Expressivity and Model Theory*](https://urn.fi/URN:ISBN:978-952-03-4675-1), doctoral dissertation, Tampere University, 2026, Section 4.6.1 (p. 139) and Chapter 5, Question 4 (p. 149)"
+source_tex = '''R.~Jaakkola, \emph{Results on Computational Logics: Complexity, Expressivity and Model Theory}, doctoral dissertation, Tampere University, 2026, Section~4.6.1 (p.~139) and Chapter~5, Question~4 (p.~149)'''
+quote = "Is every sentence of SCL equivalent over finite structures to a sentence of SCL which is determined in every finite structure?"
+quote_tex = '''Is every sentence of SCL equivalent over finite structures to a sentence of SCL which is determined in every finite structure?'''
+answer = "Yes. Over finite structures, every SCL sentence is equivalent to one whose evaluation games are determined. The proof interleaves the evaluation game with a reachability game for the complement."
+status = "candidate"
+
+[[family.manuscript]]
+folder = "Determined-SCL-on-Finite-Structures-December-14-2026"
+title = "Determined representations over finite structures"
+abstract = "On finite structures, every sentence of static computation logic (SCL) is equivalent to one whose evaluation games are determined. The construction interleaves reachability games."
+
+# ---------------------------------------------------------------- 011
+[[family]]
+id = "011"
+title = "Is satisfiability decidable for existentially looping SCL²?"
+short = "Existentially looping SCL²"
+source_short = "Dissertation"
+source = "R. Jaakkola, [*Results on Computational Logics: Complexity, Expressivity and Model Theory*](https://urn.fi/URN:ISBN:978-952-03-4675-1), doctoral dissertation, Tampere University, 2026, Chapter 5, Question 3 (p. 149)"
+source_tex = '''R.~Jaakkola, \emph{Results on Computational Logics: Complexity, Expressivity and Model Theory}, doctoral dissertation, Tampere University, 2026, Chapter~5, Question~3 (p.~149)'''
+quote = "Is the satisfiability problem of existentially looping SCL<sup>2</sup> decidable? If this were the case, it would be to the best of our knowledge the first decidable extension of FO<sup>2</sup> with recursion."
+quote_tex = '''Is the satisfiability problem of existentially looping $\mathrm{SCL}^2$ decidable? If this were the case, it would be to the best of our knowledge the first decidable extension of $\mathrm{FO}^2$ with recursion.'''
+answer = "Yes. Satisfiability and finite satisfiability are NExpTime-complete, and every satisfiable sentence has a model of exponential size."
+status = "candidate"
+
+[[family.manuscript]]
+folder = "Existentially-Looping-SCL2-December-14-2026"
+title = "Existentially looping two-variable static computation logic"
+abstract = "Satisfiability for the existentially looping two-variable fragment of static computation logic is NExpTime-complete. Choosing rank-minimizing representatives gives models of exponential size."
+
+# ---------------------------------------------------------------- 012
+[[family]]
+id = "012"
+title = "What is the least ordinal α for which α-bounded SCL is not contained in SCL?"
+short = "Separating ordinal for bounded SCL"
+source_short = "Dissertation"
+source = "R. Jaakkola, [*Results on Computational Logics: Complexity, Expressivity and Model Theory*](https://urn.fi/URN:ISBN:978-952-03-4675-1), doctoral dissertation, Tampere University, 2026, Chapter 5, Question 5 (p. 149)"
+source_tex = '''R.~Jaakkola, \emph{Results on Computational Logics: Complexity, Expressivity and Model Theory}, doctoral dissertation, Tampere University, 2026, Chapter~5, Question~5 (p.~149)'''
+quote = "It is straightforward to generalize finite bounded evaluation games to α-bounded evaluation games, where α is an ordinal. We call the resulting logic α-bounded SCL. […] Thus it is natural to ask what is the smallest countable ordinal α for which α-bounded SCL is not contained in SCL?"
+quote_tex = '''It is straightforward to generalize finite bounded evaluation games to $\alpha$-bounded evaluation games, where $\alpha$ is an ordinal. We call the resulting logic $\alpha$-bounded SCL. [\dots] Thus it is natural to ask what is the smallest countable ordinal $\alpha$ for which $\alpha$-bounded SCL is not contained in SCL?'''
+answer = "The least lightface Σ¹₁-reflecting ordinal, defined by parameter-free existential second-order reflection over the constructible hierarchy."
+note = "The dissertation does not define α-bounded games for infinite α. The manuscript bounds Verifier's winning rank by α, as in the seminar talk *Expressing boundedness in static computational logic* (January 2025), and shows that this agrees with the dissertation's bounded SCL at α = ω."
+status = "candidate"
+
+[[family.manuscript]]
+folder = "SCL-Separating-Ordinal-December-14-2026"
+title = "The first separating ordinal for SCL"
+abstract = "The least countable ordinal α for which static computation logic (SCL) with Verifier's winning rank bounded by α is not expressible in unbounded SCL is the least lightface Σ¹₁-reflecting ordinal, defined by parameter-free existential second-order reflection over the constructible hierarchy."
+
+# ---------------------------------------------------------------- 013
+[[family]]
+id = "013"
+title = "What is the complexity of the non-simplified counterfactual explanation problems?"
+short = "Counterfactual explanations"
+source_short = "JELIA 2025"
+source = "T. Geibinger, R. Jaakkola, A. Kuusisto, X. Liu and M. Vilander, [*Why This and Not That? A Logic-Based Framework for Contrastive Explanations*](https://doi.org/10.1007/978-3-032-04587-4_4), JELIA 2025; full version [arXiv:2507.08454](https://arxiv.org/abs/2507.08454), Section 4.3, before Theorem 4.10 (p. 16)"
+source_tex = '''T.~Geibinger, R.~Jaakkola, A.~Kuusisto, X.~Liu and M.~Vilander, \emph{Why This and Not That? A Logic-Based Framework for Contrastive Explanations}, JELIA 2025; full version arXiv:2507.08454, Section~4.3, before Theorem~4.10 (p.~16)'''
+quote = "Our next result shows that already the simplified problems are Σ₂ᵖ complete. We leave the complexity of the non-simplified problems for future work."
+quote_tex = '''Our next result shows that already the simplified problems are $\Sigma_2^p$ complete. We leave the complexity of the non-simplified problems for future work.'''
+answer = "Both problems are Σ₂ᵖ-complete, except for arbitrary inputs with CNF outputs and a size budget written in binary, where they are NExpTime-complete."
+status = "candidate"
+
+[[family.manuscript]]
+folder = "Counterfactual-Explanations-December-14-2026"
+title = "Complexity of counterfactual explanations and differences"
+abstract = "Two counterfactual explanation problems for propositional formulas are Σ₂ᵖ-complete, except for arbitrary inputs with CNF outputs and a size budget written in binary, where they are NExpTime-complete."
+
+# ---------------------------------------------------------------- 014
+[[family]]
+id = "014"
+title = "What is the average-case first-order description complexity of a structure?"
+short = "Average-case description complexity"
+source_short = "STACS 2023"
+source = "R. Jaakkola, A. Kuusisto and M. Vilander, [*Relating Description Complexity to Entropy*](https://doi.org/10.4230/LIPIcs.STACS.2023.38), STACS 2023, Remark 15 (p. 38:14)"
+source_tex = '''R.~Jaakkola, A.~Kuusisto and M.~Vilander, \emph{Relating Description Complexity to Entropy}, STACS 2023, Remark~15 (p.~38:14)'''
+quote = "Since for every isomorphism class M we have that C<sub>FO[τ]</sub>(M) = O(n<sup>m</sup>), there is a small gap between this upper bound and the lower bound established in Theorem 14. Even in the case of graphs it seems an open problem to determine the average case FO-description complexity of an isomorphism class […]."
+quote_tex = '''Since for every isomorphism class $\mathcal M$ we have that $C_{\mathrm{FO}[\tau]}(\mathcal M) = O(n^m)$, there is a small gap between this upper bound and the lower bound established in Theorem~14. Even in the case of graphs it seems an open problem to determine the average case FO-description complexity of an isomorphism class [\dots].'''
+answer = "Θ(n²/log n) for graphs, and Θ(nʳ/log n) for every vocabulary of maximum arity r ≥ 2, both in the worst case and on average. Constructing explicit graphs of maximal description complexity would give strong Boolean circuit lower bounds; that question remains open."
+status = "candidate"
+
+[[family.manuscript]]
+folder = "Graph-Description-Complexity-December-14-2026"
+title = "Graph description complexity"
+abstract = "How long must a first-order sentence be to define a given graph up to isomorphism? Encoding Lupanov's rectangle decomposition gives O(n²/log n) for every n-vertex graph, and almost all graphs need that much. Constructing such graphs explicitly would give strong Boolean circuit lower bounds."
+
+[[family.manuscript]]
+folder = "Description-Complexity-Beyond-Graphs-December-14-2026"
+title = "Description complexity beyond graphs"
+abstract = "For every relational vocabulary of maximum arity r ≥ 2, the shortest first-order sentence defining an n-element structure has size Θ(nʳ/log n) in the worst case and on average. This closes the logarithmic gap left in the STACS 2023 paper."
+
+# ---------------------------------------------------------------- 015
+[[family]]
+id = "015"
+title = "Are the description-complexity bounds for unary structures tight?"
+short = "Description complexity of unary structures"
+source_short = "CSL 2025"
+source = "R. Jaakkola, A. Kuusisto and M. Vilander, [*Description Complexity of Unary Structures in First-Order Logic with Links to Entropy*](https://doi.org/10.4230/LIPIcs.CSL.2025.17), CSL 2025, Section 6 (after Figure 1) and Section 7"
+source_tex = '''R.~Jaakkola, A.~Kuusisto and M.~Vilander, \emph{Description Complexity of Unary Structures in First-Order Logic with Links to Entropy}, CSL 2025, Section~6 (after Figure~1) and Section~7'''
+quote = "We conjecture that the upper bound given by Theorem 1 is in reality tight up to the constant c<sub>τ</sub>. […] An obvious future goal would be to close the gaps between the upper and lower bounds."
+quote_tex = '''We conjecture that the upper bound given by Theorem~1 is in reality tight up to the constant $c_\tau$. [\dots] An obvious future goal would be to close the gaps between the upper and lower bounds.'''
+answer = "The gap closes the other way: the shortest defining sentence has size 3m up to lower-order terms, where m is the second-largest number of elements sharing a complete unary type. So the lower bound is asymptotically tight and the conjecture fails."
+status = "candidate"
+
+[[family.manuscript]]
+folder = "Unary-Description-Complexity-December-14-2026"
+title = "Description complexity of weighted unary structures"
+abstract = "The shortest first-order sentence defining a unary structure among structures of the same size has size 3m up to lower-order terms, where m is the second-largest number of elements sharing a complete unary type. This gives the expected description size of random structures with weighted types."
+

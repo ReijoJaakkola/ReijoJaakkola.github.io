@@ -1,0 +1,830 @@
+\workedexample{A finite obstruction visible in an infinite model}{A bijection between a non-empty set $U$ and $U\setminus\{a\}$, for $a\in U$, is impossible when $U$ is finite and possible when it is countably infinite. Unary cardinalities and binary matching relations are therefore natural tools for separating finite from unrestricted satisfiability. The question is how such arithmetic interacts with higher-arity constraints in unrestricted satisfiability. The section method below reduces the higher-arity part to local cardinality problems; the lower bound later exploits precisely those local arithmetic constraints.}
+
+We work with non-empty domains. As in~\cite[Section~2]{alg:J21}, an \emph{arity-definite relation} (AD-relation) over $A$ is a pair $(X,k)$ with $X\subseteq A^k$. We use $\operatorname{ar}(T)$ to denote the arity of a term $T$. When the arity is clear from the context, we identify an AD-relation $(X,k)$ with $X$, and write $\mathopen{[\![} T\mathclose{]\!]}^{\mathfrak A}$ for the interpretation of a term $T$. In particular $A^0=\{\epsilon\}$, where $\epsilon$ is the empty tuple. The satisfiability problem for this fragment of general relation algebra is left open in Table~1 of~\cite{alg:J21}. We use the intended one-dimensional intersection $C$, defined below, on well-typed positive-arity arguments.
+
+Write $\mathcal L=\operatorname{GRA}(s,E,\neg,C,\cap,\exists)$ for the ordered algebraic fragment. Satisfiability means that the interpretation of a term is non-empty in some structure. Complementation is relative to the full relation of its arity. For arity at least two, $s$ is the swap operator and $E$ is the equality operator: $s$ swaps the last two coordinates, while $E$ keeps exactly those tuples in which the last two coordinates are equal (without changing the arity). The operator $\exists$ is the projection operator, deleting the last coordinate. The one-dimensional intersection $C(T,U)$ restricts that coordinate to the unary relation $U$. The operators $s$ and $E$ are identities below arity two, and $\exists$ is the identity on nullaries. Unequal-arity intersection returns false at arity zero. At positive arity, $C$ allows its unary argument in either order; other sort combinations return false at arity zero. The exceptional-case clause printed in~\cite[\S3]{alg:J21} overlaps one intended unary case; we use the stated symmetric unary action.
+We use the abbreviations $\forall=\neg\exists\neg$ and
+$T\cup P=\neg(\neg T\cap\neg P)$ for terms of the same arity.
+The full and empty $k$-ary relations are $\top_k,\bot_k$, definable
+from a fresh $k$-ary symbol. Empty conjunctions denote full relations;
+barred letters denote tuples. For terms of common arity $k$, the
+equation $T=S$ abbreviates
+$\forall^k((T\cap S)\cup(\neg T\cap\neg S))$,
+where $\forall^k$ means $k$ universal projections.
+We conjoin equations at arity zero.
+An expansion keeps the domain and existing relations fixed.
+Write $T(\bar a)$ when $\bar a$ belongs to the relation denoted by $T$.
+
+Put $\bkalgNN=\{0,1,\ldots\}$ and $\bkalgNb=\bkalgNN\cup\{\bkalgInf\}$, where a count
+of $\bkalgInf$ means infinitely many. Use $n+\bkalgInf=\bkalgInf+n=\bkalgInf$ for $n\in\bkalgNb$.
+
+Put $\bkalgExp_0(n)=n$ and $\bkalgExp_{j+1}(n)=2^{\bkalgExp_j(n)}$. We write $j$-\textsc{NExpTime} for nondeterministic time $\bkalgExp_j(n^{O(1)})$.
+
+\begin{theorem}[Satisfiability is $4$-\textsc{NExpTime}-complete]\label{alg:thm:exact}
+Satisfiability over arbitrary non-empty structures for the fragment $\mathrm{GRA}(s,E,\neg,C,\cap,\exists)$ of general relation algebra (swap, equality, complement, one-dimensional intersection, intersection, projection) is $4$-\textsc{NExpTime}-complete, that is, complete for nondeterministic time $2^{2^{2^{2^{n^{O(1)}}}}}$, under polynomial-time many-one reductions. The lower bound already holds with predicates of arity at most five. The upper bound is uniform in predicate arity, also when the arities are encoded in binary.
+\end{theorem}
+
+\readeridea{Fixing the first coordinate in a relation of arity at least three leaves every nondegenerate last-coordinate operation unchanged on the remaining coordinates. This is the basic reason for the arity-reduction argument. Figure~\ref{fig:reader:operators} displays the operations $s$, $E$ and $\exists$ on a small binary relation; the later proof uses the same operations on higher-dimensional arrays.}
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[mathfig]
+
+\foreach \off/\name in {0/$R$,3.15/$sR$,6.3/$ER$}{
+ \node[font=\bfseries] at (\off+0.69,1.9) {\name};
+ \foreach \i in {0,1,2}{\foreach \j in {0,1,2}{\draw[wire] (\off+\j*.46,-\i*.46+1.4) rectangle ++(.46,-.46);}}}
+\foreach \i/\j in {0/1,1/0,1/1,2/1}{\fill[sage!70] (\j*.46,1.4-\i*.46) rectangle ++(.46,-.46);}
+\foreach \i/\j in {1/0,0/1,1/1,1/2}{\fill[sage!70] (3.15+\j*.46,1.4-\i*.46) rectangle ++(.46,-.46);}
+\fill[sage!70] (6.76,.94) rectangle ++(.46,-.46);
+\foreach \off in {0,3.15,6.3}{\draw[step=.46,figgray] (\off,.02) grid (\off+1.38,1.4);}
+\node[font=\bfseries] at (9.5,1.9) {$\exists R$};
+\foreach \i in {0,1,2}{\fill[sage!70] (9.27,1.4-\i*.46) rectangle ++(.46,-.46);\draw[wire] (9.27,1.4-\i*.46) rectangle ++(.46,-.46);}
+\node[figlabel] at (.69,-.35) {four true pairs};\node[figlabel] at (3.84,-.35) {transpose};\node[figlabel] at (6.99,-.35) {diagonal only};\node[figlabel] at (9.5,-.35) {row test};
+
+\end{tikzpicture}
+\caption[Boolean relation operations]{Three operations on a binary relation over $\{0,1,2\}$. Shaded squares denote true tuples, with the first coordinate indexing rows. Projection gives one true unary entry for each non-empty row.}\label{fig:reader:operators}
+\end{figure}
+
+\section{Normalization and sections}\label{alg:sec:normal}
+
+\begin{definition}[Normal systems]
+A \emph{normal system} $\bkalgT$ consists of finitely many prescribed
+nullary truth values, conditions $|U|=n$ with $n\in\bkalgNb$ and $U$ a
+Boolean combination of unary predicates, and equations of the forms
+\[
+ P=Q,\quad P=\neg Q,\quad P=Q\cap R,\quad P=sQ,\quad
+ P=EQ,\quad P=\exists Q.
+\]
+Here $P,Q,R$ are relation symbols of the required arities.
+Constant cases are evaluated separately.
+\end{definition}
+
+\paragraph{Preprocessing arities.}
+For binary-encoded arities, first simplify the exceptional-arity cases according to the conventions above, using the false nullary value for ill-typed applications. Sort the distinct subterm arities together with $0,1,2$. Replace each arity $j$ by its zero-based index $\pi(j)$ in this sorted list. If a positive projection links arities $j$ and $j-1$, then $j-\pi(j)=(j-1)-\pi(j-1)$. To restrict an original model, fix a leading tuple of length $j-\pi(j)$, choosing the same tuple for each occurrence of the same difference. For the output arity, use the leading part of a tuple witnessing nonemptiness. Interpret each shortened predicate as its section at that leading tuple. The last two coordinates of each nondegenerate swap or equality operation are retained; projection drops the last coordinate, with the leading tuple unchanged. Boolean operations preserve the sections, as does one-dimensional intersection, since the unary input is unchanged and the last coordinate is retained. Thus induction on subterms proves that nonemptiness is preserved. Conversely, extend each shortened predicate by ignoring its removed leading coordinates. The same induction proves the reverse implication, using nonemptiness of the domain. The arities after this preprocessing are linear in the input length.
+
+Existentially close the input. For a $k$-ary term $T$, write $T^+$ (the \emph{right lift} of $T$)
+for a fresh $(k+1)$-ary predicate constrained by
+$\exists T^+=T=\forall T^+$.
+Each use conjoins these equations, so
+$T^+(\bar a,b)\leftrightarrow T(\bar a)$.
+For unary $U$, put $U_1=U$ and $U_{k+1}=sU_k^+$.
+Then $U_k(\bar a)\leftrightarrow U(a_k)$, allowing us to replace
+$C(T,U)$ by $T\cap U_k$ when $T$ is $k$-ary.
+This eliminates $C$ without changing the domain or maximum arity.
+Name every subterm of the resulting sentence and require the name of the sentence to
+be true~\cite[Lemma~10]{alg:J21}.
+An infinite cardinality requirement is the first-order scheme of all finite lower bounds. Downward L\"owenheim--Skolem therefore permits us to work throughout with countable models. Guess the nullary values and verify the corresponding constraints. Naming subterms and right lifts uses polynomially many equations after the arity preprocessing.
+
+Fix a normal system. When its maximum arity $r$ is at least three, its higher-arity equations can be reduced to sections as follows.
+Let $\bkalgT_{\le2}$ contain its conditions using only predicates of arity
+at most two, including the nullary prescriptions and unary counts. Its vocabulary includes every unary and binary predicate, even if it occurs only in a higher-arity equation.
+
+\begin{definition}[Profiles]
+Let $\Omega$ be the finite set of consistent truth assignments to
+\[
+ v_1=v_2,\qquad U(v_i),\qquad R(v_i,v_j)
+ \quad(i,j\in\{1,2\}),
+\]
+where $U,R$ range over the unary and binary relation symbols, respectively.
+Identify each assignment with the conjunction $\tau(v_1,v_2)$ of
+its literals; these are the \emph{complete atomic $2$-types}.
+The \emph{profile} of $a$ in a countable structure $\bkalgA$ is
+\[
+ \mathbf c_\bkalgA(a)_\tau
+     =|\{b\in A:\bkalgA\models\tau(a,b)\}|,\qquad \tau\in\Omega.
+\]
+\end{definition}
+
+For each participating $k$-ary predicate $R$, $k\ge2$, introduce a fresh
+$(k-1)$-ary $R'$ and replace $R$ by $R'$ in the equations outside
+$\bkalgT_{\le2}$. Call the resulting system $\bkalgT'$.
+Let $\sigma$ range over the binary conjunctions choosing $R$ or $\neg R$
+for every binary predicate $R$ that occurs as a boundary symbol in a higher-arity equation. If there are no such symbols, the single cell is the full domain. Replacing each $R$ by $R'$ gives the
+unary term $\sigma'$.
+A vector $\mathbf c\in\bkalgNb^\Omega$ is \emph{admissible} if $\bkalgT'$ has a
+model satisfying
+\begin{equation}\label{alg:quant:marg}
+ |\sigma'|=\sum_{\tau\models\sigma(v_1,v_2)}c_\tau
+ \qquad\text{for every }\sigma.
+\end{equation}
+
+\begin{lemma}[Expansion]\label{alg:lem:glue}
+A countable $\bkalgA\models\bkalgT_{\le2}$ expands to a model of $\bkalgT$
+if and only if every profile $\mathbf c_\bkalgA(a)$ is admissible.
+\end{lemma}
+\begin{proof}
+In a model of $\bkalgT$, fix $a$ and interpret $R'(\bar b)$ by $R(a,\bar b)$.
+The operators in the higher-arity equations leave the first coordinate
+fixed, giving a model of $\bkalgT'$ with the required counts.
+
+Conversely, for each $a$, take a countable model witnessing admissibility
+and transport it to $A$ by bijections from the sets defined by $\sigma'$
+onto $\{b:\sigma(a,b)\}$. These sets partition both domains.
+Call the resulting model $\mathfrak N_a$.
+Keep all relations of arity at most two and set
+\[
+ R(a,\bar b)\quad\Longleftrightarrow\quad
+ R'^{\mathfrak N_a}(\bar b)\qquad(\operatorname{ar}(R)\ge3).
+\]
+These sections satisfy every higher-arity equation independently.
+\end{proof}
+
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[mathfig]
+\node[figlabel] at (0,1.75) {row at anchor $a$};
+\node[figlabel] at (0,-1.65) {transported section};
+\foreach \i/\col in {1/figblue,2/figblue,3/figochre,4/figochre}{
+ \node[circle,draw=\col,fill=\col!13,minimum size=8mm,inner sep=1pt] (b\i) at (1.85*\i-4.625,.9) {$b_{\i}$};
+ \node[circle,draw=\col,fill=\col!13,minimum size=8mm,inner sep=1pt] (d\i) at (1.85*\i-4.625,-.9) {$d_{\i}$};
+ \draw[\col,semithick,->] (d\i)--(b\i);
+}
+\draw[figblue,semithick] (-3.15,.42)--(-3.15,.32)--(-.6,.32)--(-.6,.42);
+\draw[figochre,semithick] (.6,.42)--(.6,.32)--(3.15,.32)--(3.15,.42);
+\node[figlabel,text=figblue,fill=white,inner sep=2pt] at (-1.85,.32) {$R(a,b)$};
+\node[figlabel,text=figochre,fill=white,inner sep=2pt] at (1.85,.32) {$\neg R(a,b)$};
+\node[figlabel,text=figblue] at (-1.85,-.37) {$R'(d)$};
+\node[figlabel,text=figochre] at (1.85,-.37) {$\neg R'(d)$};
+\end{tikzpicture}
+\caption[Transporting a section along its boundary cells]{A four-element example with one binary boundary predicate $R$. The row at $a$ and the witness section each have two positive and two negative entries. A cell-preserving bijection transfers the private higher-arity section data to the existing domain. In the actual expansion lemma, the cells are the complete Boolean combinations of the binary boundary predicates, and may be infinite.}\label{fig:reader:profile-transport}
+\end{figure}
+
+
+\section{The upper bound}\label{alg:sec:quant}
+To obtain an upper bound, we construct a finite representation of a countable model. The construction is related to the switching argument for uniform cardinality comparisons in~\cite[Chapter~7]{alg:K25}. We write $p_a:=\mathbf c_{\mathfrak A}(a)$ and use $\bar\tau$ to denote the reverse of the complete atomic $2$-type $\tau$. A complete unary type records unary atoms and the diagonal binary atoms. For a profile $p$, let $S_p$ denote the section system $\mathcal T'$ with the boundary cardinality conditions~\eqref{alg:quant:marg}, and call it the \emph{child} of $p$. Lemma~\ref{alg:lem:glue} characterizes expandability in terms of these children. If there are no higher-arity equations there is no child test.
+
+\readeridea{First round large profile coordinates to infinity, ensuring that the resulting section still has a model. Next partition the base domain into small classes, which are kept explicitly, and large classes, which are replaced by countably many copies of finitely many patterns. The finite degree requirements are represented by slots, and a countable matching realizes them while giving infinitely many witnesses to the remaining requirements. The same construction at the next arity verifies the resulting sections.}
+\subsection{A quantitative extension lemma}
+
+Choose a single integer $d\ge 8$ bounding $|\Omega|$ at every reduction level, the number of boundary cells, the normalized system length (excluding external counts), and its maximum arity. We can take
+$d\le\bkalgExp_1(\mathrm{poly}(n))$ for original input length $n$.
+Sections rename existing symbols and introduce no additional binary
+vocabulary beyond this bound. External cardinality constraints are handled separately. There are at most $d$ complete unary types, including diagonal facts, since each such type determines a diagonal two-type. Set
+\[
+ s_0=2^{4(d+1)^2},\qquad L=s_0+s_0^2d,\qquad D=8^{L+1},\qquad e_0=2.
+\]
+For $k\ge1$ put
+\begin{equation}\label{alg:quant:rec}
+ A_k=(4e_{k-1})^{d+1},\qquad
+ e_k=(100 D A_k)^{s_0+3},\qquad K_k(x)=x^{e_k}\quad(x\ge s_0).
+\end{equation}
+Use $K_0(x)=x^2$. A system of maximum arity $r$ can be placed at
+level $k=\max(1,r-1)$, with the binary base alone at level one.
+
+\begin{lemma}[Cardinality extension]\label{alg:quant:pump}
+Let $\mathfrak A$ be a countable model of a normal system at level $k$,
+initially considering its equations and nullary requirements. Fix a
+finite $m$ and put $x=\max(s_0,m)$. There is another countable model of
+these equations and requirements with the following simultaneous
+properties for every union $U$ of complete unary types of the base vocabulary.
+\begin{enumerate}
+\item If $|U^{\mathfrak A}|\le m$, its cardinality is preserved.
+\item If $|U^{\mathfrak A}|\ge K_k(x)$, its new cardinality is $\infty$.
+\end{enumerate}
+Every realized unary type is preserved. The new base has a finite
+presentation of length at most $K_k(x)$ in the format of Section~\ref{alg:quant:cert},
+and the finite coordinates of all its profiles are at most $K_k(x)$.
+\end{lemma}
+
+We prove the lemma by induction on $k$. We use complete unary types
+including the interpretations of diagonal binary atoms throughout.
+
+\paragraph{Rounding a profile.}
+Suppose specified coordinates of an original profile must stay fixed and
+are at most $w$, where $w\ge s_0$. Put $u_0=w$ and
+$u_{i+1}=u_i^{4e_{k-1}}$. Among $d+1$ disjoint open intervals
+$(u_i,u_{i+1})$, one contains no finite profile coordinate. Keep all
+coordinates at most $u_i$ \emph{fixed}. Declare every other coordinate
+\emph{unbounded} and prescribe its new value to be $\infty$.
+The old finite values retained are at most $w^{A_k}$. The support of the
+profile is preserved. In particular zero coordinates and the diagonal
+counts stay fixed.
+
+This prescribed profile has a satisfiable child. For a finite marginal in
+\eqref{alg:quant:marg}, the old and new values agree and are at most $d u_i$.
+For a marginal prescribed to be infinite, its old value is at least
+$u_{i+1}\ge K_{k-1}(\max(s_0,d u_i))$. Apply the induction hypothesis
+to the original section with small-cardinality parameter $d u_i$.
+When there are no higher-arity equations the child test is empty; in particular this is the case at level one. This reasoning also applies
+whenever we repeat the rounding with a larger list of fixed coordinates.
+
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[mathfig,x=1.05cm,y=1cm]
+\fill[figblue!9] (0,-.28) rectangle (4.15,.28);
+\fill[figochre!12] (4.15,-.28) rectangle (7.4,.28);
+\draw[wire,->] (-.15,0)--(10.55,0);
+\foreach \x/\lab in {1/$w=u_0$,4.15/$u_i$,7.4/$u_{i+1}$,9.3/$u_{i+2}$}{\draw[ink] (\x,-.11)--(\x,.11);\node[below=4pt] at (\x,-.11) {\lab};}
+\foreach \x in {.45,1.8,3.55,7.4,8.35,9.75}{\fill[ink] (\x,0) circle (2pt);}
+\node[above,text=figblue] at (2.05,.34) {fixed finite coordinates};
+\node[above,text=figochre] at (5.78,.34) {empty gap};
+\node[above,text=ink] at (8.95,.34) {round to $\infty$};
+\draw[figochre,thick,->] (8.95,1.1)--(10.15,1.1) node[right] {$\infty$};
+\end{tikzpicture}
+\caption[The empty-gap rounding of profiles]{A schematic profile with finitely many coordinate values (dots). The interval $(u_i,u_{i+1})$ contains none of them. Values at most $u_i$ are kept exactly; the remaining values are at least $u_{i+1}$ and are replaced by infinity. The large gap makes the inductive cardinality extension available in the child. Horizontal distances are not to scale.}\label{fig:alg:rounding}
+\end{figure}
+
+\paragraph{Classes and gaps in their cardinalities.}
+Initially round every profile with $w=x$. Partition vertices by their unary
+type, their profile support and the mask of fixed coordinates. Members of a
+class can have different values on its fixed coordinates. Write $b$
+for a common upper bound on all these values, initially $b=x^{A_k}$.
+The construction occasionally splits a class into subclasses with strictly larger fixed masks. All class counts and tests are evaluated on the original diagram, with the current partition and masks; no edges have yet been changed. A split has at most $2^d$ subclasses, the forest of classes has depth at most $d$, and there are at most $d4^d$ roots (at most $d$ unary types and at most $2^d$ choices each for the support and the fixed mask). The entire
+forest of classes therefore has at most $s_0$ nodes. In particular both
+the number of classes at any stage and the number of splits are at most $s_0$.
+
+For classes $q,r$, a compatible off-diagonal type has the unary
+endpoint data of $q,r$, occurs in the support of $q$, and has its
+reverse in the support of $r$. Its use on a new pair preserves every
+pointwise binary equation because that type occurred in the old model.
+
+For current classes $q,r$, count the distinct-endpoint ordered edges
+from $q$ to $r$ of each type $\tau$. Denote this count by
+$E(q,\tau,r)$, which equals $E(r,\bar\tau,q)$. Consider all these
+counts and the class sizes. These are at most $L$ numbers in $\bkalgNb$.
+With $y=\max(x,b)$, the successive open intervals between the iterates
+of $z\mapsto z^8$ starting at $y$ give some $t\le y^D$ for which
+every number on the list is at most $t$ or at least $t^8$. Call these
+sizes small and large, respectively.
+
+Let $H$ contain all vertices of small classes and let the large classes
+form the tail $V$. Mark a set $X\subseteq V$ consisting of
+\begin{enumerate}
+\item every tail vertex incident with an edge from $h\in H$ whose type
+is fixed at $h$, and
+\item the endpoints of every tail-to-tail edge whose class count
+$E(q,\tau,r)$ is small.
+\end{enumerate}
+Write $O=V\setminus X$. Since $s_0,d,b\le t$, we get
+\begin{equation}\label{alg:quant:small}
+ |H|\le s_0t\le t^2,\qquad
+ |X|\le |H|db+2s_0^2dt\le 3t^4,\qquad
+ |H|+|X|\le 4t^4.
+\end{equation}
+In particular every large class contains a member of $O$. In a large
+tail-to-tail edge class, at each end where the type is fixed, some member
+of $O$ is incident with such an edge, because the vertices in $X$ account for
+at most $b|X|<t^8$ slots at that end. We regard a triple $(q,\tau,r)$
+and its reverse as one edge class when constructing a graph.
+
+\paragraph{A test for each unbounded coordinate.}
+For each class $q$ and each unbounded type $\tau$ in its mask, run the
+following test on the original diagram.
+\begin{itemize}
+\item For a small class, require an edge $(h,a)$ of type $\tau$ with
+$h\in q$ and $a\in O$.
+\item For a large class, require a large partner class $r$ with
+compatible endpoint types such that either $\bar\tau$ is unbounded in
+$r$, or $\bar\tau$ is fixed there and $E(q,\tau,r)$ is large.
+\end{itemize}
+If the test fails, \emph{every} member of $q$ has bounded actual
+$\tau$-degree. For small $q$ its neighbors of that type are in
+$H\cup X$. For large $q$ there are at most $|H|$ neighbors in the
+small classes, and each large class that supplies any such edges
+accounts for at most $t$ of them in the entire original graph.
+The resulting bound is at most $\max(|H|+|X|,|H|+s_0t)\le t^6$.
+Fix this coordinate on all members of $q$, retaining their individual
+actual values. Reapply the profile rounding in that class with $w=t^6$,
+keeping all formerly fixed coordinates. Split by the new masks and
+repeat the class and edge count tests. Each affected profile acquires a
+new fixed coordinate. Even when all the new masks agree, view the new
+class as a subclass. The forest bound proves termination after at most $s_0$
+splits. All prescribed profiles still have satisfiable children.
+
+\paragraph{Choosing the vertices to copy.}
+Use the final partition, in which every test succeeds. Retain all of
+$H$ and $X$ as individual vertices. From $O$ choose
+\begin{itemize}
+\item one member of each large class,
+\item one endpoint in $O$ witnessing each successful test at a
+small class, and
+\item one endpoint in $O$ at each fixed end of each large
+tail-to-tail edge class.
+\end{itemize}
+The list has at most $s_0+s_0d+2s_0^2d$ members. For each chosen $a$ put
+into the new tail countably many copies of its original pattern of
+edges to $H$. Also put in countably many copies of the patterns
+obtained by a transposition of any two members of the same small class
+in $H$. The identity and these transpositions give at most $1+|H|^2$
+variants for each chosen $a$. Keep the original $H$-patterns for
+the individual members of $X$, and keep the graph on $H$.
+
+To check the effect at $h\in H$, every original edge whose type is
+fixed at $h$ has its other endpoint in $H\cup X$. Every copied pattern
+uses only unbounded types on the $H$ side, including after a
+transposition, since vertices in the same class share their mask and
+unary type. The test for an unbounded $\tau$ at $q\subseteq H$ gives
+a pattern with that type at some $h_0\in q$. The transposition of
+$h_0$ and $h$ supplies infinitely many witnesses at \emph{each}
+$h\in q$. On the copied vertex's side these operations preserve its
+exact counts of all types into $H$. Thus every prescribed profile on
+$H$ is realized.
+
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[mathfig,x=1cm,y=1cm]
+\draw[rounded corners=3pt,figblue,fill=figblue!5] (-.6,-.65) rectangle (2.1,2.4);
+\node[figlabel,text=figblue] at (.75,2.1) {finite core $H$};
+\node[bluevertex] (h1) at (.25,1.3) {$h_1$};\node[bluevertex] (h2) at (1.25,1.3) {$h_2$};\node[bluevertex] (h3) at (.75,.15) {$h_3$};
+\draw[wire] (h1)--(h2) (h1)--(h3) (h2)--(h3);
+\draw[rounded corners=3pt,figochre,fill=figochre!5] (2.7,-.65) rectangle (4.9,2.4);
+\node[figlabel,text=figochre] at (3.8,2.1) {individuals $X$};
+\node[orangevertex] (x1) at (3.3,1.3) {$a$};\node[orangevertex] (x2) at (4.3,.15) {$b$};
+\draw[figochre,thick] (x1)--(x2);
+\draw[figblue,thick] (h2)--(x1) (h3)--(x2);
+\draw[rounded corners=3pt,ink,fill=sage!7] (5.55,-.65) rectangle (10.45,2.4);
+\node[figlabel] at (8,2.1) {copies of tail patterns};
+\foreach \i in {0,1,2}{\node[selected] (p\i) at (6.2+1.3*\i,1.3) {$p_{\i}$};\node[selected] (q\i) at (6.2+1.3*\i,.15) {$q_{\i}$};\draw[ink,semithick] (p\i)--(q\i);}
+\node at (10.0,1.3) {$\cdots$};\node at (10.0,.15) {$\cdots$};
+\draw[figgray,dashed] (h1.north) to[out=30,in=155] (p0.north);
+\draw[figgray,dashed] (h1.north) to[out=35,in=155] (p1.north);
+\draw[figgray,dashed] (h1.north) to[out=40,in=155] (p2.north);
+\node[figlabel,align=center] at (5.1,-1.02) {solid blue: fixed core edges\quad solid ochre: retained finite tail edges};
+\node[figlabel,align=center] at (5.1,-1.37) {dashed: unbounded core type\quad green: illustrative matched slots};
+\end{tikzpicture}
+\caption[Finite core and countably copied tail patterns]{A fragment of the construction. All finite core requirements are protected by retaining their endpoints in $H\cup X$. The copied patterns contribute only unbounded types at core vertices. A finite tail diagram protects the finite-total banks; countably infinite banks are matched by fair scheduling. Only selected edges are shown.}\label{fig:alg:tail}
+\end{figure}
+
+\paragraph{Filling the tail.}
+Each tail vertex carries its original unary and diagonal type. For a
+fixed type in its mask give it exactly the original number of
+off-diagonal slots of that type to each tail class. These counts are
+read on the original selected vertex (also for a transposed copy). For a class $q$, a type $\tau$ fixed in $q$, and a destination class $r$, the associated \emph{bank} is the set of all slots of type $\tau$ at vertices of $q$ designated for vertices of $r$.
+For a small tail-to-tail edge class, retain its original edges on $X$.
+They realize every fixed slot for that edge class, since all its
+endpoints were marked. When a large edge class has a fixed end, its
+set of slots in the new tail is countably infinite because one selected vertex
+with a positive number of slots there has infinitely many copies.
+Every vertex has only finitely many slots in a fixed bank. For each
+unbounded type in a tail class choose a partner class supplied by its
+successful test, and require infinitely many such edges there.
+
+Every pair of large classes admits a compatible default off-diagonal
+type unbounded at both ends. To see this take disjoint sets of
+$2db+1$ vertices in the two classes, also when the classes coincide.
+They exist by the gap. If every pair charged a fixed type at an end,
+the $(2db+1)^2$ cross pairs would number at most $2(2db+1)db$.
+
+Begin with the finite tail diagram retained on $X$. Schedule every
+remaining slot once and each infinite requirement at every vertex
+infinitely often. Skip slots already used. With two fixed banks
+of infinite total, match a slot to an unused opposite slot at a
+distinct vertex on a pair to which no type has yet been assigned. For a self-reverse type in one
+class this pairs the bank internally. Each bank of infinite total has
+slots at infinitely many vertices. With one fixed bank of infinite
+total, a slot can take a fresh partner from the other, infinite class.
+A request at the unbounded end can in turn take a fresh slot. With
+two unbounded ends a request can take any available partner in the
+other class. Only finitely many tail edges have been assigned at
+each stage. Fill all remaining pairs with the default type of their
+classes, orienting by an enumeration when needed. This realizes all
+profiles prescribed at $X$ and at copied vertices.
+
+\paragraph{Completion and bounds.}
+The unary types, diagonal data and profile supports of retained vertices
+agree with their original data. Every original unary type is still
+realized. Binary equations are pointwise on a complete atomic $2$-type, and a
+projected binary witness condition is tested by the support of the
+profile. These facts preserve all base equations and nullary requirements.
+The rounding guarantees that all children are satisfiable, so Lemma~\ref{alg:lem:glue} gives
+the expansion. A union of unary types of old size $\le m$ is entirely in $H$ and remains exactly as it was: all classes in the union are small, and only vertices from large classes are copied. A union of old size $>|H|$
+contains a large class and now contains infinitely many copies.
+
+Initially the common fixed bound is at most $x^{A_k}$. At a split its
+new value is at most $y^{6 D A_k}$, where $y=\max(x,b)$ is the old
+bound with the baseline included. After at most $s_0$ splits the final
+threshold satisfies
+\[
+              t^{100}\ \le\
+              x^{100D A_k(6DA_k)^{s_0}}\ \le\ K_k(x).
+\]
+In particular $|H|<K_k(x)$, which proves the two numerical conclusions
+of Lemma~\ref{alg:quant:pump}. The bounds in \eqref{alg:quant:small}, the representative
+list and the transposition bound give fewer than $t^9$ record variants
+and individual tail vertices together. Their fixed counts are at most
+$b\le t$. Even writing unary counts, the core diagram, all $H$-patterns,
+the finite tail diagram and the slot lists fit in $t^{100}$ symbols,
+using at most $d$ types and $s_0$ destination classes. The next subsection
+specifies the verification. This completes the induction.
+
+One consequence is that a fixed system forcing an output sort to
+stay finite for given finite input cardinalities $m_1,\ldots,m_j$
+can force at most a polynomial in $\max_i m_i$. Otherwise
+Lemma~\ref{alg:quant:pump} would preserve the inputs and make the output infinite.
+
+\subsection{Verifying the certificate and bounding the time}\label{alg:quant:cert}
+
+At one node the certificate gives a finite set $H$ with its full
+diagram, a list of tail classes with unary type, profile support and mask, and a list
+of tail records. A record is either an individual vertex or a pattern
+with countably infinite multiplicity. Each tail class must have an
+infinite-multiplicity record. A record gives its class, its edges to
+each element of $H$, and, for each fixed off-diagonal type, its finite
+slot counts into each tail class. Diagonals are specified by unary
+types. Check compatibility of all indicated endpoint types and
+reversals, including all positive slot entries. Check the non-empty
+domain requirement.
+
+For each edge class, compute the total of each fixed bank using
+$0\cdot\infty=0$. Two fixed banks must agree in total. A single bank in a self-reverse edge class counts both ends. In a class paired with itself but with $\tau\ne\bar\tau$, the two directed banks remain distinct. For all edge classes
+with a fixed bank of finite total, require a joint finite simple
+partial edge diagram on the individual tail vertices, saturating
+exactly the slots in those banks. Require each prescribed edge to belong to one of these edge classes, to have distinct endpoints and a compatible type in both orientations, and to consume one slot at each fixed end. Check that the consumption at each individual vertex agrees with its declared counts in every finite bank and never exceeds its counts in any fixed bank. This also checks parity of finite self-reverse banks. No infinite-multiplicity record may have a positive
+slot in a finite-total bank. For each unbounded type of each tail
+class check a compatible designated destination class, with its reverse
+type unbounded or its reverse fixed bank of infinite total. For each
+pair of tail classes check the existence of a compatible off-diagonal
+default type unbounded at both ends. The construction in
+Lemma~\ref{alg:quant:pump} supplies all these data. Its small edge classes give the
+finite partial diagram, from which edges with two unbounded ends may
+be omitted.
+
+Conversely, from any certificate passing these tests the scheduling
+construction in the proof of Lemma~\ref{alg:quant:pump} completes the tail.
+The profile of each $h\in H$ can be computed from its diagram and all record multiplicities, checking the consistency of all complete types on the core and its interfaces with the tail. At a tail record, the values in fixed
+coordinates are its diagonal contribution, its contributions from $H$,
+and its indicated slots. The remaining coordinates are $\infty$.
+Require all diagonal coordinates to be fixed, with precisely the unique diagonal type prescribed by the unary data having count one. Require zero for incompatible source types, and check the base equations on these profiles and their supports. Require all unbounded types to be off-diagonal and to belong to the compatible support of their class. The support computed at each tail record
+must agree with that of its class. For example $P=\exists Q$ at unary $P$
+requires that $P$ hold just when some type of positive multiplicity contains $Q(x,y)$.
+The binary equations, including swap and $E$, are tested on each
+type of positive multiplicity. Unary counts are obtained by summing the core and
+record multiplicities. Check every external unary constraint and the
+nullary conditions.
+
+When there are higher-arity equations, attach a recursively verified certificate
+for $S_p$ for the computed profile of every core vertex and every tail
+record. Lemma~\ref{alg:lem:glue} proves soundness by induction on the tree.
+For completeness with external finite counts at most $m$ and any
+external infinite counts, apply Lemma~\ref{alg:quant:pump} with $x=\max(s_0,m)$.
+These external constraints are preserved, including all infinite counts by the second clause of the lemma. Apply the same result
+recursively to each satisfiable child. There is no need to find the
+partition of an unknown model algorithmically.
+
+All local tests are polynomial in the explicitly written data and the
+type table. There are at most $d$ types and at most exponentially
+many forward boundary cells in the normalized input length. Enlarge
+the initial singly exponential $d$ to cover this enumeration if needed.
+The arithmetic costs obey the claimed tower bound. In detail, \eqref{alg:quant:rec}
+gives an absolute $c$ with
+\[
+ 1+\log_2 e_k\ \le\
+ c(s_0+3)(L+d+3)(1+\log_2 e_{k-1}).
+\]
+Here $s_0,L\le\bkalgExp_2(\mathrm{poly}(n))$ and the number of levels $R$
+is polynomial in $n$. Thus $\log e_R\le\bkalgExp_2(\mathrm{poly}(n))$
+and $e_R\le\bkalgExp_3(\mathrm{poly}(n))$. At a child, each finite
+external count is at most $dK_k(x)$ by \eqref{alg:quant:marg}. Consequently the
+successive numerical parameters and local presentation sizes down
+any branch are bounded, for example, by
+$s_0^{(2e_R)^{R+2}}\le\bkalgExp_4(\mathrm{poly}(n))$ at the root input
+with no external counts. The branching is at most the local presentation
+size. Raising this uniform bound to $R+2$ still gives
+$\bkalgExp_4(\mathrm{poly}(n))$. A nondeterministic machine guesses the whole certificate within that bound and verifies it. The branch depth and size bound can be computed from the normalized input length; binary arithmetic on the parameters is within the same bound. The algorithm rejects any branch exceeding the stated certificate limit. This proves the upper bound of Theorem~\ref{alg:thm:exact}. The lower bound is established in Section~\ref{alg:sec:fourfold}.
+
+\section{Fourfold exponential hardness of unrestricted satisfiability}
+\label{alg:sec:fourfold}
+We force a finite set of quadruple-exponential size and use its cardinality to interpret a computation grid.
+
+\subsection{Compilation into the algebra}
+The equations and right lifts of Section~\ref{alg:sec:normal} allow us to describe the gadgets in variable notation while using only the operations of $\mathcal L$. In a ternary context, $R(x,y)$ is read from the right lift $R^+$, and $R(x,z)$ from $sR^+$. Unary tests are available on every coordinate. Endpoint reversal is performed on binary terms, or before the right lift. Equality of $y,z$ in the context $(x,y,z)$ is $E\top_3$. Thus functionality of a binary relation and its converse is expressible at arity three.
+
+We also use copies of a construction with one parameter. If a construction over unary inputs and private predicates is in normalized form, prefix each private predicate with one coordinate $a$. Interpret each unary input as the specified row $R(a,\cdot)$, including a constant row $U(\cdot)$ when needed. Every equation is then imposed pointwise in its $a$-section. Boolean operations preserve the prefix, as do nondegenerate last-coordinate swaps, equalities and projections. Simplify degenerate operations to identities first. Eliminate $C$ before prefixing by lifting its unary input to the last position, using successive right lifts followed by swaps. Old nullary truth values become unary predicates of $a$. Alternatively, a closed construction yields a unary truth term at $a$, which can be guarded by an ordinary unary predicate. The private relations of distinct sections are independent. This operation increases maximum arity by one. For the fixed-size cardinality constructions below its overhead is constant.
+
+In particular, a unary test at coordinate $i$ is built first by putting it at the
+last position of an $i$-ary term and then by right lifting to the desired arity.
+At a section anchor $a$, a constant unary input $U$ is represented by
+$C(\top_2,U)(a,y)$. A guarded system of section equations is compiled as a
+Boolean implication from its unary anchor guard to the conjunction of the
+section truth terms. All auxiliary predicates of the guarded construction may be
+chosen arbitrarily outside the guard. No permutation of an entire tuple is needed.
+
+\subsection{Words of exponential bit length}
+Take $m\ge1$ in unary and set $L=2^m$, $S=2^L$. Let a sort $I$ contain exactly one representative for each $m$-bit word. Use $m$ unary labels, forbid two different elements of $I$ with identical labels, include the zero word and require a successor of each nonmaximum word in $I$. Successor and comparison of the short labels are polynomial Boolean formulas. A binary relation $B(a,p)$, $p\in I$, now assigns an $L$-bit word to each designated element $a$. Position zero is the least significant bit.
+
+\bkalgHead{A witness to inequality.}
+For an ordered pair $(a,b)$, $m$ fresh binary predicates $D_j(a,b)$ select an address in $I$. Let $U_j$ denote the address labels and put
+\[
+ V_D^B(a,b)=\exists p\,\bigl(I(p)\land B(a,p)
+             \land\bigwedge_{j=1}^m(D_j(a,b)\leftrightarrow U_j(p))\bigr).
+\]
+This is a binary term by the right lifts above. To read a bit from $b$ at the \emph{same} address, form $sV_{sD}^{B'}$ where $(sD)_j=sD_j$. Its value at $(a,b)$ is the selected bit of $B'(b,\cdot)$. Requiring these two readings to differ under a binary guard certifies inequality. Conversely, for any pair of unequal words a suitable assignment to the address predicates exists. Different ordered pairs may choose addresses independently. A disjunction of mismatches in several fields may use one address, and independent obligations use fresh address predicates.
+
+The bits of an incremented word are also available as a binary term. Define
+\[
+ B^+(a,p)=B(a,p)\ \mathbin{\mathrm{xor}}\
+ \forall q\,\bigl((I(q)\land \operatorname{bits}(q)<\operatorname{bits}(p))\to B(a,q)\bigr)
+ \qquad(p\in I).
+\]
+Here the comparison uses only unary short labels at $p,q$. Thus $B^+$ is addition by one modulo $S$. Testing whether an entire word is zero or maximal is a unary formula.
+
+\bkalgHead{Forcing all addresses to occur.}
+A polynomial-size ternary construction gives at least $2^h$ leaves for depth $h=L$. Use a root at depth zero and unary labels for the depth, using $m+2$ bits. Each node at depth less than $h$ has two distinct children at the next depth, and each child has at most one parent. For two children one can require a child carrying a fresh unary predicate and a child carrying its complement. Label the nodes at depth $h$ as leaves. Induction gives the lower bound even in an infinite ambient structure. A complete binary tree realizes it. Assign one $L$-bit field per leaf and require any two distinct leaves to give an inequality witness. The leaves then represent all $S$ possible words exactly once. The depth labels are restricted to the range $0,\ldots,L$, and the root is required to exist. The leaf sort is defined to be exactly the nodes of depth $L$; extra roots or leaves cannot increase its cardinality past $S$.
+
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[mathfig]
+
+\foreach \j/\a/\b in {0/0/0,1/1/1,2/1/0,3/0/0,4/1/1,5/0/0,6/0/1,7/1/1}{
+ \pgfmathsetmacro\xx{1.7+.66*\j}
+ \node[figlabel] at (\xx,2.0) {$\j$};
+ \node[draw=figgray,minimum size=6mm,inner sep=0pt,fill=white] at (\xx,1.25) {\a};
+ \node[draw=figgray,minimum size=6mm,inner sep=0pt,fill=white] at (\xx,.5) {\b};}
+\node[anchor=east] at (1.1,1.25) {$B(a,\cdot)$};\node[anchor=east] at (1.1,.5) {$B(b,\cdot)$};
+\draw[figochre,very thick,rounded corners=2pt] (2.66,.08) rectangle (3.38,1.67);
+\node[flow] (sel) at (3.02,-.9) {$D(a,b)=010_2$};\draw[arrow] (sel.north)--(3.02,.08);
+\node[anchor=west,text=figochre,font=\small] at (4.3,-.9) {$1\ne0$ certifies inequality.};
+
+\end{tikzpicture}
+\caption[Selected-bit inequality witness]{An eight-bit example ($m=3$). The three address predicates on $(a,b)$ select position $2$. Both endpoint readings use that same address, so the two words are proved different without a formula comparing the two entire words coordinate by coordinate.}\label{fig:reader:selected-bit}
+\end{figure}
+
+\subsection{A forced finite cardinality of fourfold exponential size}
+We express elementary equations about sizes of unary sets using fresh relations. A bijection expresses $u=v$. For $w=u+v$, partition the output sort into two subsets and match them bijectively to the inputs. For $w=uv$, take a total function from the output sort to the first input sort. At each member of the first sort, require its fiber to be in bijection with the second sort, using a private matching in the section. In particular the two inputs may be the same sort. These constructions use arities three, three and four, respectively, and hold over finite or infinite domains. Constants use fixed finite sets. For finite inputs, positive arithmetic comparisons can be expressed using a slack set for addition. More explicitly, a matching between unary sets $U,V$ is a binary relation
+contained in $U\times V$, with projection $U$, converse projection $V$, and
+functionality in both orientations. Functionality of a binary $R$ is the equation
+$R^+\cap sR^+\cap\neg E\top_3=\bot_3$; use the same test for $sR$ to obtain injectivity. A sum $w=u+v$ uses disjoint unary
+subsets partitioning its output; each subset is matched to the corresponding
+input. A product $w=uv$ uses a binary map with domain the output and range
+contained in the first factor (not necessarily surjective when the second
+factor is empty), functional on its domain. In every section of a member of
+the first factor, its incoming fiber is matched to the constant row of the
+second factor. The section matching has maximum arity four by prefixing the
+arity-three matching construction. If the first factor is empty, totality
+forces the output empty; if the second is empty, all fibers are empty.
+The resulting partition proves the cardinal identity without assuming any
+input sort finite. Figure~\ref{fig:research:product} illustrates the two-factor construction. A further prefix produces the arity-five product for local
+rows. For comparisons of finite sizes, $u\le v$ is $v=u+z$ for a fresh slack
+size $z$, and $u<v$ is $v=u+1+z$. Both directions of a comparison used as a
+flag are imposed with these gadgets on the respective guarded cases. For an equality flag,
+its false case is the disjunction of the two strict inequalities. A
+singleton is non-empty and has no two distinct members. All fixed constants
+are disjoint unions of the required number of singletons.
+Simultaneous fixed-size arithmetic calculations may require extra elements for intermediate results. In the lower-bound constructions the ambient domain can always be enlarged with elements outside the distinguished sorts.
+
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[mathfig]
+\node[figlabel] at (0,2.4) {output sort $W$};
+\node[figlabel] at (4.4,2.4) {first factor $U$};
+\node[figlabel] at (8.5,2.4) {second factor $V$};
+\foreach \j/\yy in {1/1.7,2/1.05,3/-.05,4/-.7}{\node[vertex] (w\j) at (0,\yy) {$w_\j$};}
+\node[bluevertex] (u1) at (4.4,1.375) {$u_1$};\node[orangevertex] (u2) at (4.4,-.375) {$u_2$};
+\node[vertex] (v1) at (8.5,1.7) {$v_1$};\node[vertex] (v2) at (8.5,-.7) {$v_2$};
+\draw[figblue,rounded corners] (-.55,.65) rectangle (.55,2.1);
+\draw[figochre,rounded corners] (-.55,-1.1) rectangle (.55,.35);
+\foreach \i in {1,2}{\draw[->,figblue,thick] (w\i)--(u1);}
+\foreach \i in {3,4}{\draw[->,figochre,thick] (w\i)--(u2);}
+\node[figlabel] at (2.1,2.0) {$f:W\to U$};
+\node[draw=figblue,rounded corners,fill=figblue!5,align=center] at (6.45,1.38) {$w_1\leftrightarrow v_1$\\$w_2\leftrightarrow v_2$};
+\node[draw=figochre,rounded corners,fill=figochre!5,align=center] at (6.45,-.38) {$w_3\leftrightarrow v_1$\\$w_4\leftrightarrow v_2$};
+\node[figlabel] at (6.45,-1.28) {independent bijections};
+\end{tikzpicture}
+\caption[Multiplication by section-wise bijections]{The case $|U|=|V|=2$. The total map $f$ partitions $W$ into fibers. Each fiber is matched bijectively to the same set $V$ in a private section, yielding $|W|=|U||V|=4$. The two bijections need not be represented by one global bijection.}\label{fig:research:product}
+\end{figure}
+
+\begin{lemma}\label{alg:lem:large}
+A polynomial-size system of maximum arity five forces a unary sort of size exactly $\bkalgExp_4(m)$ and has a finite model.
+\end{lemma}
+\begin{proof}
+Use the one-field construction above for a sort $J$ containing one representative of each of the $S$ words. Give every element $b$ of a new sort $D$ an $L$-bit word. Write $D_i$ for the elements with value $i$, where $0\le i<S$.
+
+Two binary maps $H_0,H_1\subseteq D\times J$ make these sets available in a single section. For the first, $H_0(b,j)$, require at most one target in $J$ for each $b$. For each $(b,j)\in D\times J$ satisfying $\neg H_0(b,j)$, require a witness that their words differ. The unique representative with the same word must therefore be selected. For $H_1(b,j)$ use the same construction but compare the word of $b$ to the incremented word of $j$, with cyclic wraparound. It follows that for the representative $j$ of $i$, the two incoming fibers of $H_0,H_1$ on $D$ are precisely $D_i,D_{i+1\bmod S}$.
+
+At the zero representative impose $\bkalgCard{D_0}=2$. At each nonmaximum representative impose in its section
+\[
+                       \bkalgCard{D_{i+1}}=\bkalgCard{D_i}^2 .
+\]
+The two incoming fibers in the section of $j$ are the binary rows $sH_0(j,\cdot)$ and $sH_1(j,\cdot)$. Guard the local product equation by the unary test that $j$ is nonmaximum, and the initial equation by the zero-word test. The product gadget has arity four before prefixing. Ordinary induction over the externally finite $S$ proves $\bkalgCard{D_i}=2^{2^i}$ in \emph{every} model. The final block is a unary sort definable by an all-one word. Create a unary sort $A$ of size $\bkalgCard{D_{S-1}}^2$. Then $\bkalgCard A=2^{2^S}=\bkalgExp_4(m)$. For existence take the stated finite blocks, assign their words, and supply the functions and private bijections. All the named sizes are finite.
+\end{proof}
+
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[mathfig]
+
+\foreach \i/\n/\count in {0/2/2,1/4/4,2/16/16}{
+ \node[figlabel] at (\i*2.7+.75,2.55) {$D_{\i}$};
+ \pgfmathtruncatemacro{\cols}{\i==2?4:2}
+ \foreach \j in {1,...,\count}{\pgfmathsetmacro{\x}{\i*2.7+mod(\j-1,\cols)*.38+.2}\pgfmathsetmacro{\y}{1.95-floor((\j-1)/\cols)*.38}\fill[ink!70] (\x,\y) circle (.10);}
+ \node at (\i*2.7+.75,.05) {$|D_{\i}|=\n$};}
+\draw[arrow] (1.45,1.2)--node[above,font=\scriptsize]{square}(2.58,1.2);
+\draw[arrow] (4.15,1.2)--node[above,font=\scriptsize]{square}(5.28,1.2);
+\node at (8.05,1.2) {$\cdots$};\node[flow] at (9.75,1.2) {$|D_{S-1}|=2^{2^{S-1}}$};
+
+\end{tikzpicture}
+\caption[Cardinality amplification by squaring]{The first three blocks of the cardinality amplifier. Every section imposes a square, so the growth is doubly exponential in the block index. There are $S=2^{2^m}$ indices; one final square forces $2^{2^S}=\exp_4(m)$.}\label{fig:reader:squaring}
+\end{figure}
+
+\subsection{A grid from the forced cardinality}
+\begin{lemma}\label{alg:lem:grid}
+Given a unary set $A$ of known finite size $k\ge2$ in a possibly infinite structure, there is a fixed collection of $\mathcal L$ constraints making a new unary sort $V$ a grid of side $k$ with named horizontal and vertical steps. Every such $A$ admits this expansion after adding enough unused elements.
+\end{lemma}
+\begin{proof}
+Impose $\bkalgCard V=M=k^2$. Give $V$ a tournament, with $d_x$ the in-degree of $x$ on $V$. Both the tournament and its converse are available in binary contexts. To force a linear order, impose
+\[
+           6\sum_{x\in V}d_x^2=M(M-1)(2M-1).                 \tag{2}
+\]
+Represent the sum by the size of a fresh set $W$ with a total map to $V$. Require that the fiber over $x$ have size $d_x^2$ by a product constraint in the $x$-section. All factors on the right of (2) are finite. Subtractions by one are implemented by adding one to an auxiliary size.
+
+In any tournament, $\sum_x d_x=\binom M2$. The sum $\sum_x\binom{d_x}{2}$ counts its transitive triples, since each has precisely one sink. Equation (2) says the squares sum to $\sum_{i=0}^{M-1} i^2$, hence all $\binom M3$ triples are transitive. The tournament is therefore a linear order, and $d_x=\operatorname{rk}(x)$ runs once through $0,\ldots,M-1$.
+
+To define steps, take $\delta=1$ or $k$ and put $f_\delta(r)=(r+\delta)\bmod M$. Prescribe for a fresh binary $F_\delta\subseteq V^2$ the row and column sums
+\[
+      \deg^+_{F_\delta}(x)=f_\delta(d_x),\qquad
+      \deg^-_{F_\delta}(y)=M-1-d_y .
+\]
+These are local cardinal equations. Modular addition uses the two cases $r+\delta<M$ and $r+\delta\ge M$, subtracting $M$ in the latter. This prescription forces
+\[
+                      F_\delta(x,y)\quad\Longleftrightarrow\quad d_y<f_\delta(d_x).
+\]
+Indeed the row sums run once through $0,\ldots,M-1$. The column of degree $M-1$ must contain every non-empty row. Delete that column and the empty row. The same argument applies to the remaining matrix, proving the assertion inductively.
+
+Require a binary relation $T_\delta\subseteq V^2$ to be a permutation of $V$ (total and functional in both orientations) whose graph is disjoint from $F_\delta$. Then $d_{T_\delta(x)}\ge f_\delta(d_x)$ for all $x$. Both sides run through the same finite set of ranks, so equality holds everywhere. Conversely the intended permutation supplies a witness. This verifies the actual endpoints of the steps using only binary edges and per-vertex cardinality constraints.
+
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[mathfig, x=.83cm,y=.83cm]
+\node[figlabel] at (2,1.16) {column rank $d_y$};
+\foreach \j in {0,1,2,3}{\node at (\j+.5,.4) {$\j$};}
+\foreach \i/\f in {0/1,1/2,2/3,3/0}{
+ \node at (-.5,-\i-.5) {$\i$};
+ \node[text=figblue] at (4.65,-\i-.5) {$\f$};
+ \foreach \j in {0,1,2,3}{
+  \ifnum\j<\f\relax\fill[figblue!24] (\j,-\i) rectangle ++(1,-1);\fi
+ }
+ \draw[figochre,very thick] (\f+.5,-\i-.5) circle (.26);
+}
+\draw[step=1,figgray] (0,-4) grid (4,0);
+\foreach \j/\v in {0/3,1/2,2/1,3/0}{\node[text=figblue] at (\j+.5,-4.45) {$\v$};}
+\node[figlabel,rotate=90] at (-1.1,-2) {row rank $d_x$};
+\node[figlabel,anchor=west] at (5.1,-1.0) {prescribed row sums};
+\node[figlabel,anchor=west] at (5.1,-1.7) {$f_1(r)=(r+1)\bmod 4$};
+\draw[fill=figblue!24,draw=figgray] (5.1,-2.2) rectangle ++(.42,-.42);
+\node[anchor=west,font=\footnotesize] at (5.75,-2.41) {$F_1(x,y)$};
+\draw[figochre,very thick] (5.31,-3.15) circle (.18);
+\node[anchor=west,font=\footnotesize] at (5.75,-3.15) {$T_1(x,y)$};
+\node[figlabel] at (2,-5.06) {prescribed column sums};
+\end{tikzpicture}
+\caption[A forced Ferrers matrix and its complementary matching]{For $M=4$ and $\delta=1$, the prescribed margins force the shaded entries: row $r$ contains precisely the columns of rank below $f_1(r)$. A permutation avoiding the shaded entries must select column $f_1(r)$ in every row, since the four selected ranks and the four lower bounds have equal sums. The circles show the resulting cyclic successor.}\label{fig:research:ferrers}
+\end{figure}
+
+Write $d_x=kq_x+r_x$ with $0\le r_x<k$ to identify the right boundary. This division is implemented by two private unary sets with those sizes and one product and sum in the $x$-section. The inequalities select a unique quotient and remainder. Horizontal steps are $T_1$ on $r_x<k-1$, and vertical steps are $T_k$ on $d_x<M-k$. The bottom and top rows are defined by $d_x<k$ and $d_x\ge M-k$, respectively; the left boundary has $r_x=0$. The two corner ranks are $0$ and $M-1$. All flags for these finite comparisons can be defined by guarding both complementary numerical cases. The map $x\mapsto(r_x,q_x)$ identifies the stated structure with the square grid. In an intended finite construction every sum, product and auxiliary matching can be supplied in a sufficiently large domain. The largest operation used is a section of the arity-four product construction.
+\end{proof}
+
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[mathfig]
+
+\foreach \i in {0,...,3}{\foreach \j in {0,...,3}{
+ \pgfmathtruncatemacro\r{4*\j+\i}
+ \node[draw=figgray,minimum size=8mm,inner sep=0pt,fill=partpaper] (v\r) at (.86*\i,.86*\j) {$\r$};}}
+\draw[->,very thick,figblue] (v5.east)--(v6.west);\draw[->,very thick,figochre] (v5.north)--(v9.south);
+\node[figlabel,anchor=west] at (4.0,2.45) {rank $d=4q+r$};
+\node[anchor=west,text=figblue] at (4.0,1.65) {$5\mapsto6$ : horizontal, $+1$};
+\node[anchor=west,text=figochre] at (4.0,1.03) {$5\mapsto9$ : vertical, $+4$};
+\node[anchor=west,align=left,font=\small] at (4.0,.15) {Rightmost cells have no horizontal successor.\\Top cells have no vertical successor.};
+
+\end{tikzpicture}
+\caption[Rank arithmetic on a grid]{The grid reconstruction for $k=4$. The numerical rank is $kq+r$, where $q$ is the row and $r$ the column. The arithmetic constraints force the permutations of ranks; boundary tests remove wraparound edges.}\label{fig:reader:grid}
+\end{figure}
+
+\subsection{From a grid to decision-time hardness}
+\begin{proof}[Lower bound in Theorem~\ref{alg:thm:exact}]
+We give the bounded tableau reduction explicitly, rather than relying on a
+large-model bound alone. Let $L_0$ be a language accepted by a fixed
+nondeterministic Turing machine in time at most $\bkalgExp_4(p(n))$ for some polynomial
+$p$. We may take a one-tape, one-sided machine, allowing a polynomial time
+overhead and enlarging $p$ if necessary. Accepting and rejecting states are
+absorbing, with a unique stationary transition. Choose a polynomial integer
+$m=m(n)\ge 1$ with $k=\bkalgExp_4(m)>\bkalgExp_4(p(n))+n+2$, and use the two preceding
+lemmas to obtain a $k$ by $k$ grid. Interpret horizontal coordinates as tape
+positions and vertical coordinates as time.
+
+For clarity, the following is a finite tile alphabet construction. A decorated
+tape symbol records its tape symbol and, at the head only, the machine state
+and one legal next instruction for that state and symbol. Nonhead symbols have
+no instruction. A tile is a triple of decorated tape symbols, describing the
+left neighbor, the center and the right neighbor of a tape cell. Include an
+outside-boundary symbol distinct from all tape symbols, permitted only as the
+left component on the left boundary or the right component on the right
+boundary. Impose exactly one tile per grid element by unary labels. Horizontal
+compatibility of consecutive triples $(a,b,c)$ and $(b',c',d)$ requires
+$b=b'$ and $c=c'$. Thus each row describes one consistent sequence of decorated
+symbols. Boundary labels enforce the indicated outside symbols and exclude them
+from center positions.
+
+Vertical compatibility requires that the underlying (undecorated-by-instruction)
+center symbol of the next row is precisely the update of the current triple:
+if the center contains a head, write its chosen symbol and keep or remove the
+head according to its move; if a neighboring head moves into the center, put
+the new state there; otherwise leave the nonhead symbol unchanged. A triple
+with conflicting incoming heads or incompatible updates is disallowed. The
+instruction decoration of the next head can be any legal instruction. A head
+may not move out of the grid. These are finite local conditions on tile labels
+and unary boundary flags. The alphabet and update tables depend only on the
+fixed machine, not on $k$.
+
+The first row has the input word in its first $n$ cells, blanks elsewhere,
+and the initial head and state at the leftmost cell. Each fixed position $i<n$
+of that row is recognized by a local degree equation $d_x=i$ (since its rank
+is $i$); a constant $i$ can be specified by $i$ disjoint singleton sets and
+one union. This has polynomial total size in $n$. On the rest of the first row
+require the blank nonhead symbol, with the initial head handled separately
+also for an empty input. Require an accepting head somewhere in the last row.
+These are unary tests and a unary existential projection. The first row has
+exactly one head. Inductively, horizontal overlap and the vertical update rule
+preserve exactly one head and reproduce a legal machine step. Thus any model,
+including an infinite ambient model, describes an accepting computation.
+Conversely an accepting computation fits in the grid, since $k$ exceeds the
+time bound and input length with room to spare. Pad it by stationary accepting
+steps. Its decorated triples give tile labels satisfying all constraints; the
+cardinality and grid lemmas furnish an ambient structure. The absorbing reject
+state cannot lead to acceptance, so padding cannot create a spurious accepting
+run. This is the usual bounded tiling simulation, now with the fourfold
+exponential side length generated within the target syntax.
+
+The size generator uses polynomially many symbols in $m$, the grid generator
+has constant size, and the input and tile conditions are polynomial in $n$.
+Every step compiles to an ordinary term by the initial compilation argument;
+local arithmetic requires at most arity five, and the remaining conditions
+use arity at most three. Hence the construction is a polynomial-time many-one
+reduction, proving the theorem.
+\end{proof}
+
+\begin{corollary}[Models with quadruply exponentially many profiles]\label{alg:cor:profiles}
+There are families of terms of $\mathrm{GRA}(s,E,\neg,C,\cap,\exists)$ (swap, equality, complement, one-dimensional intersection, intersection, projection) of size polynomial in $m$ every model of which realizes at least $\bkalgExp_4(m)^2$ distinct complete binary profiles, where $\bkalgExp_4(m)=2^{2^{2^{2^m}}}$ and the profile of an element $a$ counts, for each complete two-type $\tau$, the elements $b$ with $\tau(a,b)$. In every countable model of such an instance at least one finite profile coordinate is at least $(\bkalgExp_4(m)^2-1)/\bkalgCard{\Omega}$, where $\Omega$ is the finite set of complete two-types.
+\end{corollary}
+\begin{proof}
+Use the size and grid construction without tile constraints. At each $x\in V$, sum the coordinates of the two-types implying $V(y)\land y<x$. The result is the finite rank $d_x$. The $M$ different ranks separate $M$ profiles. At the maximum rank, at most $\bkalgCard{\Omega}$ finite summands total $M-1$. Naming more predicates during normalization refines these types and preserves the rank argument.
+\end{proof}
+
+The cardinality lower bound concerns every model of the constructed terms, not
+just models chosen by the decision procedure. The distinct ranks therefore also
+obstruct any attempt to bound the number of profiles by fewer than four
+exponential levels as a function of the input length (up to a polynomial
+rescaling of the parameter).
+
+
+
+\section{Undecidability of finite satisfiability}
+
+\begin{lemma}[Local bijections]\label{alg:lem:bijections}
+For binary terms $R,S$, the condition
+\begin{equation}\label{alg:eq:hartig}
+ \forall v_1\;
+ |\{v_2:R(v_1,v_2)\}|=|\{v_2:S(v_1,v_2)\}|
+\end{equation}
+holds if and only if the structure has an expansion satisfying an
+effectively constructed $\mathcal L$-sentence whose auxiliary
+predicates have arity at most four.
+\end{lemma}
+\begin{proof}
+Introduce a ternary $B$ and require
+\begin{equation}\label{alg:eq:bijection}
+ \exists B=R,\qquad \exists sB=S.
+\end{equation}
+For each of $T=B$ and $T=sB$, use a quaternary $T^+$ and require
+\[
+ T\cap\exists s(T^+\cap\neg E\top_4)=\bot_3.
+\]
+This forbids $T(a,b,c)$ and $T(a,b,d)$ with $c\ne d$.
+Thus~\eqref{alg:eq:bijection} makes $B(a,\cdot,\cdot)$ a bijection between
+the two sets in~\eqref{alg:eq:hartig}.
+Conversely, such bijections and their defining lifts satisfy the constraints.
+\end{proof}
+
+\begin{theorem}[Finite satisfiability is $\Sigma^0_1$-complete]\label{alg:thm:main}
+Finite satisfiability for $\mathrm{GRA}(s,E,\neg,C,\cap,\exists)$ (swap, equality, complement, one-dimensional intersection, intersection, projection) is $\Sigma^0_1$-complete under computable many-one reductions, already at maximum predicate arity four. In particular, it is undecidable.
+\end{theorem}
+\begin{proof}
+The reduction from Hilbert's tenth problem
+in~\cite[proof of Theorem~6]{alg:BOPT21} uses only
+$\forall v_1v_2\,\alpha$, $\forall v_1\exists v_2\,\beta$ and
+$\forall v_1(U(v_1)\to\exists^{=50\%}v_2\,\gamma)$,
+up to renaming and unused variables.
+Here $U$ is unary, possibly $\top_1$, and the matrices are quantifier-free
+over unary and binary predicates; all binary atoms use both variables.
+The quantifier $\exists^{=50\%}$
+requires exactly half the domain to satisfy its matrix.
+
+Translate each matrix $\eta$ to a binary term $T_\eta$ using Boolean
+operations, $s$, equality $E\top_2$, and the unary lifts $U_2$ and $sU_2$
+constructed above, conjoining their defining equations.
+The ordinary clauses become $T_\alpha=\top_2$ and
+$\exists T_\beta=\top_1$.
+For a half test, apply Lemma~\ref{alg:lem:bijections} to
+$T_{U(v_1)\land\gamma}$ and $T_{U(v_1)\land\neg\gamma}$.
+Outside $U$ both rows are empty; inside $U$ they partition the
+domain, so equal sizes mean exactly half.
+
+The translation preserves the domain and uses predicate arity at
+most four, giving $\Sigma^0_1$-hardness.
+Enumerating finite structures gives membership.
+\end{proof}

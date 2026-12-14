@@ -1,0 +1,253 @@
+# Contents
+
+**18 AI-written manuscripts on 15 problems** stated in my papers and doctoral dissertation. *Candidate* means that the manuscripts claim a full answer; *partial* means that they answer part of the problem or a restricted case. None of the answers has been independently verified.
+
+| No. | Problem | Stated in | Status | Manuscripts |
+| --- | --- | --- | --- | --- |
+| [001](#f001) | Decidability of GRA(s, E, ¬, C, ∩, ∃) | MFCS 2021 | Candidate | 1 |
+| [002](#f002) | GRA without cyclic permutation | CSL 2023 | Candidate | 1 |
+| [003](#f003) | Polyadic Boolean modal logics | CSL 2023 | Candidate | 1 |
+| [004](#f004) | Exponential models for UGF | Dissertation | Candidate | 1 |
+| [005](#f005) | Craig interpolants in UGF₁ | Dissertation | Partial | 1 |
+| [006](#f006) | Projective Beth definability, fluted and forward logic | MFCS 2022 | Candidate | 1 |
+| [007](#f007) | Preservation theorems, ordered logics | MFCS 2022 | Partial | 2 |
+| [008](#f008) | Effective interpolation, interpolant existence | MFCS 2022 | Partial | 2 |
+| [009](#f009) | Lyndon and Otto interpolation, guarded ordered logics | MFCS 2022 | Partial | 1 |
+| [010](#f010) | Determined SCL sentences, finite structures | Dissertation | Candidate | 1 |
+| [011](#f011) | Existentially looping SCL² | Dissertation | Candidate | 1 |
+| [012](#f012) | Separating ordinal for bounded SCL | Dissertation | Candidate | 1 |
+| [013](#f013) | Counterfactual explanations | JELIA 2025 | Candidate | 1 |
+| [014](#f014) | Average-case description complexity | STACS 2023 | Candidate | 2 |
+| [015](#f015) | Description complexity of unary structures | CSL 2025 | Candidate | 1 |
+
+<a name="f001"></a>
+
+## 001. Is the ordered algebraic fragment GRA(s, E, ¬, C, ∩, ∃) decidable?
+
+**Stated in** R. Jaakkola, [*Ordered Fragments of First-Order Logic*](https://doi.org/10.4230/LIPIcs.MFCS.2021.62), MFCS 2021, Table 1 (p. 62:7) and Section 8 (p. 62:13):
+
+> Perhaps the most immediate technical problem is whether the logic GRA(s, E, ¬, C, ∩, ∃) is decidable.
+
+**Proposed answer.** Yes. Satisfiability is 4-NExpTime-complete; finite satisfiability is undecidable.
+
+**Status.** Candidate.
+
+- [**Satisfiability of the ordered algebraic fragment**](preprints/Ordered-Algebraic-Fragment-December-14-2026/paper.pdf) · [details and citation](preprints/Ordered-Algebraic-Fragment-December-14-2026/)  
+  Satisfiability for the fragment GRA(s, E, ¬, C, ∩, ∃) of general relation algebra is 4-NExpTime-complete, and finite satisfiability is undecidable. The lower bound uses arithmetic gadgets, the upper bound a quantitative extension lemma for profiles.
+
+<a name="f002"></a>
+
+## 002. What is the complexity of general relation algebra without cyclic permutation?
+
+**Stated in** R. Jaakkola and A. Kuusisto, [*Complexity Classifications via Algebraic Logic*](https://doi.org/10.4230/LIPIcs.CSL.2023.27), CSL 2023, Section 1 (p. 27:3):
+
+> The only open case concerning the removal of a single operator is GRA \ p. We leave the study of the complexity and decidability of subsystems of GRA there in this introductory article.
+
+**Proposed answer.** Satisfiability is NExpTime-complete. Every satisfiable term has a model of exponential size, and hardness holds already without equality and swap.
+
+**Status.** Candidate.
+
+- [**Relation algebra without cyclic permutation**](preprints/GRA-Without-Cyclic-Permutation-December-14-2026/paper.pdf) · [details and citation](preprints/GRA-Without-Cyclic-Permutation-December-14-2026/)  
+  Without cyclic permutation, satisfiability in general relation algebra is NExpTime-complete. Every satisfiable term has a model of exponential size, and hardness holds already without equality and swap.
+
+<a name="f003"></a>
+
+## 003. Satisfiability of polyadic Boolean modal logics with permutations
+
+**Stated in** R. Jaakkola, [*Complexity of Polyadic Boolean Modal Logics: Model Checking and Satisfiability*](https://doi.org/10.4230/LIPIcs.CSL.2023.26), CSL 2023, Section 6 (pp. 26:16–26:17):
+
+> For instance, one can most likely show that PML(p, s, ¬) has an ExpTime-complete satisfiability problem, which we have not yet been able to do. In this direction a natural intermediate problem would be to establish that PML(p, s) + ⟨E⟩ has an ExpTime-complete satisfiability problem […]. […] we are also quite confident that PML(p, s, ¬) could be extended with counting without affecting its ExpTime-completeness. Another obvious direction would be to show that if the number of accessibility relations and their arities are bounded by a constant, then the satisfiability problem of PML(p, s, ¬, ∩) extended with an equality operator I is ExpTime-complete.
+
+**Proposed answer.** PML(p, s) + ⟨E⟩ and PML(p, s, ¬) are ExpTime-complete, even with unbounded arities, and PML(I, p, s, ¬, ∩) is ExpTime-complete over bounded signatures. With tuple counting, which the paper expected to stay in ExpTime, the manuscript shows NExpTime-completeness.
+
+**Status.** Candidate. The dissertation asks the question for PML(s, p, ¬) again, as Chapter 5, Question 2 (p. 149).
+
+- [**Satisfiability of polyadic Boolean modal logics**](preprints/Polyadic-Boolean-Modal-Logics-December-14-2026/paper.pdf) · [details and citation](preprints/Polyadic-Boolean-Modal-Logics-December-14-2026/)  
+  Satisfiability of polyadic Boolean modal logic is ExpTime-complete when accessibility relations may be permuted and complemented, even with unbounded arities, and stays in ExpTime with equality and intersection over bounded signatures. It is NExpTime-complete with intersection when the arity is part of the input, and when successor tuples are counted.
+
+<a name="f004"></a>
+
+## 004. Does every satisfiable sentence of the uniform guarded fragment have a model of exponential size?
+
+**Stated in** R. Jaakkola, [*Results on Computational Logics: Complexity, Expressivity and Model Theory*](https://urn.fi/URN:ISBN:978-952-03-4675-1), doctoral dissertation, Tampere University, 2026, Chapter 5, Question 1 (p. 149):
+
+> Does every satisfiable sentence φ of UGF have a model of size at most exponential with respect to the size of φ? We expect the answer to be yes and this would yield a new proof for the fact that the satisfiability problem for UGF is NExpTime-complete.
+
+**Proposed answer.** Yes. For a fixed polynomial p, every satisfiable sentence φ has a finite model with at most 2<sup>p(|φ|)</sup> elements.
+
+**Status.** Candidate.
+
+- [**Exponential finite models for the uniform guarded fragment**](preprints/Exponential-Models-for-UGF-December-14-2026/paper.pdf) · [details and citation](preprints/Exponential-Models-for-UGF-December-14-2026/)  
+  Every satisfiable sentence of the uniform guarded fragment has a finite model of exponential size. The construction assembles finite witnesses by controlling the exact supports of relational atoms, which uniformity makes possible.
+
+<a name="f005"></a>
+
+## 005. How hard is it to construct Craig interpolants in the uniform one-dimensional guarded fragment?
+
+**Stated in** R. Jaakkola, [*Results on Computational Logics: Complexity, Expressivity and Model Theory*](https://urn.fi/URN:ISBN:978-952-03-4675-1), doctoral dissertation, Tampere University, 2026, Section 1.1.2 (p. 19):
+
+> Our existence proofs for interpolants are non-constructive. They therefore leave open the computational complexity of constructing such interpolants, as well as the development of decision procedures for the corresponding interpolation problems.
+
+**Proposed answer.** A type-elimination algorithm constructs interpolants of doubly exponential size and exponential quantifier rank, and of exponential DAG-size for bounded arity, within matching time bounds; lower bounds of the same exponential height hold. For unbounded arity the DAG-size question is tied to open problems in circuit complexity and remains open.
+
+**Status.** Partial.
+
+- [**Craig interpolation in the uniform one-dimensional guarded fragment**](preprints/Interpolants-in-UGF1-December-14-2026/paper.pdf) · [details and citation](preprints/Interpolants-in-UGF1-December-14-2026/)  
+  Craig interpolants for the uniform one-dimensional guarded fragment have doubly exponential size, exponential quantifier rank and, for bounded arity, exponential DAG-size, and lower bounds of the same exponential height hold. For unbounded arity, the DAG-size question is tied to open problems in circuit complexity.
+
+<a name="f006"></a>
+
+## 006. Do the fluted and forward fragments have the projective Beth definability property?
+
+**Stated in** B. Bednarczyk and R. Jaakkola, [*Towards a Model Theory of Ordered Logics: Expressivity and Interpolation*](https://doi.org/10.4230/LIPIcs.MFCS.2022.15), MFCS 2022, Section 4.1 (p. 15:8):
+
+> We left open the question whether L<sub>suf</sub> and L<sub>inf</sub> have the Projective Beth Definability Property (PBDP).
+
+**Proposed answer.** No. Projective Beth definability fails for both fragments, as the paper conjectured.
+
+**Status.** Candidate.
+
+- [**Beth definability and relativized interpolation**](preprints/Ordered-Beth-Definability-December-14-2026/paper.pdf) · [details and citation](preprints/Ordered-Beth-Definability-December-14-2026/)  
+  Projective Beth definability fails for the fluted and forward fragments. For the guarded prefix and guarded forward fragments, Lyndon interpolation holds even when all quantifiers must be guarded by a fixed set of relation symbols.
+
+<a name="f007"></a>
+
+## 007. Łoś–Tarski and other preservation theorems for ordered logics
+
+**Stated in** B. Bednarczyk and R. Jaakkola, [*Towards a Model Theory of Ordered Logics: Expressivity and Interpolation*](https://doi.org/10.4230/LIPIcs.MFCS.2022.15), MFCS 2022, Section 5, item 1 (p. 15:13):
+
+> One example is to investigate the Łoś-Tarski Preservation Theorem as well as other preservation theorems. While we think that we already have a working construction for guarded ordered logics, the status of ŁTPT holding for L<sub>pre</sub>, L<sub>suf</sub>, and L<sub>inf</sub> is not clear.
+
+**Proposed answer.** The Łoś–Tarski theorem holds for the guarded prefix and guarded forward fragments. Homomorphism preservation holds for both guarded fragments, also over finite structures, and for the unguarded prefix fragment. For the unguarded forward fragment, Ding's fluted counterexample transfers: Łoś–Tarski fails, while homomorphism preservation holds.
+
+**Status.** Partial. Later work by others settles the remaining cases: Yin (2026) proved the unguarded prefix case and, independently, the guarded suffix and forward cases; Ding (2026) refuted the fluted case. The manuscripts attribute these results.
+
+- [**Preservation in guarded ordered logic**](preprints/Guarded-Ordered-Los-Tarski-December-14-2026/paper.pdf) · [details and citation](preprints/Guarded-Ordered-Los-Tarski-December-14-2026/)  
+  The Łoś–Tarski theorem for the guarded prefix and guarded forward fragments: a sentence is preserved under substructures if and only if it is equivalent to a universal sentence of the same fragment. Related preservation results were obtained independently by Yin.
+- [**Homomorphisms and existential definability**](preprints/Ordered-Homomorphism-Preservation-December-14-2026/paper.pdf) · [details and citation](preprints/Ordered-Homomorphism-Preservation-December-14-2026/)  
+  Homomorphism preservation for the guarded prefix and guarded forward fragments, also over finite structures, and for the unguarded prefix fragment. For the unguarded forward fragment, Ding's results on the fluted fragment transfer: homomorphism preservation holds, also over finite structures, and the Łoś–Tarski theorem fails.
+
+<a name="f008"></a>
+
+## 008. Effective interpolation and interpolant existence for ordered logics
+
+**Stated in** B. Bednarczyk and R. Jaakkola, [*Towards a Model Theory of Ordered Logics: Expressivity and Interpolation*](https://doi.org/10.4230/LIPIcs.MFCS.2022.15), MFCS 2022, Section 5, item 2 (p. 15:13):
+
+> Another work direction is to take a look at on effective interpolation, similarly to what has been proposed in […] as well as on the interpolant existence problem for L<sub>inf</sub> and L<sub>suf</sub> […].
+
+**Proposed answer.** For the equality-free prefix fragment, uniform and Lyndon interpolants of exponential size are constructed explicitly. For the fluted and forward fragments, deciding whether an interpolant exists is Tower-complete when the shared vocabulary is unary. The general interpolant-existence problem remains open.
+
+**Status.** Partial. Yin (2026) independently established uniform interpolation and its effective construction for the ordered fragment; see also Schmidt and Yin (2026). The size bounds have not been compared with theirs.
+
+- [**Uniform and Lyndon interpolation for the prefix fragment**](preprints/Prefix-Uniform-and-Lyndon-Interpolation-December-14-2026/paper.pdf) · [details and citation](preprints/Prefix-Uniform-and-Lyndon-Interpolation-December-14-2026/)  
+  Uniform interpolants and Lyndon interpolants of exponential formula size for the equality-free prefix fragment of ordered first-order logic, by an explicit construction.
+- [**Interpolant existence with a unary interface**](preprints/Interpolant-Existence-Unary-Interface-December-14-2026/paper.pdf) · [details and citation](preprints/Interpolant-Existence-Unary-Interface-December-14-2026/)  
+  For the equality-free fluted and forward fragments, which lack Craig interpolation, deciding whether two sentences have an interpolant is Tower-complete when their shared vocabulary is unary.
+
+<a name="f009"></a>
+
+## 009. Do guarded ordered logics have Lyndon or Otto interpolation?
+
+**Stated in** B. Bednarczyk and R. Jaakkola, [*Towards a Model Theory of Ordered Logics: Expressivity and Interpolation*](https://doi.org/10.4230/LIPIcs.MFCS.2022.15), MFCS 2022, Section 5, item 2 (p. 15:13):
+
+> It is also interesting whether the guarded ordered logics enjoy stronger versions of interpolations, e.g. Lyndon’s interpolation or Otto’s interpolation.
+
+**Proposed answer.** Lyndon interpolation holds for the guarded prefix and guarded forward fragments, and still holds when all quantifiers must be guarded by a fixed set of relation symbols, an analogue of Otto's interpolation. The guarded suffix (fluted) fragment is not covered.
+
+**Status.** Partial.
+
+- [**Lyndon interpolation in guarded ordered logic**](preprints/Guarded-Ordered-Lyndon-Interpolation-December-14-2026/paper.pdf) · [details and citation](preprints/Guarded-Ordered-Lyndon-Interpolation-December-14-2026/)  
+  Lyndon interpolation for the guarded prefix and guarded forward fragments: an interpolant exists that uses each shared predicate only with a sign it has in both sentences. The proof is a polarity-sensitive amalgamation.
+- Also relevant: [**Beth definability and relativized interpolation**](preprints/Ordered-Beth-Definability-December-14-2026/paper.pdf), listed under another problem.
+
+<a name="f010"></a>
+
+## 010. Is every SCL sentence equivalent, over finite structures, to one that is determined on every finite structure?
+
+**Stated in** R. Jaakkola, [*Results on Computational Logics: Complexity, Expressivity and Model Theory*](https://urn.fi/URN:ISBN:978-952-03-4675-1), doctoral dissertation, Tampere University, 2026, Section 4.6.1 (p. 139) and Chapter 5, Question 4 (p. 149):
+
+> Is every sentence of SCL equivalent over finite structures to a sentence of SCL which is determined in every finite structure?
+
+**Proposed answer.** Yes. Over finite structures, every SCL sentence is equivalent to one whose evaluation games are determined. The proof interleaves the evaluation game with a reachability game for the complement.
+
+**Status.** Candidate.
+
+- [**Determined representations over finite structures**](preprints/Determined-SCL-on-Finite-Structures-December-14-2026/paper.pdf) · [details and citation](preprints/Determined-SCL-on-Finite-Structures-December-14-2026/)  
+  On finite structures, every sentence of static computation logic (SCL) is equivalent to one whose evaluation games are determined. The construction interleaves reachability games.
+
+<a name="f011"></a>
+
+## 011. Is satisfiability decidable for existentially looping SCL²?
+
+**Stated in** R. Jaakkola, [*Results on Computational Logics: Complexity, Expressivity and Model Theory*](https://urn.fi/URN:ISBN:978-952-03-4675-1), doctoral dissertation, Tampere University, 2026, Chapter 5, Question 3 (p. 149):
+
+> Is the satisfiability problem of existentially looping SCL<sup>2</sup> decidable? If this were the case, it would be to the best of our knowledge the first decidable extension of FO<sup>2</sup> with recursion.
+
+**Proposed answer.** Yes. Satisfiability and finite satisfiability are NExpTime-complete, and every satisfiable sentence has a model of exponential size.
+
+**Status.** Candidate.
+
+- [**Existentially looping two-variable static computation logic**](preprints/Existentially-Looping-SCL2-December-14-2026/paper.pdf) · [details and citation](preprints/Existentially-Looping-SCL2-December-14-2026/)  
+  Satisfiability for the existentially looping two-variable fragment of static computation logic is NExpTime-complete. Choosing rank-minimizing representatives gives models of exponential size.
+
+<a name="f012"></a>
+
+## 012. What is the least ordinal α for which α-bounded SCL is not contained in SCL?
+
+**Stated in** R. Jaakkola, [*Results on Computational Logics: Complexity, Expressivity and Model Theory*](https://urn.fi/URN:ISBN:978-952-03-4675-1), doctoral dissertation, Tampere University, 2026, Chapter 5, Question 5 (p. 149):
+
+> It is straightforward to generalize finite bounded evaluation games to α-bounded evaluation games, where α is an ordinal. We call the resulting logic α-bounded SCL. […] Thus it is natural to ask what is the smallest countable ordinal α for which α-bounded SCL is not contained in SCL?
+
+**Proposed answer.** The least lightface Σ¹₁-reflecting ordinal, defined by parameter-free existential second-order reflection over the constructible hierarchy.
+
+**Status.** Candidate. The dissertation does not define α-bounded games for infinite α. The manuscript bounds Verifier's winning rank by α, as in the seminar talk *Expressing boundedness in static computational logic* (January 2025), and shows that this agrees with the dissertation's bounded SCL at α = ω.
+
+- [**The first separating ordinal for SCL**](preprints/SCL-Separating-Ordinal-December-14-2026/paper.pdf) · [details and citation](preprints/SCL-Separating-Ordinal-December-14-2026/)  
+  The least countable ordinal α for which static computation logic (SCL) with Verifier's winning rank bounded by α is not expressible in unbounded SCL is the least lightface Σ¹₁-reflecting ordinal, defined by parameter-free existential second-order reflection over the constructible hierarchy.
+
+<a name="f013"></a>
+
+## 013. What is the complexity of the non-simplified counterfactual explanation problems?
+
+**Stated in** T. Geibinger, R. Jaakkola, A. Kuusisto, X. Liu and M. Vilander, [*Why This and Not That? A Logic-Based Framework for Contrastive Explanations*](https://doi.org/10.1007/978-3-032-04587-4_4), JELIA 2025; full version [arXiv:2507.08454](https://arxiv.org/abs/2507.08454), Section 4.3, before Theorem 4.10 (p. 16):
+
+> Our next result shows that already the simplified problems are Σ₂ᵖ complete. We leave the complexity of the non-simplified problems for future work.
+
+**Proposed answer.** Both problems are Σ₂ᵖ-complete, except for arbitrary inputs with CNF outputs and a size budget written in binary, where they are NExpTime-complete.
+
+**Status.** Candidate.
+
+- [**Complexity of counterfactual explanations and differences**](preprints/Counterfactual-Explanations-December-14-2026/paper.pdf) · [details and citation](preprints/Counterfactual-Explanations-December-14-2026/)  
+  Two counterfactual explanation problems for propositional formulas are Σ₂ᵖ-complete, except for arbitrary inputs with CNF outputs and a size budget written in binary, where they are NExpTime-complete.
+
+<a name="f014"></a>
+
+## 014. What is the average-case first-order description complexity of a structure?
+
+**Stated in** R. Jaakkola, A. Kuusisto and M. Vilander, [*Relating Description Complexity to Entropy*](https://doi.org/10.4230/LIPIcs.STACS.2023.38), STACS 2023, Remark 15 (p. 38:14):
+
+> Since for every isomorphism class M we have that C<sub>FO[τ]</sub>(M) = O(n<sup>m</sup>), there is a small gap between this upper bound and the lower bound established in Theorem 14. Even in the case of graphs it seems an open problem to determine the average case FO-description complexity of an isomorphism class […].
+
+**Proposed answer.** Θ(n²/log n) for graphs, and Θ(nʳ/log n) for every vocabulary of maximum arity r ≥ 2, both in the worst case and on average. Constructing explicit graphs of maximal description complexity would give strong Boolean circuit lower bounds; that question remains open.
+
+**Status.** Candidate.
+
+- [**Graph description complexity**](preprints/Graph-Description-Complexity-December-14-2026/paper.pdf) · [details and citation](preprints/Graph-Description-Complexity-December-14-2026/)  
+  How long must a first-order sentence be to define a given graph up to isomorphism? Encoding Lupanov's rectangle decomposition gives O(n²/log n) for every n-vertex graph, and almost all graphs need that much. Constructing such graphs explicitly would give strong Boolean circuit lower bounds.
+- [**Description complexity beyond graphs**](preprints/Description-Complexity-Beyond-Graphs-December-14-2026/paper.pdf) · [details and citation](preprints/Description-Complexity-Beyond-Graphs-December-14-2026/)  
+  For every relational vocabulary of maximum arity r ≥ 2, the shortest first-order sentence defining an n-element structure has size Θ(nʳ/log n) in the worst case and on average. This closes the logarithmic gap left in the STACS 2023 paper.
+
+<a name="f015"></a>
+
+## 015. Are the description-complexity bounds for unary structures tight?
+
+**Stated in** R. Jaakkola, A. Kuusisto and M. Vilander, [*Description Complexity of Unary Structures in First-Order Logic with Links to Entropy*](https://doi.org/10.4230/LIPIcs.CSL.2025.17), CSL 2025, Section 6 (after Figure 1) and Section 7:
+
+> We conjecture that the upper bound given by Theorem 1 is in reality tight up to the constant c<sub>τ</sub>. […] An obvious future goal would be to close the gaps between the upper and lower bounds.
+
+**Proposed answer.** The gap closes the other way: the shortest defining sentence has size 3m up to lower-order terms, where m is the second-largest number of elements sharing a complete unary type. So the lower bound is asymptotically tight and the conjecture fails.
+
+**Status.** Candidate.
+
+- [**Description complexity of weighted unary structures**](preprints/Unary-Description-Complexity-December-14-2026/paper.pdf) · [details and citation](preprints/Unary-Description-Complexity-December-14-2026/)  
+  The shortest first-order sentence defining a unary structure among structures of the same size has size 3m up to lower-order terms, where m is the second-largest number of elements sharing a complete unary type. This gives the expected description size of random structures with weighted types.

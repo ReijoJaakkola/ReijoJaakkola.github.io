@@ -1,0 +1,92 @@
+In the prefix language the central operation is projection of a layered type: the retained information must be sufficient to reconstruct an expansion up to prefix equivalence.
+
+\workedexample{Forgetting a unary predicate}{For the prefix sentence $\exists x_1(P(x_1)\land Q(x_1))$, forget $P$ and retain $Q$. The uniform interpolant is $\exists x_1 Q(x_1)$: any model of the latter expands to a model of the original by putting a witness in $P$. Thus the projected sentence describes exactly the possible reducts in this small example. For a general prefix sentence the lifting construction below may instead require replacing a reduct by a prefix-equivalent structure. This difference is why the construction uses layered types rather than direct syntactic deletion.}
+
+Effective interpolation is a direction posed in Section~5 of~\cite{mc:BednarczykJ22}. Yin~\cite{new:Yin26} has since established uniform interpolation and effective construction for the ordered fragment. See also Schmidt and Yin~\cite{audit:SY26} for a second-order quantifier-elimination approach. The quantitative comparison with their construction remains to be made. We give a direct size-sensitive proof for the prefix syntax of~\cite{mc:BednarczykJ22}, and a signed version. We do not claim priority for the quantitative bound without comparing the full later literature.
+
+\section{Syntax and statement}
+Write $L(k)$ for the formulas of the prefix fragment usable in a context of $k$ variables. Atoms have the form $R(x_1,\ldots,x_r)$ with $r\le k$; Boolean combinations can be formed at the maximum of the levels of their constituents, and quantification of $x_{k+1}$ takes a formula at level $k+1$ to level $k$. Formulas with smaller levels can be used at larger levels. We allow logical truth constants, including over the empty vocabulary. Equality, constants naming domain elements, and nonprefix atoms are not admitted. Sentences lie in $L(0)$. Formula size below counts syntax-tree nodes (each quantifier separately and each atom as one node); the same exponential upper bound holds for explicit variable and relation names with polynomial encoding overhead.
+
+\begin{theorem}[Uniform interpolants of exponential size]\label{new:uniform}
+Given a sentence $\varphi$ of size $n$ of the equality-free prefix fragment $\bkmcLprefix$ of ordered first-order logic and a subset $\sigma$ of its vocabulary, one can compute a prefix sentence $U$ over $\sigma$ of size $2^{O(n)}$ such that $\varphi\models U$ and, for every prefix sentence $\psi$ that uses no symbol of $\varphi$ outside $\sigma$,
+\[
+  \varphi\models\psi\quad\Longleftrightarrow\quad U\models\psi .
+\]
+The construction runs in singly exponential time in the ordinary input encoding.
+\end{theorem}
+
+\begin{theorem}[Lyndon interpolation for the prefix fragment]\label{new:lyndon}
+If sentences $\varphi,\psi$ of the equality-free prefix fragment $\bkmcLprefix$ of ordered first-order logic satisfy $\varphi\models\psi$, there is a prefix interpolant $U$ of size $2^{O(|\varphi|)}$ whose positive (respectively negative) predicate occurrences are confined to the symbols occurring positively (respectively negatively) in both sentences.
+\end{theorem}
+
+\section{Layered types and their projections}
+Replace universal quantifiers by negated existentials, and implications by disjunction and negation (a linear-size transformation). Assign to each occurrence of a subformula the least level allowed by its syntax: the arity for an atom, zero for truth constants, the maximum of child levels for a Boolean connective, and $j-1$ for $\exists x_j\eta$, whose child level is at most $j$. Denote by $F_k$ the set of occurrences at level $k$ and by $d$ one more than the largest occurrence level. The extra layer ensures that even a vacuous quantifier of maximal level is checked by the recursion. We have $\sum_{k=0}^d |F_k|=O(n)$ and $d\le O(n)$, since on any path from a largest-level occurrence to the root there must be at least $d-1$ level decreases, each effected by a separate quantifier. Lower-level formulas can be read at a longer prefix without changing their truth.
+
+A level-$k$ type $t$ assigns a Boolean value to each occurrence of level at most $k$. Require Boolean consistency (including truth constants), and require occurrences of the same atomic predicate to have equal values. This uses the fact that the arguments of every occurrence of that predicate are the same prefix. A level-$(k+1)$ type $s$ is compatible with $t$ if it extends $t$ and, for every occurrence $q=\exists x_{k+1}\eta$ at level $k$ with $t(q)=0$, it has $s(\eta)=0$. Write $C(t)$ for this set of extensions. True existential occurrences are not tested separately on each child: instead they require at least one child of the appropriate kind.
+
+Fix, for each predicate, which of its two signs are retained. The test $\alpha_t$ at level $k$ is the conjunction of retained literals belonging to atoms of exact level $k$: include $R(x_1,\ldots,x_k)$ if its positive sign is retained and its value is one, and $\neg R(x_1,\ldots,x_k)$ if its negative sign is retained and its value is zero. Include each distinct required literal once. For the unretained signs there is no condition. In the unsigned projection of Theorem~\ref{new:uniform}, retain both signs of precisely the symbols in $\sigma$.
+
+Starting with $U_t=\alpha_t$ at level $d$, define at each level $k<d$
+\begin{align*}
+ U_t={}&\alpha_t\ \land \forall x_{k+1}\bigvee_{s\in C(t)}U_s\\
+ &\land\!
+ \bigwedge_{\substack{q=\exists x_{k+1}\eta\in F_k\\t(q)=1}}
+ \exists x_{k+1}\bigvee_{\substack{s\in C(t)\\s(\eta)=1}}U_s .
+\end{align*}
+Use $\top$ for an empty conjunction and $\bot$ for an empty disjunction. This recursion is in the prefix syntax. Put
+\[
+ U=\bigvee_{\substack{t\text{ at level }0\\t(\varphi)=1}}U_t .
+\]
+In any model of $\varphi$, the actual truth assignments to subformula occurrences at successive prefixes are consistent types; induction backwards on the levels shows that they satisfy all $U_t$ for their respective types. Consequently $\varphi\models U$, for either choice of retained signs.
+
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[mathfig]
+
+\node[flow] (t) at (3.5,2.4) {$t$ at level $k$};
+\node[flow] (s1) at (0,0) {$s_1$\\$\eta=1$};\node[flow] (s2) at (3.5,0) {$s_2$\\$\eta=0$};\node[flow,draw=figgray,fill=white] (s3) at (7,0) {$s_3$\\incompatible};
+\draw[arrow] (t)--(s1);\draw[arrow] (t)--(s2);\draw[dashed,figgray] (t)--(s3);\node[text=figochre,font=\large] at (5.35,1.2) {$\times$};
+\node[figlabel] at (1.75,-.85) {compatible extensions $C(t)$};\draw[ink,semithick] (-.7,-.5)--(-.7,-.65)--(4.2,-.65)--(4.2,-.5);
+\node[anchor=west,font=\small] at (0,-1.35) {If $t(\exists x_{k+1}\eta)=1$, at least one child must realize $s_1$.};
+
+\end{tikzpicture}
+\caption[Compatible types in the recursion]{A schematic type with two compatible extensions and one incompatible extension. The universal conjunct of $U_t$ constrains every child to a compatible type; a true existential occurrence additionally demands a child with the required body value. For a false existential, incompatible extensions include all types making its body true.}\label{fig:reader:type-recursion}
+\end{figure}
+
+\section{The lifting construction}
+\begin{lemma}\label{new:lift}
+Suppose $\mathfrak B\models U$ (it may interpret additional symbols). There is a domain $D$ carrying structures $\mathfrak A'$ and $\mathfrak B'$ such that $\mathfrak A'\models\varphi$, $\mathfrak B'$ and $\mathfrak B$ agree on every prefix sentence in the vocabulary of $\mathfrak B$, and every retained literal true at a tuple of $\mathfrak A'$ is true at that tuple of $\mathfrak B'$, on symbols interpreted by both.
+\end{lemma}
+
+\begin{proof}
+Choose a set $D$ of cardinality at least $|B|+\sum_k |F_k|+1$ (finite when $B$ is finite). For each tuple in $D^k$ construct a coherent prefix image in $B^k$ and, for $k\le d$, a type $t$ whose $U_t$ holds at that image. Start with the empty tuple and a root type making $\varphi$ true. Given a tuple with image $\bar b$ and type $t$, the universal conjunct supplies, for each $b\in B$, a compatible $s$ with $\mathfrak B,\bar bb\models U_s$. Each true existential in $F_k$ supplies an additional pair $(b,s)$ with $s(\eta)=1$. There are at most $|B|+|F_k|$ chosen pairs. Assign the elements of $D$ surjectively to these pairs, duplicating a pair when necessary. Use these choices to define the images and types of all one-element extensions of the tuple in question. This is possible independently at every prefix. Beyond level $d$, continue the tuple images by surjections onto $B$, without assigning types.
+
+For any predicate $R$ of $\mathfrak B$, define its value in $\mathfrak B'$ on each tuple by its value at the tuple image in $\mathfrak B$. The images commute with taking prefixes and map the one-element extensions of each tuple onto all one-element extensions of its image. Structural induction on prefix formulas proves their truth is preserved, including across Boolean subformulas at smaller levels.
+
+For each predicate occurring in $\varphi$, assign its value in $\mathfrak A'$ on an $r$-tuple by the atomic value in its type at level $r$. There is no ambiguity: identical predicate occurrences have equal values, and all later types extend earlier ones. This defines every relevant relation on $D$. Induct on the syntax of $\varphi$ to show that each occurrence has exactly the truth value recorded in the corresponding type. Atomic and Boolean steps follow by construction. A false existential has no compatible child with true body, while a true existential has a chosen child with true body. This applies also to vacuous quantifiers whose child is read at a smaller level. In particular the root type gives $\mathfrak A'\models\varphi$. Finally, $\alpha_t$ at the image of each tuple gives the asserted retained-literal condition.
+\end{proof}
+
+For the unsigned projection, the two structures agree on the shared $\sigma$-relations. If $U\not\models\psi$, apply the lemma to a model of $U\land\neg\psi$. Combine the relations of $\mathfrak A'$ with those of $\mathfrak B'$ on the same domain; the only overlapping symbols can be in $\sigma$, on which the assignments agree. This gives a model of $\varphi\land\neg\psi$. Together with $\varphi\models U$, this proves the semantic assertion of Theorem~\ref{new:uniform}. The same proof proves uniform interpolation for finite entailment, since a finite $B$ gives a finite $D$.
+
+\section{Size and signs}
+For each $t$ at level $k$, there are at most $2^{|F_{k+1}|}$ compatible extensions. The recursive display contains at most $(1+|F_k|)2^{|F_{k+1}|}$ copies of next-level formulas. Its local overhead consists of literal tests, connectives, and the same number of quantifiers and disjunction entries. The product of these factors satisfies
+\[
+ \prod_{k=0}^{d-1}(1+|F_k|)2^{|F_{k+1}|}
+ \le 2^{\sum_{k=0}^d |F_k|+\sum_{k=1}^d |F_k|}
+ =2^{O(n)}.
+\]
+There are at most $2^{|F_0|}$ root types; the polynomial local overhead and at most $O(n)$ levels do not change the singly exponential bound. Enumerating all extensions and expanding the recursion within this bound yields the algorithm. Relation names and variable indices can be copied with polynomial overhead in the input encoding. This proves Theorem~\ref{new:uniform} in full.
+
+\begin{proof}[Proof of Theorem~\ref{new:lyndon}]
+Retain the positive sign of a symbol exactly when it occurs positively in both $\varphi$ and $\psi$; treat the negative sign analogously. The recursion uses no other signed predicate occurrences, since its Boolean operations on the $U_t$ are conjunction and disjunction and its quantifiers are positive. As before, $\varphi\models U$.
+
+Suppose that $\mathfrak B\models U\land\neg\psi$. Apply Lemma~\ref{new:lift}. We will choose a combined interpretation $\mathfrak C$ on $D$ by imposing the following per-tuple conditions on each predicate $R$:
+\begin{itemize}
+\item if $R$ occurs positively in $\varphi$, require $R^{\mathfrak A'}\subseteq R^{\mathfrak C}$; if negatively, require $R^{\mathfrak C}\subseteq R^{\mathfrak A'}$;
+\item if $R$ occurs positively in $\neg\psi$, require $R^{\mathfrak B'}\subseteq R^{\mathfrak C}$; if negatively, require $R^{\mathfrak C}\subseteq R^{\mathfrak B'}$.
+\end{itemize}
+A conflict must be between a lower and upper bound from different structures, since within either one structure the requirements are consistent. A lower bound from $\mathfrak A'$ and an upper bound from $\mathfrak B'$ imply that $R$ occurs positively in both original sentences. The retained positive test excludes a tuple true in $\mathfrak A'$ but false in $\mathfrak B'$. An upper bound from $\mathfrak A'$ and a lower bound from $\mathfrak B'$ imply that $R$ occurs negatively in both; the retained negative test excludes the opposite conflict. Thus we can take the union of the required lower bounds for every predicate, respecting all upper bounds. By elementary monotonicity of first-order formulas in their positive and negative predicate occurrences, $\mathfrak C\models\varphi\land\neg\psi$. This contradicts entailment. Hence $U\models\psi$, with the desired signs and size.
+\end{proof}
+
+The proof uses unrestricted successor quantification in the displayed construction. It does not by itself establish Lyndon interpolation for guarded ordered logics.

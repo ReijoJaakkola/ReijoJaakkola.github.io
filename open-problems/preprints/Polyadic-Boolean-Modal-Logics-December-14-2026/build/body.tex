@@ -1,0 +1,608 @@
+\workedexample{Why two successors are not two independent diamonds}{Let a world $a$ have precisely the ternary accessibility tuple $(a,b,c)$. If $P$ holds at $b$ and $Q$ holds at $c$, then $a\Vdash\langle R\rangle(P,Q)$. Interchanging the arguments need not preserve truth: $a\Vdash\langle R\rangle(Q,P)$ requires a different arrangement of labels. A permutation operator changes the tuple being tested, whereas Boolean complementation changes the set of allowable tuples. The distinctions become important when the arity is part of the input.}
+
+We classify the problems raised in the conclusion of
+Jaakkola's arXiv paper \cite{mod:arxiv} and its CSL version \cite{mod:csl}. A fixed
+finite signature has fixed arities. Bounding only the size of the signature in a
+uniform decision problem permits a different arity in every input. These
+conditions yield different answers. In the table, $\bkmodPML(\ldots)$ denotes polyadic Boolean modal logic whose accessibility relations are built with the listed operators; these operators and the global diamond $\bkmodE$ are defined below.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}Xll@{}}
+\toprule
+\rowcolor{tablehead} \textbf{Pointed satisfiability problem} & \textbf{Restriction} & \textbf{Complexity}\\
+\midrule
+$\bkmodPML(p,s)+\bkmodE$ & arbitrary signature & $\bkmodEXP$-complete\\
+$\bkmodPML(p,s,\neg)$ & arbitrary signature & $\bkmodEXP$-complete\\
+$\bkmodPML(I,p,s,\neg,\cap)$ & bounded number and arity & $\bkmodEXP$-complete\\
+$\bkmodPML(I,p,s,\neg,\cap)$ & one accessibility relation, variable arity & $\bkmodNEXP$-complete\\
+$\bkmodPML(p,s,\neg)$ with tuple counting & binary-encoded thresholds & $\bkmodNEXP$-complete\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\noindent The third line states a uniform upper bound for bounded signatures and hardness on a suitable fixed binary signature, not hardness for every fixed signature. The fourth line already holds without $I$ and without $s$.
+The last lower bound already holds for binary accessibility relations and unary-encoded
+thresholds. The tuple-counting question was added in the CSL version. The proofs below
+use arbitrary non-empty models.
+
+\bkmodsect{Notation.}
+Let $\tau$ be a set of accessibility relation symbols and $\Phi$ a set of proposition symbols. As in~\cite[Section~3.1]{int:Jaakkola26}, a Kripke model over $(\tau,\Phi)$ is a tuple $\mathfrak M=(W,(R^{\mathfrak M})_{R\in\tau},V)$, where $W\ne\varnothing$ and $V$ assigns to each proposition symbol a subset of $W$. Write $\mathopen{[\![} S\mathclose{]\!]}^{\mathfrak M}$ for the interpretation of an accessibility relation term $S$. For $\operatorname{ar}(S)=r\ge2$, a formula $\langle S\rangle(\psi_1,\ldots,\psi_{r-1})$ holds at $w$ if there is a tuple $(w,w_1,\ldots,w_{r-1})\in\mathopen{[\![} S\mathclose{]\!]}^{\mathfrak M}$ with $\mathfrak M,w_i\Vdash\psi_i$ for each $i$. The cyclic permutation $p$ moves the last coordinate to the first, the swap permutation $s$ exchanges the last two, complementation takes the complement in $W^r$, and in the extension studied here $I$ denotes the binary diagonal. The global diamond $\bkmodE$ and its dual $\bkmodA=\neg\bkmodE\neg$ quantify existentially and universally over all worlds, respectively. We write $\mathfrak M,w\Vdash\varphi$ for pointed satisfaction, as in~\cite[Section~3.1]{int:Jaakkola26}.
+In the language with tuple counting, $\bkmoddia{\ge h\,S}(\psi_1,\ldots,\psi_{r-1})$
+requires at least $h$ distinct ordered successor tuples, as in
+\cite{mod:isotuisku}. Coordinates of one tuple may coincide.
+Formula length $n$ includes every argument position and the bits of
+each threshold. Lower bounds are for polynomial-time many-one reductions.
+
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[mathfig]
+
+\node[selected] (x) at (0,0) {$a$};
+\node[bluevertex] (b) at (3.3,1.0) {$b$};\node[orangevertex] (c) at (3.3,-1.0) {$c$};
+\coordinate (edge) at (1.55,0);
+\draw[wire] (x)--(edge);\draw[->,figblue,thick] (edge)--node[above,sloped] {1} (b);\draw[->,figochre,thick] (edge)--node[below,sloped] {2} (c);
+\fill[ink] (edge) circle (.08);\node[figlabel] at (1.55,.3) {$R$};
+\node[anchor=west] at (3.7,1) {$P$};\node[anchor=west] at (3.7,-1) {$Q$};
+\node[anchor=west,align=left] at (5.0,0) {$R(a,b,c)$\\$P(b),\ Q(c)$\\[4pt] $a\Vdash\langle R\rangle(P,Q)$};
+
+\end{tikzpicture}
+\caption[A polyadic modal transition]{A ternary accessibility tuple in polyadic modal logic. The modality tests one ordered pair of successors simultaneously, rather than choosing an independent successor for each of two binary modalities. The numbered branches distinguish the two argument positions.}\label{fig:reader:polyadic}
+\end{figure}
+
+\section{Permutations and the global modality}
+\begin{theorem}[Satisfiability of $\mathrm{PML}(p,s)+\langle E\rangle$ is \textsc{ExpTime}-complete]\label{mod:th:pos}
+Satisfiability for $\bkmodPML(p,s)+\bkmodE$, polyadic Boolean modal logic whose
+accessibility relations may be rearranged by the cyclic permutation $p$ and the swap $s$ of
+coordinates, extended with the global diamond $\bkmodE$, is $\bkmodEXP$-complete, with unbounded
+arities and arbitrarily many accessibility relation symbols.
+\end{theorem}
+\begin{proof}
+For each occurrence $\delta=\bkmoddia{\pi R}(\psi_1,\ldots,\psi_{r-1})$,
+compute the position $i_\delta$ of its source in the native ordering of
+$R$ and place the argument tests $\psi_j$ in their native positions.
+This requires only polynomial time, including when $\pi$ is given as
+a word in $p,s$.
+
+A type assigns truth values to the subformulas of the input and satisfies
+the Boolean truth tables. Enumerate a common truth assignment to the
+global subformulas. Start with all Boolean types matching it. Whenever
+$\bkmodE\psi$ is assigned false, exclude all types containing $\psi$.
+
+Call an ordered $r$-tuple of types \emph{allowed for $R$} if, for every
+occurrence $\delta$ based on $R$, satisfaction of the argument tests at
+their assigned positions implies that the type in position $i_\delta$
+contains $\delta$. Repeated types are allowed. Starting with the candidate
+set, delete a type whenever one of its true local diamonds has no allowed
+tuple of remaining types with the prescribed source and arguments.
+At the fixed point require a type containing the input and, for every
+true $\bkmodE\psi$, a type containing $\psi$.
+
+Types from any model survive, using its actual tuples as witnesses.
+Conversely, take one world for every surviving type and interpret each
+$R$ by all its allowed tuples of surviving types. Every true local diamond
+has a witness and every false one is excluded by the definition of allowed.
+The checks on $\bkmodE$ give the global induction step, so structural induction
+realizes the types. With at most $2^n$ types and $r\le n+1$, each search
+examines at most $2^{n(n+1)}$ tuples. The number of deletion rounds and
+global assignments is singly exponential. The binary fragment
+$\bkmodML+\bkmodE$ supplies the lower bound \cite[Proposition 2]{mod:arxiv}.
+\end{proof}
+
+\section{Permutations and relation complementation}
+\begin{theorem}[Eliminating relation complement]\label{mod:th:sign}
+There is a polynomial-time equisatisfiability reduction from
+$\bkmodPML(p,s,\neg)$, polyadic Boolean modal logic whose accessibility relations may be
+permuted cyclically ($p$), swapped ($s$) and complemented ($\neg$), to $\bkmodPML(p,s)+\bkmodE$,
+which has no complementation but has the global diamond $\bkmodE$. In particular the former
+satisfiability problem is $\bkmodEXP$-complete.
+\end{theorem}
+\begin{proof}
+Permutations commute with complement. Each modal occurrence $\delta$
+therefore uses a signed, permuted accessibility relation $\pi R$ or $\pi\neg R$.
+Replace the two signs of each $R$ by independent symbols $R_+,R_-$,
+retaining the permutation. Write $t$ for this translation.
+
+Associate to $\delta$ a list of unary tests $L_{\delta,1},\ldots,L_{\delta,r}$
+in native $R$-order. At its source use $\neg t(\delta)$ and at each other
+position use the corresponding translated argument. If $B_\delta$ is
+the Cartesian product of the extensions of those tests, then a tuple
+in $B_\delta$ would incorrectly witness $\delta$ if given its sign.
+Conjoin to $t(\varphi)$, for every opposite-sign pair $\delta,\epsilon$
+based on the same $R$, the condition
+\begin{equation}\label{mod:eq:pair}
+  \bigvee_{j=1}^{r}\bkmodA\neg(L_{\delta,j}\wedge L_{\epsilon,j}).
+\end{equation}
+Two Cartesian products are disjoint exactly when some coordinate
+intersection is empty. In any source model, interpreting $R_+,R_-$ by
+$R$ and its complement meets \eqref{mod:eq:pair}. There are at most $n^2$
+pairs, and direct expansion of the tests has polynomial size.
+
+Conversely, fix a target model on $W$. A sign is \emph{permitted} on a
+native tuple $\bar w$ if $\bar w$ lies in no $B_\delta$ of that sign.
+At least one sign is permitted by \eqref{mod:eq:pair}. Membership in the
+target relation $R_b$ always permits $b$ by the semantics of its diamonds.
+Use $W\times\{0,1\}$ as the new domain and pull back propositional
+valuations. On a lifted tuple assign its unique permitted sign if there
+is just one. When both are permitted, give it sign $+$ if the sum of its
+copy bits is even and sign $-$ otherwise. Define $R$ by the tuples
+assigned $+$.
+
+For any fixed copy of the source in any coordinate, every permitted
+sign on the projected tuple has a lift with that source. If both signs
+are permitted, change the bit in any other coordinate. This also works
+when the projected coordinates coincide. Inductively, witnesses to true
+translated diamonds lift with the correct sign. A witness to a diamond
+whose translation is false would project to its forbidden $B_\delta$,
+contradicting permission. The input therefore holds on the lifted model.
+Theorem~\ref{mod:th:pos} gives the upper bound. The lower bound follows
+from $\bkmodPML(\neg)$ \cite[Theorem 4]{mod:arxiv}.
+\end{proof}
+
+\section{Equality over a bounded signature}
+\begin{theorem}[Bounded signatures are in \textsc{ExpTime}]\label{mod:th:eq}
+Fix bounds $a$ on arity and $b$ on the number of accessibility
+relation symbols. Satisfiability for $\bkmodPML(I,p,s,\neg,\cap)$, polyadic Boolean modal
+logic whose accessibility relations are built with the binary diagonal $I$, cyclic
+permutation $p$, swap $s$, complement $\neg$ and intersection $\cap$, is in
+$\bkmodEXP$. The bounded-signature problem is $\bkmodEXP$-hard already on a
+fixed binary signature. The upper bound also allows tests of equality
+between specified coordinates of a higher-arity tuple.
+\end{theorem}
+
+Give every subformula a unary truth label. A Boolean type is as in
+Theorem~\ref{mod:th:pos}, with all local diamonds initially given truth
+values. For an ordered list of $d$ distinct elements, a \emph{diagram}
+specifies all atomic facts whose set of entries is exactly these $d$
+elements. Concretely, it gives one bit for each relation $R$ and
+surjection $f:[\bkmodarity(R)]\twoheadrightarrow[d]$. Equality is computed
+from $f$. Relabeling the list relabels the diagram. Diagrams on
+different underlying sets specify disjoint facts, even when the sets
+intersect. The number $D_d$ of diagrams is constant for $d\le a$.
+
+For $\delta=\bkmoddia{T}(\psi_1,\ldots,\psi_{r-1})$ and a surjection
+$f:[r]\twoheadrightarrow[d]$, a diagram decides whether the tuple
+specified by $f$ belongs to $T$, including all Boolean operations and
+permutations. For a tuple belonging to $T$, the diagram is ruled out by
+the simultaneous unary requirements
+\begin{equation}\label{mod:eq:reject}
+  \neg\delta \text{ at } f(1), \qquad
+  \psi_j \text{ at } f(j+1) \quad (1\le j<r).
+\end{equation}
+Call a diagram \emph{admissible} at given types if no such test rules it out.
+
+\begin{lemma}\label{mod:lem:hall}
+For each $d\le a$ one can list in polynomial time a family of lists
+$(\beta_1,\ldots,\beta_d)$ of unary conjunctions. A specified ordered
+list of $d$ distinct typed elements admits no diagram exactly when its
+elements satisfy the respective entries of some listed conjunction list.
+In a model, every list in this family has a non-empty $J\subseteq[d]$
+such that $\big|\bigcup_{j\in J}\beta_j^M\big|<|J|$.
+\end{lemma}
+\begin{proof}
+Choose one rejecting test \eqref{mod:eq:reject} for every diagram, and
+conjoin its unary requirements coordinate by coordinate over all choices
+in this selection. Enumerating the selections gives the family. It has
+at most $(c_a n)^{D_d}$ members for a constant $c_a$. If some diagram
+has no rejecting test, the family is empty. The construction proves the
+first assertion in both directions. In a model, distinct representatives
+for the $\beta_j$ would realize a set with no admissible diagram.
+Hall's marriage theorem gives the stated $J$. Its finite-family form
+also holds when the sets of representatives are infinite.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{mod:th:eq}]
+Let $P$ be the total number of conjunction lists. In any model choose
+one Hall witness $J$ per list. Mark every element in its deficient
+union. The union $C$ of these marked elements has size at most $(a-1)P$.
+This polynomial bound permits the following deterministic enumeration
+of certificates.
+
+\begin{enumerate}
+\item Choose the size and Boolean types of the named elements $C$, all
+diagrams on their non-empty subsets of size at most $a$, and one non-empty
+$J$ for each conjunction list. Check each chosen diagram for admissibility.
+Require fewer than $|J|$ names to satisfy $\bigvee_{j\in J}\beta_j$.
+Exclude that disjunction from every unnamed type. These choices
+ensure that every set of at most $a$ distinct elements has some admissible
+diagram, irrespective of how many copies of allowed unnamed types exist.
+\item An unnamed element's description consists of its Boolean type and
+one diagram for itself together with each subset of at most $a-1$ names
+(including the empty subset). Retain all descriptions respecting the
+exclusions and passing every indicated admissibility test. Such a
+description has polynomial length.
+\item Given a set of available descriptions, test a true diamond at a
+name or an unnamed source as follows. Choose the equality pattern of
+its tuple. For each distinct entry choose a name or an unnamed
+description, fixing the specified source. Different entries may use
+different copies of the same unnamed description. Distinct entries
+using names must use different names. Check all argument labels.
+If the support contains zero or one unnamed element, consult the
+prescribed diagram. If it contains two or more, try all admissible
+diagrams. Require the term $T$ to hold on the designated tuple.
+\item Delete unnamed descriptions missing a witness for any true
+diamond. At the fixed point require witnesses for all true diamonds of
+every named element and require the input at some surviving source.
+\end{enumerate}
+
+Completeness follows by taking $C$ from an actual model, reading off
+its diagrams and descriptions, and using its witnesses in each
+deletion round.
+
+For soundness, take the names and countably many copies of every
+surviving unnamed description. Assign the prescribed diagrams on
+supports containing at most one unnamed element. Enumerate the true
+diamond obligations of all worlds. For a chosen witness involving at
+least two distinct unnamed elements, choose fresh copies for every
+unnamed entry other than the fixed source (if it is unnamed). A fresh
+copy lies outside the finitely many supports assigned in previous
+obligation steps. The new support has not received a diagram, so assign
+the one from the witness test. For witnesses involving at most one
+unnamed element, the diagram is already prescribed. Finally choose any
+admissible diagram for each still unassigned support of size at most $a$.
+Such diagrams exist by Lemma~\ref{mod:lem:hall} and the exclusions in step 1.
+This defines all relations. Admissibility protects false diamonds and
+the construction witnesses true ones. Induction now realizes the labels.
+
+All choices in step 1 use polynomially many bits. There are singly
+exponentially many descriptions, and a witness uses at most $a$ of them.
+All enumeration and fixed-point checks therefore take deterministic
+singly exponential time. Binary fixed-signature hardness follows from
+the bounded-vocabulary binary theorem of Lutz, Sattler and Wolter \cite{mod:lsw}
+(also from modal logic with one ordinary accessibility relation and a global modality,
+definable with $I$ and its complement).
+\end{proof}
+
+\bkmodsect{The difference modality.}
+The auxiliary problem mentioned in the CSL conclusion also has an
+$\bkmodEXP$ upper bound, even for $\bkmodPML(p,s)+\bkmoddia d$ of unrestricted arity.
+Here $\bkmoddia d\psi$ asks for a different world satisfying $\psi$. In the
+procedure of Theorem~\ref{mod:th:pos}, guess whether each argument $\psi$
+of a difference modality has zero, one or at least two realizations.
+For each singleton argument guess the full type of its unique world.
+Exclude types containing a zero argument and all types containing a
+singleton argument except its chosen type. Require the label
+$\bkmoddia d\psi$ to be respectively false, equivalent to $\neg\psi$, or
+true in the three cases. Run the same allowed-tuple elimination.
+Require each chosen singleton type to survive. Give it one copy and
+give each other surviving type two copies, and check the guessed
+cardinality classes. Every model supplies guesses that pass, since a
+type containing a singleton argument occurs only once. Conversely,
+lifting all allowed tuples to all copies realizes the local diamonds,
+and the cardinality checks realize the difference labels. The lower
+bound follows from $\bkmodML+\bkmodE$, since $\bkmodE\psi$ means $\psi\vee\bkmoddia d\psi$.
+If global operators are nested, introduce a fresh label per subformula
+and assert its defining equivalence globally to keep this translation
+polynomial.
+
+\section{One accessibility relation of variable arity}
+\begin{theorem}[Intersection with arity in the input is \textsc{NExpTime}-complete]\label{mod:th:arity}
+With one accessibility relation whose arity is part of the input, satisfiability for
+$\bkmodPML(p,\neg,\cap)$, polyadic Boolean modal logic whose accessibility relations are
+built with cyclic permutation $p$, complement $\neg$ and intersection $\cap$, is
+$\bkmodNEXP$-complete. The same classification holds after adding the swap $s$ and
+the binary diagonal $I$.
+\end{theorem}
+\begin{proof}
+Reduce from binary $\bkmodML(\neg,\cap)$ with relation symbols $R_0,\ldots,R_{m-1}$,
+an $\bkmodNEXP$-hard problem \cite[Proposition 3 and its proof]{mod:arxiv}.
+Assume $m\ge1$. Introduce one $(m+2)$-ary accessibility relation $S$ and fresh propositions
+$O,D_1,\ldots,D_m$. In a Boolean binary relation term $T$, replace $R_j$
+by $p^j S$, obtaining $T^*$. Translate Boolean formula connectives
+homomorphically and set
+\[
+  \widehat{\bkmoddia{T}\psi}
+    = \bkmoddia{T^*}(O\wedge\widehat\psi,D_1,\ldots,D_m).
+\]
+With $U=\neg(S\cap\neg S)$, output
+$O\wedge\bkmoddia U(\top,D_1,\ldots,D_m)\wedge\widehat\varphi$.
+Its size is polynomial.
+
+From a binary model take its worlds as $O$ and add distinct new
+singletons $D_i=\{d_i\}$. On $(x,y,d_1,\ldots,d_m)$ make $p^jS$ true
+exactly when $R_j(x,y)$ holds. These settings assign distinct native
+$S$-tuples for different triples $(x,y,j)$ because the position of
+$d_1$ determines the cyclic shift and the original tuple determines $x,y$.
+Set all other $S$-bits arbitrarily. Induction preserves the formula.
+
+Conversely, a target model may have many markers of a given color.
+For $x,y\in O$, let $L(x,y)\subseteq\bkmodpowers^m$ consist of all
+truth vectors of $(p^jS)_{j<m}$ on $(x,y,d_1,\ldots,d_m)$ as
+$d_i\in D_i$ vary. Every $L(x,y)$ is non-empty. Construct a binary
+model on $O\times\bkmodpowers^m$ with valuations pulled back from $O$.
+On $((x,u),(y,v))$ choose the vector of binary relation bits to be
+$v$ if $v\in L(x,y)$, and any fixed member of $L(x,y)$ otherwise.
+For each fixed source copy and each projected successor $y$, the set
+of realized vectors is exactly $L(x,y)$. Thus any Boolean $T$ sees
+precisely the witnesses used by its translation, proving the reverse
+induction. The unrestricted upper bound, including $I$, follows by
+the polynomial standard translation to the uniform one-dimensional
+fragment with equality \cite{mod:kieronski}. In each modal block all accessibility relation
+atoms use the same variables and all argument formulas are unary.
+\end{proof}
+
+\section{Tuple counting}
+\begin{theorem}[Graded diamonds make satisfiability \textsc{NExpTime}-complete]\label{mod:th:count}
+Satisfiability for $\bkmodPML(p,s,\neg)$, polyadic Boolean modal logic whose accessibility
+relations may be permuted cyclically ($p$), swapped ($s$) and complemented ($\neg$), with
+graded diamonds $\bkmoddia{\ge h\,S}$ requiring at least $h$ distinct successor tuples, is
+$\bkmodNEXP$-complete. The upper bound permits
+unbounded arities and binary-encoded thresholds. Binary accessibility relations and
+unary-encoded thresholds suffice for hardness.
+\end{theorem}
+
+\bkmodsect{Lower bound.}
+Use Tobies's $\bkmodNEXP$-hard satisfiability problem for $\mathcal{ALCQI}$
+with general inclusions and nominals \cite{mod:tobies}. Ordinary and inverse
+qualified number restrictions are binary graded diamonds and their
+Boolean duals. Introduce a fresh binary accessibility relation $U$. At the evaluation
+point impose $[\neg U]\bot$. Its $U$-successors are now the entire
+domain. Impose each inclusion $C\sqsubseteq D$ there as $[U](C\to D)$,
+and replace each nominal $o$ by a fresh proposition $P_o$ with
+$\bkmoddia{=1\,U}P_o$ at that same point. Exact grades are abbreviations using
+two thresholds. Distinct nominals may name the same element, as in the
+source semantics. A designated concept can be required at the point,
+or via $\bkmoddia U$ if the instance asserts its nonemptiness.
+The construction works in both directions, in polynomial time.
+The source problem is already hard with unary coding of numbers.
+
+\subsection{Partition into products}
+Normalize every graded modality to a sign of one relation, a source
+position in its native order, and a unary argument test at every
+other position. Eliminate grade zero, and put $K=\max(1,\text{largest
+remaining threshold})$. For the following cutoffs use
+\[
+                 B=8(K+1)^2,\qquad H=32(K+1)^2.
+\]
+Each particular tuple-counting threshold has a finite first-order
+expansion using distinctness of complete successor tuples. Downward
+L\"owenheim--Skolem therefore permits us to work with countable models.
+
+Guess the realized Boolean types of the subformulas. A type with at most
+$H$ elements is split into singleton parts, with its exact multiplicity
+guessed. Each other type forms one part of size greater than $H$.
+Thus the type at any part is fixed. There are at most $(H+1)2^n$ parts.
+For every accessibility relation $R$ of arity $r$ take all ordered products of parts
+\[
+                      Q=X_1\times\cdots\times X_r .
+\]
+Call each such product, together with its accessibility relation symbol, a \emph{cell}.
+Positions are independent even if two parts in the product are the
+same. The cells for each accessibility relation partition its entire tuple space.
+Their number over all accessibility relations is $2^{\mathrm{poly}(n)}$, since $r\le n+1$
+and $\log H=O(n)$.
+
+In a cell, each tuple must receive one of the signs $+$ and $-$,
+according to membership in the accessibility relation. For $v\in X_i$, its degree of a
+sign at position $i$ is the number of tuples of that sign in the cell
+with coordinate $i$ equal to $v$. An occurrence \emph{matches} the
+cell at $i$ if it uses this accessibility relation with source $i$ and the types on the
+other positions satisfy its arguments. All degree contributions to
+one occurrence are summed over its matching cells.
+
+Declare sign $b$ \emph{bounded at position $i$} if some matching
+occurrence of sign $b$ is false in the type of $X_i$. Every element
+of that part can then see fewer than $K$ tuples of the sign in this
+cell (at most $h-1$ for that occurrence's grade $h\le K$).
+These flags use only the guessed Boolean types.
+
+\begin{lemma}\label{mod:lem:polar}
+In a realizable cell with at least two positions of size greater than
+$H$, at least one of the two signs has no bounded position.
+\end{lemma}
+\begin{proof}
+Vary two such coordinates over $2K+1$ values each and fix all others.
+If a sign is bounded somewhere, its total on this square is at most
+$K(2K+1)$, whether its bounded coordinate was varied or fixed.
+The two signs together would cover at most $2K(2K+1)<(2K+1)^2$ tuples.
+\end{proof}
+
+We need a realization result for the case where one sign has a bounded
+position. Regard it as red and the other sign as blue. In what follows
+$\infty$ denotes countably infinite cardinality.
+
+\begin{lemma}\label{mod:lem:marginal}
+Let $Q=\prod_{i=1}^r X_i$ be a product of non-empty finite or countable
+sets, each a singleton or of size greater than $H$. Suppose that at least two
+positions have size greater than $H$. At a non-empty set $F$ of
+positions prescribe the exact red degrees $e_i(v)\in\{0,\ldots,K\}$.
+At every remaining position prescribe lower bounds
+$e_i(v)\in\{0,\ldots,K\}$ on the red degrees. Suppose there is
+$M\in\mathbb N\cup\{\infty\}$ with $M>B$ and
+\begin{equation}\label{mod:eq:mass}
+    \sum_{v\in X_i}e_i(v)=M\ (i\in F),\qquad
+    \sum_{v\in X_i}e_i(v)\le M\ (i\notin F).
+\end{equation}
+There is a set of $M$ distinct red tuples realizing those specifications
+such that every vertex at every position has at least $K$ blue tuples.
+\end{lemma}
+\begin{proof}
+Reorder the axes so that $1\in F$. Then $X_1$ has size greater than
+$H$, since its total exceeds $B>K$. Choose a second large position $2$.
+We first construct a simple bipartite graph between the position copies
+of $X_1,X_2$, with $M$ edges. Each edge will extend to one red tuple.
+
+\emph{Finite $M$.}
+Use the prescribed left degrees $a(v)=e_1(v)$. If $2\in F$ use the
+prescribed right degrees $b(w)=e_2(w)$. Otherwise begin with its lower
+bounds and distribute the remaining units evenly over $X_2$. For
+finite $N_2=|X_2|$ this gives
+$\Delta_2=\max b(w)\le K+\lceil M/N_2\rceil$.
+For infinite $X_2$ put the finitely many extra units on distinct
+vertices, giving $\Delta_2\le K+1$. The left maximum $\Delta_1$ is
+at most $K$. Our choices of $B,H$ imply $\Delta_1\Delta_2\le M$.
+In the finite-$N_2$ case it suffices that
+$K(K+1)+(K/N_2)M\le M$, which follows from $M>B$ and $N_2>H$.
+
+Finite degree lists of equal sum $M$ with $\Delta_1\Delta_2\le M$
+are bigraphic. Indeed, for $t\le\Delta_2$,
+$\sum_w\min(t,b(w))\ge tM/\Delta_2\ge t\Delta_1$. For $t\ge\Delta_2$
+the sum is $M$. These are the Gale--Ryser inequalities
+\cite{mod:ryser}. Only finitely many vertices have positive degree.
+Every left vertex misses at least $K$ right vertices.
+Every right vertex also misses at least $K$ left vertices. To see this
+for finite $N_1=|X_1|$, use $M\le K N_1$ and
+$\Delta_2\le K+1+N_1/4\le N_1-K$, since $N_1,N_2>H$
+(the bound $\Delta_2\le K+1$ suffices when $N_2$ is infinite).
+For infinite $X_1$ the assertion follows from finiteness of $M$.
+
+\emph{Infinite $M$.}
+There are infinitely many left vertices of positive finite prescribed
+degree. If $X_2$ is infinite, use its exact degrees when required, and
+otherwise give $w$ degree $\max(1,e_2(w))$. Infinitely many right
+vertices have positive finite degree in either case. Enumerate all
+degree stubs on both sides in a single enumeration, interleaving the two sides. At each step take the first still unmatched stub from that enumeration and match
+it to a stub at an as yet unused positive-degree vertex on the opposite
+side. At each finite step infinitely many such vertices remain. Every
+stub is eventually matched, the graph is simple, and each vertex
+misses infinitely many vertices on the opposite side.
+
+If $X_2$ is finite, its degrees are only lower bounds, by
+\eqref{mod:eq:mass}. Enumerate the positive-degree left vertices by
+$j=0,1,\ldots$ and the right vertices cyclically. Give left vertex $j$
+of degree $d$ the $d$ successive neighbors beginning at $j\bmod |X_2|$.
+All right vertices have infinitely many neighbors and nonneighbors
+since $1\le d\le K<|X_2|$. Every left vertex misses at least $K$
+right vertices.
+
+For each remaining coordinate $i$, assign one entry of $X_i$ to each
+graph edge, with precisely the prescribed multiplicities for $i\in F$
+and at least the prescribed ones otherwise. Equation~\eqref{mod:eq:mass}
+gives a bijection of stubs to edges in the exact case and an injection
+in the lower-bound case. In the latter case fill any remaining edges
+arbitrarily. The selected tuples are distinct because their first-two-
+coordinate projections are distinct. Missing graph neighbors give
+$K$ blue tuples at either of the first two positions. At any other
+position fix its required value and extend $K$ different missing graph
+pairs to tuples. All such tuples are blue.
+\end{proof}
+
+\subsection{Encoding all cells}
+The following data specify cell degrees sufficiently to evaluate
+every modal test. The number of \emph{large positions} counts positions
+in the product, including multiple occurrences of the same large part.
+
+\begin{enumerate}
+\item \emph{Zero large positions.} Guess the sign of the unique tuple.
+Every degree is known exactly.
+\item \emph{One large position.} For each element $v$ of its large part,
+one bit selects the sign of the unique tuple with that entry. These
+bits belong to the element's profile, defined below. At the varying
+position the degree of a sign is that bit or its complement. At any
+singleton position the degree is the total population of elements
+choosing that sign.
+\item \emph{At least two large positions and neither sign bounded.}
+Both signs may be credited with $K$ tuples at every vertex and
+position. Realize this by splitting each of two large positions into two
+sets of size at least $K$, coloring by the parity of the two part
+indices.
+\item \emph{At least two large positions and a bounded sign.}
+Reject if both signs have bounded positions, by Lemma~\ref{mod:lem:polar}.
+Call the bounded sign red, and let $F$ contain exactly its bounded
+positions. Choose one of the following two cases.
+\begin{itemize}
+\item For at most $B$ red tuples, explicitly list all red tuples using
+identifiers for their endpoints. Check membership in the prescribed parts
+and that the tuples are distinct. The degrees of red are now known,
+including zero at unlisted vertices. Every fiber has more than $H$
+tuples because another large position can vary. Thus every blue degree
+is at least $K$.
+\item For more than $B$ red tuples, introduce a total $M_Q>B$, possibly
+infinite. Each vertex $v$ in position $i$ has an entry
+$e_{Q,i}(v)\in\{0,\ldots,K\}$ in its profile. Impose \eqref{mod:eq:mass}
+with $M=M_Q$. Use $e_{Q,i}(v)$ as the red contribution and $K$ as the
+blue contribution. Lemma~\ref{mod:lem:marginal} realizes the red
+contribution exactly at bounded positions and at least as large
+elsewhere, with all blue degrees at least $K$.
+\end{itemize}
+\end{enumerate}
+
+\noindent \emph{Profiles and truth checks.}
+Distinguish all singleton elements and all endpoints of explicitly
+listed tuples. The endpoint identifiers can be reused between cells,
+and their distinctness within a part is specified once. Distinguishing
+an endpoint in a large part leaves that part intact. There are at most
+$r_{\max}B$ endpoint occurrences per cell, where $r_{\max}$ is the largest arity, and singly exponentially many
+distinguished elements in all.
+
+A profile specifies an element's part, its bits in case 2 when it
+occupies the large position, and its entries $e_{Q,i}$ in case 4
+whenever it occupies the corresponding part. It has singly exponential
+length. Give each distinguished element its own profile and represent
+all other elements of a part by profiles with multiplicities.
+For each type and each local diamond occurrence of grade $h$, sum the
+specified contributions at its source over all matching cells. Require
+this sum to be at least $h$ if the label is true and at most $h-1$
+if it is false. Use the actual known degree whenever the cell description
+gives it exactly. At a singleton, population totals from case 2 appear
+in these tests. At an undistinguished element, all contributions in
+the tests can be read from its own profile and the guessed cell data.
+Require consistency of Boolean labels, the presence of the input at some
+realized type, and the specified size condition on every part.
+
+\emph{Why these checks suffice.}
+In case 4 all contributions to a false occurrence are exact, because
+the occurrence itself marks its sign as bounded at that source position.
+Case 3 can contribute only to true occurrences. Cases 1 and 2 are
+exact. Thus the constructed relation cannot violate a false label,
+and each true label receives at least its required count. All cells
+of each accessibility relation can be realized independently. The standard induction
+on subformulas then proves soundness.
+
+For completeness, read the types, parts, bounds and small tuple lists
+from a countable model. For a large red total take $M_Q$ to be its
+actual cardinality and set $e_{Q,i}(v)$ to its actual red degree
+truncated at $K$. This preserves exactness at bounded positions
+and gives \eqref{mod:eq:mass}. Truncating contributions at $K$ preserves
+every true threshold. Replacing a blue contribution, or either
+contribution in case 3, by $K$ can give credit in excess of the
+original truncated degree, but no false occurrence uses such a
+contribution. The realization lemmas justify all of these credits.
+
+\subsection{Size of a certificate}
+There can be doubly exponentially many possible profiles. We show that
+it suffices to guess singly exponentially many. Separate the prescribed
+distinguished elements first. For each eligible undistinguished profile
+form a vector of nonnegative integers recording three kinds of data.
+\begin{itemize}
+\item One population indicator per part.
+\item The indicators of both sign choices in each case-2 cell at its
+large position.
+\item For every case-4 cell with a large red total and every position,
+the value $e_{Q,i}$ at that position, zero if the part is different.
+\end{itemize}
+The dimension $D$ is singly exponential and each entry is bounded by
+$K$. These aggregate rows preserve every global check. All remaining
+tests on an undistinguished element are tests of its individual profile,
+including zero red degrees in the explicitly listed cells. Contributions
+from distinguished elements are kept separately.
+
+Start with the aggregate vector of an actual feasible population, over
+$\mathbb N\cup\{\infty\}$. Each infinite row receives a positive
+contribution from some profile of infinite multiplicity, since the
+number of possible profiles for this input is finite. Retain one such
+profile per infinite row, with multiplicity $\infty$. Its coefficients
+on every finite row are zero. On the finite rows, the remaining target
+is in the integer cone generated by the finite-multiplicity profiles.
+The integer-cone support theorem of Eisenbrand and Shmonin
+\cite{mod:eisenbrand} expresses it using at most
+$2D\log_2(4DK)$ different profiles. Restore the retained infinite
+profiles. The finite row values are unchanged and each infinite row
+remains infinite. Zero-dimensional projections require no generators.
+
+Guess this many profiles, their types and the distinguished profiles.
+Use nonnegative integer unknowns or the flag $\infty$ for their
+multiplicities and the $M_Q$. Require all used ordinary multiplicities
+to be positive. Relation \eqref{mod:eq:mass}, part populations and singleton
+truth checks are linear constraints. Every coefficient is fixed once
+the profiles are given. Mark the infinite unknowns first. Nonnegative
+sums with a positive multiple of such an unknown are infinite, so a
+comparison involving infinity can be evaluated directly. All remaining
+constraints are integer linear constraints of singly exponential total
+length. Integer linear feasibility has certificates of polynomial bit
+length in its written input \cite{mod:papadimitriou}. We can consequently
+guess and verify the profiles, their populations and all cell data in
+nondeterministic singly exponential time. A feasible certificate builds
+the model above, and the support argument gives such a certificate for
+every satisfiable formula. This proves the upper bound in
+Theorem~\ref{mod:th:count}. \hfill$\square$
