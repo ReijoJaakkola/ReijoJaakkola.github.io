@@ -73,7 +73,7 @@
 
 > Does every satisfiable sentence φ of UGF have a model of size at most exponential with respect to the size of φ? We expect the answer to be yes and this would yield a new proof for the fact that the satisfiability problem for UGF is NExpTime-complete.
 
-**Proposed answer.** Yes. For a fixed polynomial p, every satisfiable sentence φ has a finite model with at most 2<sup>p(|φ|)</sup> elements.
+**Proposed answer.** Yes. Every satisfiable sentence has a finite model whose size is at most exponential in the length of the sentence.
 
 **Status.** Candidate.
 
@@ -179,7 +179,7 @@
 
 ## 011. Is satisfiability decidable for existentially looping SCL²?
 
-**Stated in** R. Jaakkola, [*Results on Computational Logics: Complexity, Expressivity and Model Theory*](https://urn.fi/URN:ISBN:978-952-03-4675-1), doctoral dissertation, Tampere University, 2026, Chapter 5, Question 3 (p. 149):
+**Stated in** R. Jaakkola, [*Results on Computational Logics: Complexity, Expressivity and Model Theory*](https://urn.fi/URN:ISBN:978-952-03-4675-1), doctoral dissertation, Tampere University, 2026, p. 105 and Chapter 5, Question 3 (p. 149):
 
 > Is the satisfiability problem of existentially looping SCL<sup>2</sup> decidable? If this were the case, it would be to the best of our knowledge the first decidable extension of FO<sup>2</sup> with recursion.
 

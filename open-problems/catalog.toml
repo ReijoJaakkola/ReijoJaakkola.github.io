@@ -85,7 +85,7 @@ source = "R. Jaakkola, [*Results on Computational Logics: Complexity, Expressivi
 source_tex = '''R.~Jaakkola, \emph{Results on Computational Logics: Complexity, Expressivity and Model Theory}, doctoral dissertation, Tampere University, 2026, Chapter~5, Question~1 (p.~149)'''
 quote = "Does every satisfiable sentence φ of UGF have a model of size at most exponential with respect to the size of φ? We expect the answer to be yes and this would yield a new proof for the fact that the satisfiability problem for UGF is NExpTime-complete."
 quote_tex = '''Does every satisfiable sentence $\varphi$ of UGF have a model of size at most exponential with respect to the size of $\varphi$? We expect the answer to be yes and this would yield a new proof for the fact that the satisfiability problem for UGF is \textsc{NExpTime}-complete.'''
-answer = "Yes. For a fixed polynomial p, every satisfiable sentence φ has a finite model with at most 2<sup>p(|φ|)</sup> elements."
+answer = "Yes. Every satisfiable sentence has a finite model whose size is at most exponential in the length of the sentence."
 status = "candidate"
 
 [[family.manuscript]]
@@ -220,8 +220,8 @@ id = "011"
 title = "Is satisfiability decidable for existentially looping SCL²?"
 short = "Existentially looping SCL²"
 source_short = "Dissertation"
-source = "R. Jaakkola, [*Results on Computational Logics: Complexity, Expressivity and Model Theory*](https://urn.fi/URN:ISBN:978-952-03-4675-1), doctoral dissertation, Tampere University, 2026, Chapter 5, Question 3 (p. 149)"
-source_tex = '''R.~Jaakkola, \emph{Results on Computational Logics: Complexity, Expressivity and Model Theory}, doctoral dissertation, Tampere University, 2026, Chapter~5, Question~3 (p.~149)'''
+source = "R. Jaakkola, [*Results on Computational Logics: Complexity, Expressivity and Model Theory*](https://urn.fi/URN:ISBN:978-952-03-4675-1), doctoral dissertation, Tampere University, 2026, p. 105 and Chapter 5, Question 3 (p. 149)"
+source_tex = '''R.~Jaakkola, \emph{Results on Computational Logics: Complexity, Expressivity and Model Theory}, doctoral dissertation, Tampere University, 2026, p.~105 and Chapter~5, Question~3 (p.~149)'''
 quote = "Is the satisfiability problem of existentially looping SCL<sup>2</sup> decidable? If this were the case, it would be to the best of our knowledge the first decidable extension of FO<sup>2</sup> with recursion."
 quote_tex = '''Is the satisfiability problem of existentially looping $\mathrm{SCL}^2$ decidable? If this were the case, it would be to the best of our knowledge the first decidable extension of $\mathrm{FO}^2$ with recursion.'''
 answer = "Yes. Satisfiability and finite satisfiability are NExpTime-complete, and every satisfiable sentence has a model of exponential size."
