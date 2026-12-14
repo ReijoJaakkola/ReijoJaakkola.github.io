@@ -1,3 +1,5 @@
 theme: jekyll-theme-minimal
 kramdown:
   math_engine: null
+exclude:
+  - cqc-lean

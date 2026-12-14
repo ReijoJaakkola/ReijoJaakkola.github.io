@@ -1,0 +1,14 @@
+name = "CQC"
+defaultTargets = ["CQC"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "master"
+
+[[lean_lib]]
+name = "CQC"
+allowNonModules = true
