@@ -3,6 +3,8 @@
 Lean 4 (`v4.37.0-rc2`) + Mathlib (commit `af91b10639455980660a841248276e69b23846b7`, pinned in
 `lake-manifest.json`). About 15 000 lines, no `sorry`, no added axioms.
 
+The note is [`note.pdf`](note.pdf). Section, lemma and equation numbers below refer to it.
+
 ## Main result: TCS500 problem 34 ([TCS-0492](https://vaclavrozhon.github.io/TCS500/index.html#TCS-0492))
 
 ```lean
