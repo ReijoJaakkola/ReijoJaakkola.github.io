@@ -3,3 +3,4 @@ kramdown:
   math_engine: null
 exclude:
   - cqc-lean
+  - flt-pa
