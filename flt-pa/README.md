@@ -2,8 +2,10 @@
 
 **This is a manuscript, not a verified result.** The note in this folder is an AI-generated
 research draft, offered for mathematical review. It has not been independently verified and it
-supplies no formal derivation in PA. A Lean formalization is in progress and is not yet included
-here; it will be added to this folder beside the note.
+supplies no formal derivation in PA. There is now a Lean development in `FLTPA/`, but it
+formalizes only the bookkeeping of §1.1–§1.2 and *assumes* the note's substance rather than
+checking it — see [Status of the formalization](#status-of-the-formalization). It does not
+verify the note's claim, and should not be cited as doing so.
 
 So nothing here establishes that Peano arithmetic proves Fermat's Last Theorem. The note argues
 that such a proof exists; that argument is what is up for review.
@@ -82,8 +84,87 @@ This half uses no Fermat solution and no result about standard Fermat solutions.
 
 ## Status of the formalization
 
-A Lean formalization is in progress. It is not included in this folder yet, and this section
-will say what it covers once it is.
+`FLTPA/` is a Lean 4 project. It compiles, contains no `sorry`, and its theorems depend only on
+Lean's three standard axioms. **It does not verify the note's claim, and it does not check any
+part of §2–§18 or the appendices.** What it checks is the *reduction*: that given three stated
+hypotheses, `(PA ⊢ FLT) ∨ (PA ⊢ ¬FLT)` follows. The whole substance of the note — Theorem 1.3 —
+is one of those three hypotheses.
+
+Put plainly: the Lean files confirm that the note's final assembly step is valid. They say
+nothing about whether its inputs are true.
+
+### The three assumptions
+
+Each is a named `Prop`, carried explicitly in the statement of every theorem that uses it. None
+is proved.
+
+| Lean name | What it stands for | Weight |
+|---|---|---|
+| `UniformHeightBound` | **Theorem 1.3**, proved in the note by §2–§18 and Appendices A–G | The entire content of the note |
+| `ExponentThree` | §1.2, the descent in `Z[ω]`, in *every* model of PA | A real theorem; Mathlib's FLT3 is about `N` and does not transfer |
+| `Normalization` | §1.1 ¶3 — divide by the gcd, cancel the `r`-th power, read off `r ≤ h(zʳ)` and bases `≤ 2^h(zʳ)` | Routine for PA, but needs gcd and cancellation inside nonstandard models |
+
+`ExponentThree` and `Normalization` are kept apart from `UniformHeightBound` because they are of
+quite different weight; bundling them would hide which one is load-bearing.
+
+### What is proved outright
+
+These hold with no hypotheses, and they are what make the conditional results meaningful:
+
+| Theorem | Statement |
+|---|---|
+| `nat_models_flt_iff` | `N ⊧ flt ↔ FermatLastTheorem` — the sentence really does say FLT |
+| `fermatLastTheorem_of_provable` | `PA ⊢ flt` implies FLT is true |
+| `not_fermatLastTheorem_of_provable_not` | `PA ⊢ ¬flt` implies FLT is false |
+| `Height.unique` | the height is functional: `Height c t` pins `t` down |
+| `pow_zero`, `pow_succ`, `eval_powDef` | exponentiation is pinned by its recursion equations in *every* model |
+| `standard_of_provable_bound` | a PA-proved standard bound forces bounded elements to be standard |
+
+The last two rows matter for soundness. Exponentiation is defined by an explicit primitive
+recursion (`PR.Blueprint`), not merely asserted to be *some* formula agreeing with `xʳ` on `N` —
+a formula of the latter kind could deviate in models of PA + ¬Con(PA) and would make the
+hypotheses unsatisfiable and the theorem vacuous. `Height.unique` rules out the parallel trap on
+the other side: if `Height` were an upper-bound condition rather than a minimum, a uniform
+standard bound on heights would be equivalent to there being no solution at all, i.e. the
+hypothesis would silently be the conclusion.
+
+### Files
+
+| File | Contents |
+|---|---|
+| `FLTPA/Pow.lean` | `powDef`, exponentiation as a defined function of `L_OR` |
+| `FLTPA/Statement.lean` | the sentence `flt`, and adequacy on the standard model |
+| `FLTPA/Bound.lean` | soundness bridge from a PA-proved bound to standardness |
+| `FLTPA/Decision.lean` | heights, the three hypotheses, `decides_of_uniformBound` |
+| `FLTPA/Main.lean` | Theorem 1.1 and Corollary 1.2, conditionally; the soundness corollaries |
+| `FLTPA/Check.lean` | `#print axioms`; not part of the library |
+
+### Two caveats
+
+* `UniformHeightBound` is stated **semantically** (every model of PA, every height `t`, `t ≤ b`),
+  while the note states Theorem 1.3 **syntactically** (`∃ b, PA ⊢ ∀t (P(t) → t ≤ b̄)`). By
+  soundness the note's form implies the one assumed here, so this is the weaker assumption and
+  the theorems are correspondingly stronger. That soundness step is `standard_of_provable_bound`,
+  but it is proved for an *arbitrary* `P` and is **not instantiated** at `HeightOfSolution` — that
+  would require writing `P(t)` out as an explicit formula of `L_OR`, which is not done here.
+* The models quantified over live in `Type`, not an arbitrary universe.
+
+### Building
+
+```
+cd flt-pa
+lake exe cache get      # Mathlib oleans
+lake build              # the library
+lake env lean FLTPA/Check.lean   # axiom report
+```
+
+Lean `4.36.0`; Mathlib `fc4f59e`; [FormalizedFormalLogic/Foundation](https://github.com/FormalizedFormalLogic/Foundation)
+`14119ba`, which supplies PA, provability and the completeness theorem. Foundation is built from
+source and takes roughly half an hour the first time.
+
+Verified by running `lake build` (succeeds, 3101 jobs) and `lake env lean FLTPA/Check.lean`,
+which reports `[propext, Classical.choice, Quot.sound]` for every theorem listed — no `sorryAx`.
+Nothing beyond those two commands was run.
 
 ## Sources
 

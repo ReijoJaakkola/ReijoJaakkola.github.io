@@ -1,0 +1,13 @@
+name = "FLTPA"
+defaultTargets = ["FLTPA"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "Foundation"
+git = "https://github.com/FormalizedFormalLogic/Foundation.git"
+rev = "14119ba5988abb0b18853362c94f7cde76673b50"
+
+[[lean_lib]]
+name = "FLTPA"
