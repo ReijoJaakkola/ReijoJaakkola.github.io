@@ -1,6 +1,6 @@
 # Fermat’s Last Theorem in Peano arithmetic
 
-[Read the 78-page manuscript](note.pdf) · 16 December 2026 · *The four-party crossing argument*
+[Read the 72-page manuscript](note.pdf) · 16 December 2026 · *The four-party crossing argument*
 
 **The manuscript proposes a proof. The full result remains unverified.** The accompanying
 Lean development proves the exponent-three and exponent-four cases in Peano arithmetic (PA).
@@ -71,7 +71,8 @@ nonstandard. A theorem restricted to ordinary natural numbers does not discharge
 2. **Normalization.** At a fixed exponent choose a solution with the least positive output
    base. A nontrivial common divisor would give a smaller one. The resulting solution
    satisfies `r ≤ t` and `x,y,z ≤ 2^t`.
-3. **Compactness.** [Pointed.lean](FLTPA/Pointed.lean) realizes a sequence of one-variable
+3. **Compactness.** Section 1.1 uses compactness with one new constant for the height.
+   [Pointed.lean](FLTPA/Pointed.lean) realizes a sequence of one-variable
    formulas at a single point by an ultraproduct, an equality quotient and a countable
    Skolem hull containing that point. [HeightCompactness.lean](FLTPA/HeightCompactness.lean)
    applies this to the exact height formula and all standard lower bounds.
@@ -166,9 +167,9 @@ Neither the obstruction nor the spectral plane follows from the reductions alone
 
 The test widths in Theorem 6.3 are powers of two. Choose a standard power of two
 `b` with `4D ≤ b < 8D`. All sufficiently large test widths are then exactly
-`b · 2^m`. [Blocks.lean](FLTPA/Crossing/Blocks.lean) and
-[BlockFormula.lean](FLTPA/Crossing/BlockFormula.lean) use this to avoid the
-remainder step in the manuscript. Under `FiniteObstruction`, PA refutes
+`b · 2^m`. Section 6.3, [Blocks.lean](FLTPA/Crossing/Blocks.lean) and
+[BlockFormula.lean](FLTPA/Crossing/BlockFormula.lean) all use this exact division.
+Under `FiniteObstruction`, PA refutes
 `powerComparisonDef` at such a standard block size. The test allows arbitrary
 dyadic row coefficients and at most `2^n · 2^n` rows for `n = 2^m` blocks.
 
@@ -187,17 +188,16 @@ costs `a` bits of absolute precision with no loss in modular precision.
 
 [Uncross.lean](FLTPA/Crossing/Uncross.lean) sums one local crossing replacement
 over all old assignments. [Propagation.lean](FLTPA/Crossing/Propagation.lean)
-checks the one-step error estimate at the manuscript's precision. These lemmas
+checks the one-step estimate for the earlier depth-dependent precision. These lemmas
 assume the old state labels, weights and bounds are supplied. They do not
 construct the graph decomposition. The final contradiction between two quarter
 errors modulo two and a unit difference is checked as `Near.diagonal`.
 
-### A simpler precision bound in the Lean development
+### One precision at every depth
 
-The manuscript increases the test precision at each depth. The alternative in
-[FixedPrecision.lean](FLTPA/Crossing/FixedPrecision.lean) uses **one test precision**
+Appendix B and [FixedPrecision.lean](FLTPA/Crossing/FixedPrecision.lean) use **one test precision**
 `J(2a+C+1)` when `U = Jk`, the target precision is `aU`, the state count is at most
-`2^(CU)` and `k ≥ 2h` for standard depth `h`. It keeps track of the cumulative
+`2^(CU)` and `k ≥ 2h` for standard depth `h`. Both track the cumulative
 exponent along a path. [Pruning.lean](FLTPA/Crossing/Pruning.lean) discards a whole
 integer subtree when it is small enough or divisible by the modulus.
 [Paths.lean](FLTPA/Crossing/Paths.lean) gives one list of slots, independent of
@@ -224,8 +224,8 @@ Lean development.**
 | Manuscript | Proposed argument |
 |---|---|
 | §§2–6 and Appendices A–E | Establish the spectral theory and prove Theorem 6.3 for internal tables at possibly nonstandard sizes. Deduce a spectral plane from the four-party comparison. |
-| §§7–9 | Choose a minimal plane, control its width and derive the power height estimate by a finite smoothing argument and an integral contradiction. |
-| §§10–12 | Obtain local inequalities and specialize at sufficiently large primes in the same model. Prove the matrix obstruction of Theorem 12.1. |
+| §§7–9 | Choose a minimal plane, control its width and derive the power height estimate using finite tests, grid smoothing and an integral contradiction. |
+| §§10–12 | Compare rational lifts and use the sum bound for one fixed tensor to bound the number of primes admitting the matrix data of §12.2. This gives the proposed matrix obstruction in Theorem 12.1. |
 | §§13.2–17 | Use the contact data to construct the integer matrices, rational transports and residue-field tests. |
 | §18 | Choose the parameters in order and apply the matrix obstruction to rule out the solution. |
 
