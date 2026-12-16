@@ -5,9 +5,9 @@ public import FLTPA.Decision
 /-!
 # Theorem 1.1 and Corollary 1.2
 
-Both are **conditional**: each carries the three hypotheses of `Decision.lean` in its statement.
-The names say so.  Nothing here is a hypothesis-free theorem, and in particular nothing here
-establishes that `𝗣𝗔` proves Fermat's Last Theorem.
+The general statements here expose the original three inputs explicitly.
+See `Conditional.lean` for the sharper result after proving normalization and
+the exponent-three case. The height theorem is still an assumption.
 -/
 
 @[expose] public section

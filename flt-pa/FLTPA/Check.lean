@@ -1,6 +1,7 @@
 module
 
 public import FLTPA
+import Lean.Util.CollectAxioms
 
 @[expose] public section
 
@@ -41,3 +42,41 @@ its presence would mean something was left unproved.
 #print axioms FLTPA.decides_of_uniformBound
 #print axioms FLTPA.decides_of_uniformBound_of_cube
 #print axioms FLTPA.provable_of_uniformBound_of_cube
+
+-- PA induction and normalization
+#print axioms FLTPA.pa_least
+#print axioms FLTPA.normalization
+
+-- The exact formula and countable compactness, with a distinguished point
+#print axioms FLTPA.eval_heightOfSolutionDef
+#print axioms FLTPA.Pointed.countable_realization
+#print axioms FLTPA.provableHeightBound_iff_obstruction
+
+-- Signed arithmetic, the descent and the resulting PA proof for exponent three
+#print axioms FLTPA.Signed.positive_min
+#print axioms FLTPA.Cube.Bezout.extract
+#print axioms FLTPA.Eis.bezout
+#print axioms FLTPA.Eis.extract_parameters
+#print axioms FLTPA.Signed.no_signed_cube
+#print axioms FLTPA.exponent_three
+#print axioms FLTPA.provable_fltThree
+
+-- The only mathematical hypothesis of the decision theorem is now HeightObstruction
+#print axioms FLTPA.decides_of_height_obstruction
+#print axioms FLTPA.decides_of_provable_height_bound
+#print axioms FLTPA.provable_of_height_obstruction
+
+-- Check every declaration in the project namespace, including intermediate results.
+open Lean in
+run_cmd do
+  let env ← getEnv
+  let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
+  let mut count : Nat := 0
+  for (n, _) in env.constants do
+    if (`FLTPA).isPrefixOf n then
+      count := count + 1
+      for ax in ← collectAxioms n do
+        unless allowed.contains ax do
+          throwError "{n} depends on an unexpected axiom {ax}"
+  if count == 0 then throwError "No FLTPA declarations found"
+  logInfo m!"Checked {count} FLTPA declarations"

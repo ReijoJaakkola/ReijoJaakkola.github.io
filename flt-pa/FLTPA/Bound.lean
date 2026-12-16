@@ -13,9 +13,9 @@ The direction proved here is the one the decision argument uses, from the provab
 semantic statement.  It is what licenses stating `UniformHeightBound` as a condition on the
 models of `𝗣𝗔` rather than as a provable sentence.
 
-The converse — if no standard bound is provable then adding `P(d)` and `d > n̄` for every
-standard `n` is finitely consistent, so compactness gives a model with a nonstandard `t` — is
-not formalized here.
+For the converse specialized to the height formula, see `Pointed.lean` and
+`HeightCompactness.lean`. They retain a distinguished element throughout the
+ultraproduct, equality quotient and passage to a countable Skolem hull.
 -/
 
 @[expose] public section

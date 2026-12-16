@@ -3,28 +3,19 @@ module
 public import FLTPA.Statement
 
 /-!
-# The logical reduction of §1.1 and §1.2
+# A general decision argument
 
-This is the part of the note formalized here: *given* the arithmetical inputs, the passage to
-`(𝗣𝗔 ⊢ FLT) or (𝗣𝗔 ⊢ ¬FLT)`.
+This module states three hypotheses separately to keep the logical reduction reusable.
+The rest of the library proves two of them in every model of PA.
 
-Three inputs are hypotheses.  None is proved here; each is carried in the statement of every
-theorem that uses it.
+* `Normalization` follows from minimization at fixed exponent in `Normalize.lean`.
+* `ExponentThree` follows from a descent on signed solutions in `Cube/Descent.lean`.
+* `UniformHeightBound` remains open here. The exact equivalence with the syntactic
+  height theorem and the countable-model obstruction is proved in `Reduction.lean`.
 
-* `ExponentThree` is §1.2, the internal descent in `ℤ[ω]`.  It uses only number induction, so the
-  note claims it in *every* model of `𝗣𝗔`, not only the standard one.
-* `UniformHeightBound` is Theorem 1.3, whose proof is §2–§18 and Appendices A–G: one standard `b`
-  bounds the height `t` of every primitive solution of exponent at least four, in every model.
-* `Normalization` is the elementary reduction in the third paragraph of §1.1 — divide by the gcd,
-  cancel its `r`-th power, and read off `r ≤ h(zʳ)` and `bases ≤ 2^{h(zʳ)}`.  The note calls these
-  "theorems of `𝗣𝗔` by induction and the Euclidean algorithm".
-
-These are kept apart because they are of quite different weight: `Normalization` is routine
-number theory that `𝗣𝗔` proves, while `UniformHeightBound` is the whole substance of the note.
-
-Everything else is proved.  The key step needs no monotonicity of exponentiation: once the
-height `t` is bounded by a standard numeral it *is* a standard numeral `n`, and then `2^t` is the
-standard numeral `2^n`, so the whole solution is standard and descends to `ℕ`.
+Once a height is bounded by a standard numeral it is a standard numeral n.
+Then its power of two is standard as well, so every coordinate of the normalized
+solution descends to an ordinary natural number.
 -/
 
 @[expose] public section
@@ -101,16 +92,8 @@ def Normalization : Prop :=
 
 /-- **Theorem 1.3 (uniform height bound).**  A standard `b` bounds every height, in every model.
 
-The note states this syntactically, as `∃ b, 𝗣𝗔 ⊢ ∀t (P(t) → t ≤ b̄)`.  What is assumed here is
-the *semantic* form.  By soundness the note's form implies it — that is the content of
-`standard_of_provable_bound` in `Bound.lean` — so this is the weaker of the two assumptions, and
-the theorems below are correspondingly stronger.
-
-Two caveats a reader should not have to dig for.  First, `Bound.lean` is proved for an arbitrary
-`P`; it is *not* instantiated at `HeightOfSolution` here, because that would need `P` written out
-as an explicit formula of `ℒₒᵣ`, which this development does not do.  So the link between the two
-forms is the general lemma, not a verified instance of it.  Second, the models quantified over
-are in `Type`, not an arbitrary universe. -/
+This is the semantic form. See `provableHeightBound_iff` for its equivalence with
+the PA sentence and `uniformHeightBound_iff` for the countable-model formulation. -/
 def UniformHeightBound : Prop :=
   ∃ b : ℕ, ∀ (V : Type) [ORingStructure V] [V↓[ℒₒᵣ] ⊧* 𝗣𝗔],
     ∀ t : V, HeightOfSolution t → t ≤ (b : V)

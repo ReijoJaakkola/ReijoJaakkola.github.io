@@ -1,0 +1,1012 @@
+# Math Slop: every change since the text audit began (2026-12-12), as a unified diff.
+# All 85 proofs now match the original tex word for word. The only proof lines below are in 04 and 14,
+# where splitting the book into pages had replaced the word chapter; the original wording is back.
+# '-' lines are before the audit, '+' lines after. Each .tex paragraph is one line, so read hunks as paragraphs.
+# Files changed: 24
+--- a/math-slop/_src/01-satisfiability-of-the-ordered-algebraic-fragment.tex
++++ b/math-slop/_src/01-satisfiability-of-the-ordered-algebraic-fragment.tex
+@@ -4 +4 @@
+-\summary{We establish a fourfold exponential complexity classification for unrestricted satisfiability, using arithmetic lower-bound gadgets and a quantitative realization theorem for profiles. The finite satisfiability problem is treated separately.}
++\summary{Satisfiability for the fragment $\mathrm{GRA}(s,E,\neg,C,\cap,\exists)$ of general relation algebra is $4$-\textsc{NExpTime}-complete, and finite satisfiability is undecidable. The lower bound uses arithmetic gadgets, the upper bound a quantitative extension lemma for profiles.}
+@@ -8,3 +8,3 @@
+-We work with non-empty domains. As in~\cite[Section~2]{alg:J21}, an \emph{arity-definite relation} (AD-relation) over $A$ is a pair $(X,k)$ with $X\subseteq A^k$. We use $\operatorname{ar}(T)$ to denote the arity of a term $T$. When the arity is clear from the context, we identify an AD-relation $(X,k)$ with $X$, and write $\mathopen{[\![} T\mathclose{]\!]}^{\mathfrak A}$ for the interpretation of a term $T$. In particular $A^0=\{\epsilon\}$, where $\epsilon$ is the empty tuple. The satisfiability problem for this fragment of general relational algebra is left open in Table~1 of~\cite{alg:J21}. We use the intended one-dimensional intersection on well-typed positive-arity arguments.
+-
+-Write $\mathcal L=\operatorname{GRA}(s,E,\neg,C,\cap,\exists)$. Satisfiability means that the interpretation of a term is non-empty in some structure. Complementation is relative to the full relation of its arity. For arity at least two, $s$ is the swap operator and $E$ is the equality operator: $s$ swaps the last two coordinates, while $E$ keeps exactly those tuples in which the last two coordinates are equal (without changing the arity). The operator $\exists$ is the projection operator, deleting the last coordinate. The one-dimensional intersection $C(T,U)$ restricts that coordinate to the unary relation $U$. The operators $s$ and $E$ are identities below arity two, and $\exists$ is the identity on nullaries. Unequal-arity intersection returns false at arity zero. At positive arity, $C$ allows its unary argument in either order; other sort combinations return false at arity zero. The exceptional-case clause printed in~\cite[\S3]{alg:J21} overlaps one intended unary case; we use the stated symmetric unary action.
++We work with non-empty domains. As in~\cite[Section~2]{alg:J21}, an \emph{arity-definite relation} (AD-relation) over $A$ is a pair $(X,k)$ with $X\subseteq A^k$. We use $\operatorname{ar}(T)$ to denote the arity of a term $T$. When the arity is clear from the context, we identify an AD-relation $(X,k)$ with $X$, and write $\mathopen{[\![} T\mathclose{]\!]}^{\mathfrak A}$ for the interpretation of a term $T$. In particular $A^0=\{\epsilon\}$, where $\epsilon$ is the empty tuple. The satisfiability problem for this fragment of general relation algebra is left open in Table~1 of~\cite{alg:J21}. We use the intended one-dimensional intersection $C$, defined below, on well-typed positive-arity arguments.
++
++Write $\mathcal L=\operatorname{GRA}(s,E,\neg,C,\cap,\exists)$ for the ordered algebraic fragment. Satisfiability means that the interpretation of a term is non-empty in some structure. Complementation is relative to the full relation of its arity. For arity at least two, $s$ is the swap operator and $E$ is the equality operator: $s$ swaps the last two coordinates, while $E$ keeps exactly those tuples in which the last two coordinates are equal (without changing the arity). The operator $\exists$ is the projection operator, deleting the last coordinate. The one-dimensional intersection $C(T,U)$ restricts that coordinate to the unary relation $U$. The operators $s$ and $E$ are identities below arity two, and $\exists$ is the identity on nullaries. Unequal-arity intersection returns false at arity zero. At positive arity, $C$ allows its unary argument in either order; other sort combinations return false at arity zero. The exceptional-case clause printed in~\cite[\S3]{alg:J21} overlaps one intended unary case; we use the stated symmetric unary action.
+@@ -29 +29 @@
+-Satisfiability over arbitrary non-empty structures for the fragment $\mathrm{GRA}(s,E,\neg,C,\cap,\exists)$ of general relation algebra (swap, equality, complement, one-dimensional intersection, intersection, projection) is $4$-\textsc{NExpTime}-complete under polynomial-time many-one reductions. The lower bound already holds with predicates of arity at most five. The upper bound is uniform in predicate arity, also when the arities are encoded in binary.
++Satisfiability over arbitrary non-empty structures for the fragment $\mathrm{GRA}(s,E,\neg,C,\cap,\exists)$ of general relation algebra (swap, equality, complement, one-dimensional intersection, intersection, projection) is $4$-\textsc{NExpTime}-complete, that is, complete for nondeterministic time $2^{2^{2^{2^{n^{O(1)}}}}}$, under polynomial-time many-one reductions. The lower bound already holds with predicates of arity at most five. The upper bound is uniform in predicate arity, also when the arities are encoded in binary.
+@@ -32 +32 @@
+-\readeridea{Fixing the first coordinate in a relation of arity at least three leaves every nondegenerate last-coordinate operation unchanged on the remaining coordinates. This is the basic reason for the arity-reduction argument. Figure~\ref{fig:reader:operators} displays the binary operations on a small example; the later proof uses the same operations on higher-dimensional arrays.}
++\readeridea{Fixing the first coordinate in a relation of arity at least three leaves every nondegenerate last-coordinate operation unchanged on the remaining coordinates. This is the basic reason for the arity-reduction argument. Figure~\ref{fig:reader:operators} displays the operations $s$, $E$ and $\exists$ on a small binary relation; the later proof uses the same operations on higher-dimensional arrays.}
+@@ -67,3 +67,3 @@
+-For binary-encoded arities, first simplify the exceptional-arity cases according to the conventions above, using the false nullary value for ill-typed applications. Sort the distinct subterm arities together with $0,1,2$. Replace each arity $j$ by its zero-based index $\pi(j)$ in this sorted list. If a positive projection links arities $j$ and $j-1$, then $j-\pi(j)=(j-1)-\pi(j-1)$. To restrict an original model, fix a leading tuple of length $j-\pi(j)$, choosing the same tuple for each occurrence of the same difference. For the output arity, use the leading part of a tuple witnessing nonemptiness. Interpret each shortened predicate as its section at that leading tuple. The last two coordinates of each nondegenerate swap or equality operation are retained; projection drops the last coordinate, with the leading tuple unchanged. Boolean operations preserve the sections, as does unary restriction, since the unary input is unchanged and the last coordinate is retained. Thus induction on subterms proves that nonemptiness is preserved. Conversely, extend each shortened predicate by ignoring its removed leading coordinates. The same induction proves the reverse implication, using nonemptiness of the domain. The arities after this preprocessing are linear in the input length.
+-
+-Existentially close the input. For a $k$-ary term $T$, write $T^+$
++For binary-encoded arities, first simplify the exceptional-arity cases according to the conventions above, using the false nullary value for ill-typed applications. Sort the distinct subterm arities together with $0,1,2$. Replace each arity $j$ by its zero-based index $\pi(j)$ in this sorted list. If a positive projection links arities $j$ and $j-1$, then $j-\pi(j)=(j-1)-\pi(j-1)$. To restrict an original model, fix a leading tuple of length $j-\pi(j)$, choosing the same tuple for each occurrence of the same difference. For the output arity, use the leading part of a tuple witnessing nonemptiness. Interpret each shortened predicate as its section at that leading tuple. The last two coordinates of each nondegenerate swap or equality operation are retained; projection drops the last coordinate, with the leading tuple unchanged. Boolean operations preserve the sections, as does one-dimensional intersection, since the unary input is unchanged and the last coordinate is retained. Thus induction on subterms proves that nonemptiness is preserved. Conversely, extend each shortened predicate by ignoring its removed leading coordinates. The same induction proves the reverse implication, using nonemptiness of the domain. The arities after this preprocessing are linear in the input length.
++
++Existentially close the input. For a $k$-ary term $T$, write $T^+$ (the \emph{right lift} of $T$)
+@@ -78 +78 @@
+-Name every subterm of the resulting sentence and require its name to
++Name every subterm of the resulting sentence and require the name of the sentence to
+@@ -159 +159 @@
+-To obtain an upper bound, we construct a finite representation of a countable model. The construction is related to the switching argument for uniform cardinality comparisons in~\cite[Chapter~7]{alg:K25}. We write $p_a:=\mathbf c_{\mathfrak A}(a)$ and use $\bar\tau$ to denote the reverse of the complete atomic $2$-type $\tau$. A complete $1$-type records unary atoms and the diagonal binary atoms. For a profile $p$, let $S_p$ denote the section system $\mathcal T'$ with the boundary cardinality conditions~\eqref{alg:quant:marg}. Lemma~\ref{alg:lem:glue} characterizes expandability in terms of these children. If there are no higher-arity equations there is no child test.
++To obtain an upper bound, we construct a finite representation of a countable model. The construction is related to the switching argument for uniform cardinality comparisons in~\cite[Chapter~7]{alg:K25}. We write $p_a:=\mathbf c_{\mathfrak A}(a)$ and use $\bar\tau$ to denote the reverse of the complete atomic $2$-type $\tau$. A complete unary type records unary atoms and the diagonal binary atoms. For a profile $p$, let $S_p$ denote the section system $\mathcal T'$ with the boundary cardinality conditions~\eqref{alg:quant:marg}, and call it the \emph{child} of $p$. Lemma~\ref{alg:lem:glue} characterizes expandability in terms of these children. If there are no higher-arity equations there is no child test.
+@@ -194 +194 @@
+-We prove the lemma by induction on $k$. We use full unary types
++We prove the lemma by induction on $k$. We use complete unary types
+@@ -238 +238 @@
+-The construction occasionally splits a class into subclasses with strictly larger fixed masks. All class counts and tests are evaluated on the original diagram, with the current partition and masks; no edges have yet been changed. A split has at most $2^d$ children, its depth is at most $d$, and there are at most $d4^d$ roots (at most $d$ unary types and at most $2^d$ choices each for the support and the fixed mask). The entire
++The construction occasionally splits a class into subclasses with strictly larger fixed masks. All class counts and tests are evaluated on the original diagram, with the current partition and masks; no edges have yet been changed. A split has at most $2^d$ subclasses, the forest of classes has depth at most $d$, and there are at most $d4^d$ roots (at most $d$ unary types and at most $2^d$ choices each for the support and the fixed mask). The entire
+@@ -250 +250 @@
+-counts and the class sizes. There are at most $L$ numbers in $\bkalgNb$.
++counts and the class sizes. These are at most $L$ numbers in $\bkalgNb$.
+@@ -297 +297 @@
+-class as a child. The forest bound proves termination after at most $s_0$
++class as a subclass. The forest bound proves termination after at most $s_0$
+@@ -396 +396 @@
+-The rounding guarantees all children, so Lemma~\ref{alg:lem:glue} gives
++The rounding guarantees that all children are satisfiable, so Lemma~\ref{alg:lem:glue} gives
+@@ -462 +462 @@
+-When there are high equations, attach a recursively verified certificate
++When there are higher-arity equations, attach a recursively verified certificate
+@@ -510 +510 @@
+-Take $m\ge1$ in unary and set $L=2^m$, $S=2^L$. Give the elements of a sort $I$ exactly one representative for each $m$-bit word. Use $m$ unary labels, forbid two different elements of $I$ with identical labels, include the zero word and require a successor of each nonmaximum word in $I$. Successor and comparison of the short labels are polynomial Boolean formulas. A binary relation $B(a,p)$, $p\in I$, now assigns an $L$-bit word to each designated element $a$. Position zero is the least significant bit.
++Take $m\ge1$ in unary and set $L=2^m$, $S=2^L$. Let a sort $I$ contain exactly one representative for each $m$-bit word. Use $m$ unary labels, forbid two different elements of $I$ with identical labels, include the zero word and require a successor of each nonmaximum word in $I$. Successor and comparison of the short labels are polynomial Boolean formulas. A binary relation $B(a,p)$, $p\in I$, now assigns an $L$-bit word to each designated element $a$. Position zero is the least significant bit.
+@@ -767 +767 @@
+-There are families of $\mathrm{GRA}(s,E,\neg,C,\cap,\exists)$-terms of size polynomial in $m$ every model of which realizes at least $\bkalgExp_4(m)^2$ distinct complete binary profiles, where the profile of an element $a$ counts, for each complete two-type $\tau$, the elements $b$ with $\tau(a,b)$. In every countable model of such an instance at least one finite profile coordinate is at least $(\bkalgExp_4(m)^2-1)/\bkalgCard{\Omega}$, where $\Omega$ is the finite set of complete two-types.
++There are families of terms of $\mathrm{GRA}(s,E,\neg,C,\cap,\exists)$ (swap, equality, complement, one-dimensional intersection, intersection, projection) of size polynomial in $m$ every model of which realizes at least $\bkalgExp_4(m)^2$ distinct complete binary profiles, where $\bkalgExp_4(m)=2^{2^{2^{2^m}}}$ and the profile of an element $a$ counts, for each complete two-type $\tau$, the elements $b$ with $\tau(a,b)$. In every countable model of such an instance at least one finite profile coordinate is at least $(\bkalgExp_4(m)^2-1)/\bkalgCard{\Omega}$, where $\Omega$ is the finite set of complete two-types.
+@@ -809 +809 @@
+-Finite satisfiability for $\mathrm{GRA}(s,E,\neg,C,\cap,\exists)$ is $\Sigma^0_1$-complete under computable many-one reductions, already at maximum predicate arity four.
++Finite satisfiability for $\mathrm{GRA}(s,E,\neg,C,\cap,\exists)$ (swap, equality, complement, one-dimensional intersection, intersection, projection) is $\Sigma^0_1$-complete under computable many-one reductions, already at maximum predicate arity four. In particular, it is undecidable.
+--- a/math-slop/_src/02-relation-algebra-without-cyclic-permutation.tex
++++ b/math-slop/_src/02-relation-algebra-without-cyclic-permutation.tex
+@@ -4,3 +4,3 @@
+-\summary{Removing a single operation from the full algebra changes both expressivity and the complexity of satisfiability. The argument establishes an exponential finite-model bound and a matching complexity lower bound.}
+-
+-\ref{ch:alg} restricts the available coordinate operations differently. Here the absence of cyclic permutation makes products amenable to slice elimination; neither complexity classification follows automatically from the other.
++\summary{Without cyclic permutation, satisfiability in general relation algebra is \textsc{NExpTime}-complete. Every satisfiable term has a model of exponential size, and hardness holds already without equality and swap.}
++
++Here the absence of cyclic permutation makes products amenable to slice elimination. The fragment $\mathrm{GRA}(s,E,\neg,C,\cap,\exists)$ of \ref{ch:alg} restricts the coordinate operations differently; neither complexity classification follows from the other.
+@@ -43,2 +43,2 @@
+-\begin{theorem}[Satisfiability is \textsc{NExpTime}-complete]\label{rot:thm}
+-Satisfiability and finite satisfiability for the fragment $\bkrotG(e,s,I,\neg,J,\exists)$ of general relation algebra, which omits cyclic permutation, are $\bkrotNEXP$-complete under polynomial-time many-one reductions. Every
++\begin{theorem}[Satisfiability without cyclic permutation is \textsc{NExpTime}-complete]\label{rot:thm}
++Satisfiability and finite satisfiability for the fragment $\bkrotG(e,s,I,\neg,J,\exists)$ of general relation algebra (equality constant, swap, substitution, complement, Cartesian product, projection), which omits cyclic permutation, are $\bkrotNEXP$-complete under polynomial-time many-one reductions. Every
+@@ -49 +49 @@
+-Following~\cite[Section~3]{rot:JK}, $T^{\mathfrak A}$ is the AD-relation defined by $T$ on a non-empty domain $A$; we omit its arity component when understood. The equality constant $e$ is the binary diagonal, $s$ the swap operator, $I$ the substitution operator (identifies the last two coordinates and deletes the last one), $\exists$ the projection operator, $\neg$ complementation, and $J$ the join operator (Cartesian product). The unary operators with too few coordinates are identities. Nullary relations are $(\varnothing,0)$ and $(\{\epsilon\},0)$.
++Following~\cite[Section~3]{rot:JK}, $T^{\mathfrak A}$ is the arity-definite relation defined by $T$ on a non-empty domain $A$, that is, a pair $(X,k)$ with $X\subseteq A^k$; we omit its arity component when understood. The equality constant $e$ is the binary diagonal, $s$ the swap operator, $I$ the substitution operator (identifies the last two coordinates and deletes the last one), $\exists$ the projection operator, $\neg$ complementation, and $J$ the join operator (Cartesian product). The unary operators with too few coordinates are identities. Nullary relations are $(\varnothing,0)$ and $(\{\epsilon\},0)$, where $\epsilon$ is the empty tuple.
+@@ -245 +245 @@
+-By Lemmas~\ref{rot:lem:prod} and~\ref{rot:lem:eq}, the ordered small-model theorem
++By Lemmas~\ref{rot:lem:prod} and~\ref{rot:lem:eq}, the small-model theorem for $\bkrotOrd$
+@@ -251 +251 @@
+-algorithm exists exactly if $\textsc{ExpTime}=\bkrotNEXP$.
++algorithm exists exactly if \textsc{ExpTime}${}={}$\textsc{NExpTime}.
+@@ -254 +254 @@
+-The bound also applies to binary leaf arities. Test singleton models separately by assigning one bit per input symbol. On domains of size at least two, let $n$ be the number of syntax nodes. Replace each occurrence of a symbol of arity $h>2n+2$ by a separate symbol of arity $n+2$, deleting its first $h-(n+2)$ coordinates. Those coordinates survive in a fixed output block, since at most $n$ operations can remove or move trailing coordinates. Fixing the deleted blocks yields the reduced term on the corresponding slices. Conversely, assign distinct deleted-prefix tuples to occurrences of the same symbol: their length exceeds $n$, so two elements suffice. Interpret each selected slice as prescribed and insert its prefix into the witnessing tuple. This preserves the domain and gives polynomial explicit arities. The condition $|A|\ge2$ is $\exists^2\neg e$.
++The bound also applies when leaf arities are written in binary. Test singleton models separately by assigning one bit per input symbol. On domains of size at least two, let $n$ be the number of syntax nodes. Replace each occurrence of a symbol of arity $h>2n+2$ by a separate symbol of arity $n+2$, deleting its first $h-(n+2)$ coordinates. Those coordinates survive in a fixed output block, since at most $n$ operations can remove or move trailing coordinates. Fixing the deleted blocks yields the reduced term on the corresponding slices. Conversely, assign distinct deleted-prefix tuples to occurrences of the same symbol: their length exceeds $n$, so two elements suffice. Interpret each selected slice as prescribed and insert its prefix into the witnessing tuple. This preserves the domain and gives polynomial explicit arities. The condition $|A|\ge2$ is $\exists^2\neg e$.
+--- a/math-slop/_src/03-equational-axiomatization-of-general-relation-algebra.tex
++++ b/math-slop/_src/03-equational-axiomatization-of-general-relation-algebra.tex
+@@ -4 +4 @@
+-\summary{All valid identities of general relation algebra, a many-sorted algebra, can be derived from a uniform finite system of arity-indexed equation schemes.}
++\summary{General relation algebra is many-sorted, with one sort for each arity. All of its valid identities follow from finitely many arity-indexed equation schemes.}
+@@ -6 +6 @@
+-\workedexample{Projection and its adjoint}{For a binary relation $a$ on $D$, put $E_1a=\{x:\exists y\,(x,y)\in a\}$. For a unary relation $b$, put $w_1b=b\times D$. Then $a\subseteq w_1b$ if and only if $E_1a\subseteq b$. For example, with $a=\{(0,1),(2,0)\}$, its projection is $\{0,2\}$. Every binary tuple of $a$ lies in the cylinder above this projection. The equations in this note encode this adjunction and the behavior of coordinate substitutions without referring to the underlying set $D$.}
++\workedexample{Projection and its adjoint}{For a binary relation $a$ on $D$, put $E_1a=\{x:\exists y\,(x,y)\in a\}$. For a unary relation $b$, put $w_1b=b\times D$. Then $a\subseteq w_1b$ if and only if $E_1a\subseteq b$. For example, with $a=\{(0,1),(2,0)\}$, its projection is $\{0,2\}$. Every binary tuple of $a$ lies in the cylinder above this projection. The axioms below encode this adjunction and the behavior of coordinate substitutions without referring to the underlying set $D$.}
+@@ -27 +27 @@
+-The sorts are the nonnegative integers. Identifying an AD-relation $(X,n)$ with $X$ in its own sort, the concrete carrier of sort $n$ on a non-empty set $D$ is $\mathcal P(D^n)$, including sort zero. The operators are those in Jaakkola and Kuusisto \cite{rot:JK}: equality $e$, cyclic permutation $p$, last-two swap $s$, last-two identification and deletion $I$, complement, Cartesian product $J$, and last-coordinate projection $\exists$. The small-arity operators that have too few coordinates are identities. The following is an arity-indexed equational presentation, not a claim that a finite number of individual identities suffice. It is related to Valby's multisorted first-order algebras \cite{sup:valby}.
++The sorts are the nonnegative integers. Identifying an arity-definite relation $(X,n)$, where $X\subseteq D^n$, with $X$ in its own sort, the concrete carrier of sort $n$ on a non-empty set $D$ is $\mathcal P(D^n)$, including sort zero. The operators are those in Jaakkola and Kuusisto \cite{rot:JK}: equality $e$, cyclic permutation $p$, last-two swap $s$, last-two identification and deletion $I$, complement, Cartesian product $J$, and last-coordinate projection $\exists$. The small-arity operators that have too few coordinates are identities. The following is an arity-indexed equational presentation, not a claim that a finite number of individual identities suffice. It is related to Valby's multisorted first-order algebras \cite{sup:valby}.
+@@ -30 +30 @@
+-There is a finite collection of effectively specified axiom schemes in the original GRA signature such that a well-sorted identity is valid in every concrete GRA on a non-empty domain if and only if it follows by many-sorted equational logic from these schemes.
++There is a finite collection of effectively specified axiom schemes in the signature of general relation algebra (GRA: equality $e$, cyclic permutation $p$, swap $s$, identification $I$, complement, Cartesian product $J$ and projection $\exists$) such that a well-sorted identity holds in every concrete GRA on a non-empty set $D$, whose sort $n$ consists of all $n$-ary relations on $D$, if and only if it follows by many-sorted equational logic from these schemes.
+@@ -49 +49 @@
+-\item \textbf{Boolean structure.} Each sort, with $0,1,\wedge,\vee,\neg$, satisfies the usual finite Boolean algebra axioms.
++\item \textbf{Boolean structure.} Each sort, with $0,1,\wedge,\vee,\neg$, satisfies a standard finite list of Boolean algebra axioms.
+@@ -85 +85 @@
+-The interpretation commutes with every variable substitution, including weakening, permutations and identification. This follows by induction: composition of coordinate maps proves the atomic case; Boolean homomorphism laws prove the Boolean case; the equation involving $f^+$ proves the quantified case after fresh-variable renaming. In particular, changing the choice of fresh name does not change the result, since the extended contexts are related by a coordinate bijection and the same substitution argument applies.
++The interpretation commutes with every variable substitution, including weakening, permutations and identification (the \emph{substitution lemma}). This follows by induction: composition of coordinate maps proves the atomic case; Boolean homomorphism laws prove the Boolean case; the equation involving $f^+$ proves the quantified case after fresh-variable renaming. In particular, changing the choice of fresh name does not change the result, since the extended contexts are related by a coordinate bijection and the same substitution argument applies.
+@@ -87 +87 @@
+-Here are the reason and the details that the usual classical proof rules are sound in this interpretation. Interpret a sequent $\Gamma\Rightarrow\Delta$ in a context containing its free variables as the inequality $\bigwedge\Gamma\le\bigvee\Delta$. Propositional rules are Boolean algebra inequalities. Structural changes of variable context are handled by the substitution lemma. From join preservation and the two adjunction inequalities,
++We check that the usual classical proof rules are sound in this interpretation. Interpret a sequent $\Gamma\Rightarrow\Delta$ in a context containing its free variables as the inequality $\bigwedge\Gamma\le\bigvee\Delta$. Propositional rules are Boolean algebra inequalities. Structural changes of variable context are handled by the substitution lemma. From join preservation and the two adjunction inequalities,
+@@ -91 +91 @@
+-The dual universal operator is right adjoint to $w_n$. Thus the eigenvariable rules for $\exists$ on the left and $\forall$ on the right are sound (using the Boolean rewrite of a sequent as an inequality with the quantified subformula alone on the relevant side). The unit $a\le w_n E_n a$, reindexed by the map sending the fresh variable to the chosen existing variable, gives the substitution-instance rule for $\exists$ on the right; its dual gives $\forall$ on the left. Vacuous quantification correctly preserves formulas by Frobenius and $E_n1=1$. Equality reflexivity and replacement in any formula follow from the equality schemes and the substitution lemma, applied now to the element interpreting that formula. This verifies the standard complete sequent calculus, including weakening by fresh variables. Hence any first-order equivalence valid over non-empty relational structures has equal interpretations in $B$ in its free-variable context.
++The dual universal operator is right adjoint to $w_n$. Thus the eigenvariable rules for $\exists$ on the left and $\forall$ on the right are sound (using the Boolean rewrite of a sequent as an inequality with the quantified subformula alone on the relevant side). The unit $a\le w_n E_n a$, reindexed by the map sending the fresh variable to the chosen existing variable, gives the substitution-instance rule for $\exists$ on the right; its dual gives $\forall$ on the left. Vacuous quantification correctly preserves formulas by the Frobenius identity $E_n(a\wedge w_n b)=E_n(a)\wedge b$ and $E_n1=1$. Equality reflexivity and replacement in any formula follow from the equality schemes and the substitution lemma, applied now to the element interpreting that formula. This verifies the standard complete sequent calculus, including weakening by fresh variables. Hence any first-order equivalence valid over non-empty relational structures has equal interpretations in $B$ in its free-variable context.
+@@ -93 +93 @@
+-Given a GRA identity $t=u$ of sort $n$, regard its algebra variables as relation symbols of their respective arities. Translate $t,u$ to FO formulas in the context of $n$ variables: projections bind the last coordinate, the permutation and identification operators substitute variables, product conjoins the formulas in disjoint contexts, and $e$ is equality. This translation preserves interpretations in every algebra satisfying the bridge identities, by induction on terms and the substitution lemma. If $t=u$ is valid in concrete GRAs, the corresponding FO equivalence is valid in every non-empty structure. The preceding proof-system argument shows the equation holds in $B$ under every valuation of the algebra variables. Many-sorted equational completeness now yields a derivation from the schemes. This proves the theorem. \qed
++Given a GRA identity $t=u$ of sort $n$, regard its algebra variables as relation symbols of their respective arities. Translate $t,u$ to first-order (FO) formulas in the context of $n$ variables: projections bind the last coordinate, the permutation and identification operators substitute variables, product conjoins the formulas in disjoint contexts, and $e$ is equality. This translation preserves interpretations in every algebra satisfying the bridge identities, by induction on terms and the substitution lemma. If $t=u$ is valid in concrete GRAs, the corresponding FO equivalence is valid in every non-empty structure. The preceding proof-system argument shows the equation holds in $B$ under every valuation of the algebra variables. Many-sorted equational completeness now yields a derivation from the schemes. This proves the theorem. \qed
+--- a/math-slop/_src/04-model-checking-for-ordered-logics.tex
++++ b/math-slop/_src/04-model-checking-for-ordered-logics.tex
+@@ -4 +4 @@
+-\summary{Adapted from the revised model-checking section of Bartosz Bednarczyk and Reijo Jaakkola; the attribution is retained. The analysis distinguishes matrix and list encodings.}
++\summary{The combined complexity of model checking for the prefix, suffix and infix ordered logics and their guarded versions, with structures given either as full truth tables or as lists of tuples. Adapted from the revised model-checking section by Bartosz Bednarczyk and Reijo Jaakkola.}
+@@ -6 +6 @@
+-Satisfiability questions ask which relations can be specified by restricted operators. We now hold the structure fixed and ask how efficiently such specifications can be evaluated. The affix conventions introduced below also serve the ordered model-theory results elsewhere in this archive.
++Model checking holds the structure fixed and asks how efficiently a sentence can be evaluated on it.
+@@ -12,2 +12 @@
+-This note records the combined complexity of model checking for ordered logics.
+-We recall the syntactic conventions of the source manuscript to make the exposition independent of its other sections.
++We first recall the syntax of ordered logics.
+@@ -15 +14 @@
+-\paragraph{Ordered syntax.} We use the equality-free relational setting of~\cite[Section~2]{mc:BednarczykJ22}. For $\mathrm{affix}\in\{\mathrm{pre},\mathrm{suf},\mathrm{inf}\}$ write $L_{\mathrm{affix}}$ for the corresponding sentence fragment and $G_{\mathrm{affix}}$ for its guarded counterpart. Use the indexed variables $x_1,x_2,\ldots$. At level $n$ an atom in the
++\paragraph{Ordered syntax.} We use the equality-free relational setting of~\cite[Section~2]{mc:BednarczykJ22}. For $\mathrm{affix}\in\{\mathrm{pre},\mathrm{suf},\mathrm{inf}\}$ write $\mathrm{L}_{\mathrm{affix}}$ for the corresponding sentence fragment and $\mathrm{G}_{\mathrm{affix}}$ for its guarded counterpart. The suffix fragment $\bkmcLsuffix$ is also known as the fluted fragment, and the infix fragment $\bkmcLinfix$ as the forward fragment. Use the indexed variables $x_1,x_2,\ldots$. At level $n$ an atom in the
+@@ -41 +40 @@
+-Given a $\{\bkmcrelsymbolR_1,\ldots,\bkmcrelsymbolR_m\}$-structure $\bkmcstr{A}$ with a linearly-ordered domain $A$, by its \emph{matrix encoding} we mean a binary string $\bkmcmenc(\bkmcstr{A}) := 0^n 1\bkmcmenc(\bkmcrelsymbolR_1)\ldots\bkmcmenc(\bkmcrelsymbolR_m)$, where $\bkmcmenc(\bkmcrelsymbolR_i)$ is a binary sequence of length $|A|^{\bkmcarity(\bkmcrelsymbolR_i)}$, in which the $j$-th bit is $1$ iff the $j$-th tuple in the lexicographic ordering of $A^{\bkmcarity(\bkmcrelsymbolR_i)}$ belongs to $\bkmcrelsymbolR_i^\bkmcstr{A}$.
++Given a $\{\bkmcrelsymbolR_1,\ldots,\bkmcrelsymbolR_m\}$-structure $\bkmcstr{A}$ with a linearly ordered domain $A$, by its \emph{matrix encoding} we mean a binary string $\bkmcmenc(\bkmcstr{A}) := 0^n 1\bkmcmenc(\bkmcrelsymbolR_1)\ldots\bkmcmenc(\bkmcrelsymbolR_m)$, where $n=|A|$ and $\bkmcmenc(\bkmcrelsymbolR_i)$ is a binary sequence of length $|A|^{\bkmcarity(\bkmcrelsymbolR_i)}$, in which the $j$-th bit is $1$ iff the $j$-th tuple in the lexicographic ordering of $A^{\bkmcarity(\bkmcrelsymbolR_i)}$ belongs to $\bkmcrelsymbolR_i^\bkmcstr{A}$.
+@@ -48,2 +46,0 @@
+-The theorem states membership for $\bkmcGprefix$ and $\bkmcLprefix$, and completeness for the other listed fragments.
+-
+@@ -51 +48 @@
+-	The combined complexity of the model-checking problem for a logic $\bkmclogicL$ is
++	Let $\bkmcLprefix$, $\bkmcLsuffix$ and $\bkmcLinfix$ be the prefix, suffix (fluted) and infix (forward) fragments of equality-free first-order logic, and $\bkmcGprefix$, $\bkmcGsuffix$ and $\bkmcGinfix$ their guarded versions. The model-checking problem for a logic $\bkmclogicL$, measured in combined complexity, is
+@@ -53 +50 @@
+-		\item decidable in $\bkmcPTime$ for $\bkmcGprefix$ and $\bkmcLprefix$,
++		\item in $\bkmcPTime$ for $\bkmcGprefix$ and $\bkmcLprefix$,
+@@ -57 +54 @@
+-	and this holds both under the matrix encoding and under the list encoding of structures.
++	and this holds both under the matrix encoding of structures (the full truth table of each relation) and under the list encoding (the domain and the list of tuples of each relation).
+@@ -92 +89 @@
+-\foreach \r/\txt/\l/\h in {0/Prefix/1/3,1/Suffix/3/5,2/Interval/2/4}{
++\foreach \r/\txt/\l/\h in {0/Prefix/1/3,1/Suffix/3/5,2/Infix/2/4}{
+@@ -99 +96 @@
+-\caption[Prefix, suffix and interval atoms]{Examples of the three allowed affixes of a five-variable context. Atoms in a prefix language start at the first variable; suffix atoms end at the last active variable; forward atoms may use contiguous intervals. The complete formation rules also constrain Boolean combinations and quantification.}\label{fig:reader:affixes}
++\caption[Prefix, suffix and infix atoms]{Examples of the three allowed affixes of a five-variable context. Prefix atoms start at the first variable, suffix atoms end at the last active variable, and infix atoms may use any contiguous segment.}\label{fig:reader:affixes}
+@@ -104 +101 @@
+-An explicit suffix or prefix assignment of length at most the maximum predicate arity $N$ requires $N\log_2(|A|)$ bits. This is logarithmic in the matrix encoding but not necessarily in the list encoding.
++An explicit suffix or prefix assignment of length at most the maximum predicate arity $r$ requires $r\log_2(|A|)$ bits. This is logarithmic in the matrix encoding but not necessarily in the list encoding.
+@@ -145 +142 @@
+-\begin{theorem}[Polynomial-time model checking under the list encoding]\label{mc:thm:mc-list}
++\begin{theorem}[Polynomial-time model checking under the list encoding]\label{mc:thm:mc-list}\noarchive
+@@ -150 +147 @@
+-The game $\mathcal G(\bkmcstr A,\varphi)$ is the evaluation game defined at the beginning of this note. Nullary atoms, excluded from the positive-length trie, are evaluated directly.  The compressed game below replaces its assignment component by an automaton state.
++The game $\mathcal G(\bkmcstr A,\varphi)$ is the evaluation game defined at the beginning of this chapter. Nullary atoms, excluded from the positive-length trie, are evaluated directly.  The compressed game below replaces its assignment component by an automaton state.
+--- a/math-slop/_src/05-satisfiability-of-polyadic-boolean-modal-logics.tex
++++ b/math-slop/_src/05-satisfiability-of-polyadic-boolean-modal-logics.tex
+@@ -4 +4 @@
+-\summary{Permutations, complementation, equality and tuple counting are considered separately, so that fixed signatures and inputs with unbounded arities are not conflated.}
++\summary{Satisfiability of polyadic Boolean modal logic is \textsc{ExpTime}-complete when accessibility relations may be permuted and complemented, even with unbounded arities, and stays in \textsc{ExpTime} with equality and intersection over bounded signatures. It is \textsc{NExpTime}-complete with intersection when the arity is part of the input, and when successor tuples are counted.}
+@@ -8 +8 @@
+-This note gives classifications for the questions in the conclusion of
++We classify the problems raised in the conclusion of
+@@ -10 +10 @@
+-finite signature has fixed arities. Bounding only its cardinality in a
++finite signature has fixed arities. Bounding only the size of the signature in a
+@@ -12 +12 @@
+-conditions yield different answers.
++conditions yield different answers. In the table, $\bkmodPML(\ldots)$ denotes polyadic Boolean modal logic whose accessibility relations are built with the listed operators; these operators and the global diamond $\bkmodE$ are defined below.
+@@ -30 +30 @@
+-thresholds. That question is added in the CSL version. The proofs below
++thresholds. The tuple-counting question was added in the CSL version. The proofs below
+@@ -34,2 +34,2 @@
+-Let $\tau$ be a set of accessibility relation symbols and $\Phi$ a set of proposition symbols. As in~\cite[Section~3.1]{int:Jaakkola26}, a Kripke model over $(\tau,\Phi)$ is a tuple $\mathfrak M=(W,(R^{\mathfrak M})_{R\in\tau},V)$, where $W\ne\varnothing$ and $V$ assigns to each proposition symbol a subset of $W$. Write $\mathopen{[\![} S\mathclose{]\!]}^{\mathfrak M}$ for the interpretation of an accessibility relation term $S$. For $\operatorname{ar}(S)=r\ge2$, a formula $\langle S\rangle(\psi_1,\ldots,\psi_{r-1})$ holds at $w$ if there is a tuple $(w,w_1,\ldots,w_{r-1})\in\mathopen{[\![} S\mathclose{]\!]}^{\mathfrak M}$ with $\mathfrak M,w_i\Vdash\psi_i$ for each $i$. The cyclic permutation $p$ moves the last coordinate to the first, the swap permutation $s$ exchanges the last two, complementation takes the complement in $W^r$, and in the extension studied here $I$ denotes the binary diagonal (not the substitution operator of \ref{ch:rot}). The global diamond $\bkmodE$ and its dual $\bkmodA=\neg\bkmodE\neg$ quantify existentially and universally over all worlds, respectively. We write $\mathfrak M,w\Vdash\varphi$ for pointed satisfaction, as in~\cite[Section~3.1]{int:Jaakkola26}.
+-In the counted language, $\bkmoddia{\ge h\,S}(\psi_1,\ldots,\psi_{r-1})$
++Let $\tau$ be a set of accessibility relation symbols and $\Phi$ a set of proposition symbols. As in~\cite[Section~3.1]{int:Jaakkola26}, a Kripke model over $(\tau,\Phi)$ is a tuple $\mathfrak M=(W,(R^{\mathfrak M})_{R\in\tau},V)$, where $W\ne\varnothing$ and $V$ assigns to each proposition symbol a subset of $W$. Write $\mathopen{[\![} S\mathclose{]\!]}^{\mathfrak M}$ for the interpretation of an accessibility relation term $S$. For $\operatorname{ar}(S)=r\ge2$, a formula $\langle S\rangle(\psi_1,\ldots,\psi_{r-1})$ holds at $w$ if there is a tuple $(w,w_1,\ldots,w_{r-1})\in\mathopen{[\![} S\mathclose{]\!]}^{\mathfrak M}$ with $\mathfrak M,w_i\Vdash\psi_i$ for each $i$. The cyclic permutation $p$ moves the last coordinate to the first, the swap permutation $s$ exchanges the last two, complementation takes the complement in $W^r$, and in the extension studied here $I$ denotes the binary diagonal. The global diamond $\bkmodE$ and its dual $\bkmodA=\neg\bkmodE\neg$ quantify existentially and universally over all worlds, respectively. We write $\mathfrak M,w\Vdash\varphi$ for pointed satisfaction, as in~\cite[Section~3.1]{int:Jaakkola26}.
++In the language with tuple counting, $\bkmoddia{\ge h\,S}(\psi_1,\ldots,\psi_{r-1})$
+@@ -60 +60,3 @@
+-Satisfiability for $\bkmodPML(p,s)+\bkmodE$ is $\bkmodEXP$-complete, with unbounded
++Satisfiability for $\bkmodPML(p,s)+\bkmodE$, polyadic Boolean modal logic whose
++accessibility relations may be rearranged by the cyclic permutation $p$ and the swap $s$ of
++coordinates, extended with the global diamond $\bkmodE$, is $\bkmodEXP$-complete, with unbounded
+@@ -96 +98 @@
+-\begin{theorem}[Eliminating negation]\label{mod:th:sign}
++\begin{theorem}[Eliminating relation complement]\label{mod:th:sign}
+@@ -98 +100,3 @@
+-$\bkmodPML(p,s,\neg)$ to $\bkmodPML(p,s)+\bkmodE$. In particular the former
++$\bkmodPML(p,s,\neg)$, polyadic Boolean modal logic whose accessibility relations may be
++permuted cyclically ($p$), swapped ($s$) and complemented ($\neg$), to $\bkmodPML(p,s)+\bkmodE$,
++which has no complementation but has the global diamond $\bkmodE$. In particular the former
+@@ -145,2 +149,4 @@
+-Fix bounds $a$ on arity and $b$ on the number of nonpropositional
+-relation symbols. Satisfiability for $\bkmodPML(I,p,s,\neg,\cap)$ is in
++Fix bounds $a$ on arity and $b$ on the number of accessibility
++relation symbols. Satisfiability for $\bkmodPML(I,p,s,\neg,\cap)$, polyadic Boolean modal
++logic whose accessibility relations are built with the binary diagonal $I$, cyclic
++permutation $p$, swap $s$, complement $\neg$ and intersection $\cap$, is in
+@@ -158 +164 @@
+-from $f$. Relabelling the list relabels the diagram. Diagrams on
++from $f$. Relabeling the list relabels the diagram. Diagrams on
+@@ -278,4 +284,6 @@
+-\begin{theorem}[Arity as part of the input]\label{mod:th:arity}
+-With one accessibility relation whose arity is part of the input, $\bkmodPML(p,\neg,\cap)$
+-satisfiability is $\bkmodNEXP$-complete. The same classification holds
+-after adding $s$ and $I$.
++\begin{theorem}[Intersection with arity in the input is \textsc{NExpTime}-complete]\label{mod:th:arity}
++With one accessibility relation whose arity is part of the input, satisfiability for
++$\bkmodPML(p,\neg,\cap)$, polyadic Boolean modal logic whose accessibility relations are
++built with cyclic permutation $p$, complement $\neg$ and intersection $\cap$, is
++$\bkmodNEXP$-complete. The same classification holds after adding the swap $s$ and
++the binary diagonal $I$.
+@@ -322,3 +330,5 @@
+-\begin{theorem}[Graded diamonds]\label{mod:th:count}
+-Satisfiability for $\bkmodPML(p,s,\neg)$ with graded diamonds counting
+-distinct successor tuples is $\bkmodNEXP$-complete. The upper bound permits
++\begin{theorem}[Graded diamonds make satisfiability \textsc{NExpTime}-complete]\label{mod:th:count}
++Satisfiability for $\bkmodPML(p,s,\neg)$, polyadic Boolean modal logic whose accessibility
++relations may be permuted cyclically ($p$), swapped ($s$) and complemented ($\neg$), with
++graded diamonds $\bkmoddia{\ge h\,S}$ requiring at least $h$ distinct successor tuples, is
++$\bkmodNEXP$-complete. The upper bound permits
+@@ -342 +352 @@
+-The input hardness holds with unary coding.
++The source problem is already hard with unary coding of numbers.
+@@ -401 +411 @@
+-sets, each a singleton or of size greater than $H$. At least two
++sets, each a singleton or of size greater than $H$. Suppose that at least two
+@@ -492 +502 @@
+-sets of size at least $K$, colouring by the parity of the two part
++sets of size at least $K$, coloring by the parity of the two part
+@@ -500 +510 @@
+-identifiers for their endpoints. Check membership in the right parts
++identifiers for their endpoints. Check membership in the prescribed parts
+@@ -502 +512 @@
+-including zero at unlisted vertices. Every fibre has more than $H$
++including zero at unlisted vertices. Every fiber has more than $H$
+@@ -520 +530 @@
+-$r_{\max}B$ endpoint occurrences per cell and singly exponentially many
++$r_{\max}B$ endpoint occurrences per cell, where $r_{\max}$ is the largest arity, and singly exponentially many
+--- a/math-slop/_src/06-sparse-relational-evaluation-and-counting.tex
++++ b/math-slop/_src/06-sparse-relational-evaluation-and-counting.tex
+@@ -4 +4 @@
+-\summary{Polynomial evaluation without enumerating the ambient Cartesian power; an extension from ordinary polyadic multimodalities to binary-threshold counting.}
++\summary{Model checking in polynomial time on structures given as lists of tuples, without enumerating all tuples of the domain: for terms of general relation algebra without Cartesian product, and for polyadic modal logic with counting modalities whose thresholds are written in binary.}
+@@ -8 +8 @@
+-The list encoding explicitly names the domain $D$ and lists each relation's tuples. Its size may be exponentially smaller than the full truth table when arities are unbounded. The ordinary polyadic modal model-checking theorem for the list encoding was already proved in~\cite[Section 5]{mod:csl}. We extend it to counting, and give a common representation for several additional operators. These results concern model checking, not satisfiability; the uncounted case is not a new complexity classification.
++The list encoding explicitly names the domain $D$ and lists each relation's tuples. Its size may be exponentially smaller than the full truth table when arities are unbounded. The ordinary polyadic modal model-checking theorem for the list encoding was already proved in~\cite[Section 5]{mod:csl}. We extend it to counting, and give a common representation for several additional operators. These results concern model checking, not satisfiability; the case without counting is not a new complexity classification.
+@@ -11 +11 @@
+-Represent a relation of arity $k$ by a bit $b$ and a finite set $E\subseteq D^k$ of exceptions, with membership $b\mathbin{\mathrm{xor}}\mathbf 1_E(\bar a)$. The initial positive list has default zero, and equality has default zero with the diagonal of size $|D|$. A complement toggles $b$, and a coordinate permutation permutes $E$. Identification $I$ in general relation algebra restricts to tuples whose last two coordinates coincide and removes the last coordinate. The allowable tuples are in bijection with $D^{k-1}$, so the default stays $b$ and the exceptions are obtained by restricting and projecting the old exceptions. For projection $\exists$, if $b=0$ the exceptions are just the projected list. If $b=1$, the projected relation has default one and an exception precisely at a row with every extension in $E$. Group the exceptions by their first $k-1$ coordinates and retain the rows with count $|D|$. The non-empty-domain assumption is important in the latter step. Remove duplicates in all lists.
++Represent a relation of arity $k$ by a bit $b$ and a finite set $E\subseteq D^k$ of exceptions, with membership $b\mathbin{\mathrm{xor}}\mathbf 1_E(\bar a)$. The initial positive list has default zero, and equality has default zero with the diagonal of size $|D|$. A complement toggles $b$, and a coordinate permutation permutes $E$. Identification $I$ in general relation algebra (GRA) restricts to tuples whose last two coordinates coincide and removes the last coordinate. The allowable tuples are in bijection with $D^{k-1}$, so the default stays $b$ and the exceptions are obtained by restricting and projecting the old exceptions. For projection $\exists$, if $b=0$ the exceptions are just the projected list. If $b=1$, the projected relation has default one and an exception precisely at a row with every extension in $E$. Group the exceptions by their first $k-1$ coordinates and retain the rows with count $|D|$. Domains are assumed non-empty; this is important in the latter step. Remove duplicates in all lists.
+@@ -16 +16 @@
+-For ordinary syntax-tree terms of $\mathrm{GRA}(e,p,s,I,\neg,\exists)$, and even with added same-arity Boolean binary operators, model checking on explicitly given finite domains with list-encoded predicates is decidable in deterministic polynomial time. This holds for sentence terms and for membership at a supplied tuple.
++For ordinary syntax-tree terms of $\mathrm{GRA}(e,p,s,I,\neg,\exists)$, general relation algebra without Cartesian product (equality $e$, cyclic permutation $p$, swap $s$, identification $I$, complement $\neg$, projection $\exists$), and even with added same-arity Boolean binary operators, model checking on explicitly given finite domains with list-encoded predicates is decidable in deterministic polynomial time. This holds for sentence terms and for membership at a supplied tuple.
+@@ -38 +38 @@
+-\caption[Default and exception bits]{Complementation in the default-and-exception representation. The same three positions (outlined) are exceptional on both sides; only the default bit changes. No full complement list must be constructed.}\label{fig:reader:sparse}
++\caption[Default and exception bits]{Complementation in the default-and-exception representation. The same three positions (outlined) are exceptional on both sides; only the default bit changes. No full complement list needs to be constructed.}\label{fig:reader:sparse}
+--- a/math-slop/_src/07-exponential-finite-models-for-the-uniform-guarded-fragment.tex
++++ b/math-slop/_src/07-exponential-finite-models-for-the-uniform-guarded-fragment.tex
+@@ -4 +4 @@
+-\summary{Uniformity of relational atoms makes it possible to assemble finite witnesses by controlling their exact supports. This yields a singly exponential finite-model bound for the uniform guarded fragment.}
++\summary{Every satisfiable sentence of the uniform guarded fragment has a finite model of exponential size. The construction assembles finite witnesses by controlling the exact supports of relational atoms, which uniformity makes possible.}
+@@ -34 +34 @@
+-Use the polynomial nondeterministic normal form of \cite[Lemma 6]{int:Jaakkola22} and fix one successful expansion $A$ of a model of $\varphi$. Write $N$ for the length of the normal-form sentence, $w\le N$ for the largest number of distinct variables in a guard, and $P$ for the set of realized one-types. Include all diagonal relational facts in one-types; thus $|P|\le 2^{O(N)}$. If nullaries are allowed, fix them to their values in $A$. The normal form requires witnesses of specified unary types, together with clauses
++Use the polynomial nondeterministic normal form of \cite[Lemma 6]{int:Jaakkola22} and fix one successful expansion $A$ of a model of $\varphi$. Write $N$ for the length of the normal-form sentence, $w\le N$ for the largest number of distinct variables in a guard, and $P$ for the set of realized one-types. Include all diagonal relational facts in one-types; thus $|P|\le 2^{O(N)}$. If nullaries are allowed, fix them to their values in $A$. The normal form requires witnesses of specified one-types, together with clauses
+@@ -44 +44 @@
+-The displayed guards are atomic; the inner formulas are quantifier-free and uniform in their displayed contexts, with the unary and equality exceptions. The original normal form permits both tuples to be empty (cf.~\cite[Definition~2.25 and Remark~2.26]{int:Jaakkola26}). We can assume additionally that the outer tuple is non-empty. To see this, consider a clause with empty outer tuple. Its outer conditions are fixed truth values in the chosen expansion. If these conditions are false, drop the clause. Otherwise, a closed existential block $\exists\bar y(\beta(\bar y)\land\psi(\bar y))$ with non-empty $\bar y=(y_1,\bar z)$ can be replaced by $\exists y_1 P(y_1)$ and
++The displayed guards are atomic; the inner formulas are quantifier-free and uniform in their displayed contexts, with the unary and equality exceptions. The original normal form permits both tuples to be empty (cf.~\cite[Definition~2.25 and Remark~2.26]{int:Jaakkola26}). We can assume additionally that the outer tuple is non-empty. To see this, consider a clause with empty outer tuple. Its outer conditions are fixed truth values in the chosen expansion. If these conditions are false, drop the clause. Otherwise, a closed existential block $\exists\bar y(\beta(\bar y)\land\psi(\bar y))$ with non-empty $\bar y=(y_1,\bar z)$ can be replaced by $\exists y_1 U(y_1)$ and
+@@ -46 +46 @@
+- \forall y_1\bigl(P(y_1)\to\exists\bar z(\beta(y_1,\bar z)\land\psi(y_1,\bar z))\bigr),
++ \forall y_1\bigl(U(y_1)\to\exists\bar z(\beta(y_1,\bar z)\land\psi(y_1,\bar z))\bigr),
+@@ -48 +48 @@
+-where $P$ is a fresh unary relation symbol. In the chosen model interpret $P$ as a singleton containing the first element of a witnessing tuple. Conversely, every model of the replacement satisfies the original block. For a closed universal block with a non-empty tuple, separate its first variable as the outer tuple, using the outer guard $y_1=y_1$ and the outer condition $\top$. Empty blocks with no variables reduce to Boolean conditions on nullaries. These transformations preserve uniformity and increase the normal-form length by at most a polynomial. Recompute $N,w,P$ after this preprocessing; the existential requirements $\exists y_1P(y_1)$ can be recorded by selecting the required realized one-types. An inner tuple may still be empty. Every relational guard uses all the variables of its respective context (an equality guard is true only on singleton support). The key point of uniformity is that the truth of a matrix under an assignment depends only on equality, one-types and the relational table on its \emph{exact} support. A table on a set $S$ of size at least two records the values of all relational atoms whose set of argument elements is precisely $S$. We may set any otherwise unassigned such table constantly false.
++where $U$ is a fresh unary relation symbol. In the chosen model interpret $U$ as a singleton containing the first element of a witnessing tuple. Conversely, every model of the replacement satisfies the original block. For a closed universal block with a non-empty tuple, separate its first variable as the outer tuple, using the outer guard $y_1=y_1$ and the outer condition $\top$. Empty blocks with no variables reduce to Boolean conditions on nullaries. These transformations preserve uniformity and increase the normal-form length by at most a polynomial. Recompute $N,w,P$ after this preprocessing; the existential requirements $\exists y_1U(y_1)$ can be recorded by selecting the required realized one-types. An inner tuple may still be empty. Every relational guard uses all the variables of its respective context (an equality guard is true only on singleton support). The key point of uniformity is that the truth of a matrix under an assignment depends only on equality, one-types and the relational table on its \emph{exact} support. A table on a set $S$ of size at least two records the values of all relational atoms whose set of argument elements is precisely $S$. We may set any otherwise unassigned such table constantly false.
+@@ -50,2 +50,2 @@
+-\section{Finite centred templates}
+-For each $\pi\in P$ build a finite template $T_\pi$ with a centre $c_\pi$ of type $\pi$, and a map $h_\pi:T_\pi\to A$. Initially choose a single centre mapped to an element of type $\pi$. Every vertex will have its one-type copied from its image. Maintain a collection of assigned exact supports of size at least two, each containing the centre; on each, $h_\pi$ is injective and its exact table is copied from $A$. No other nonunary support is assigned.
++\section{Finite centered templates}
++For each $\pi\in P$ build a finite template $T_\pi$ with a center $c_\pi$ of type $\pi$, and a map $h_\pi:T_\pi\to A$. Initially choose a single center mapped to an element of type $\pi$. Every vertex will have its one-type copied from its image. Maintain a collection of assigned exact supports of size at least two, each containing the center; on each, $h_\pi$ is injective and its exact table is copied from $A$. No other nonsingleton support is assigned.
+@@ -53 +53 @@
+-Process the singleton centre and all assigned supports, each once. For every instance of an existential requirement \eqref{sup:E} in which the outer tuple has that exact support, and its guard is true, use $h_\pi$ to map the tuple to $A$. There choose witnesses. For each distinct witness value outside the image of the outer support introduce one fresh template vertex with that image, using the same new vertex for repetitions. The outer support together with these new vertices is a set $S'$ on which $h_\pi$ is injective. If $S'$ equals the outer support, the correct witness is already present. Otherwise add exactly the table of $S'$ copied from $A$, together with the one-types of the fresh vertices. Do not copy multi-element tables on arbitrary proper subsets of $S'$. Uniformity ensures that the witness makes the entire existential matrix true, including equalities and unary conditions. Since old tables cannot be affected, all processed obligations stay satisfied.
++Process the singleton center and all assigned supports, each once. For every instance of an existential requirement \eqref{sup:E} in which the outer tuple has that exact support, and its guard is true, use $h_\pi$ to map the tuple to $A$. There choose witnesses. For each distinct witness value outside the image of the outer support introduce one fresh template vertex with that image, using the same new vertex for repetitions. The outer support together with these new vertices is a set $S'$ on which $h_\pi$ is injective. If $S'$ equals the outer support, the correct witness is already present. Otherwise add exactly the table of $S'$ copied from $A$, together with the one-types of the fresh vertices. Do not copy multi-element tables on arbitrary proper subsets of $S'$. Uniformity ensures that the witness makes the entire existential matrix true, including equalities and unary conditions. Since old tables cannot be affected, all processed obligations stay satisfied.
+@@ -55 +55 @@
+-Each new nonunary assigned support contains the centre and has strictly greater cardinality than its parent support. Its size is at most $w$. One support generates at most $Nw^w$ instances of the existential requirements: count maps from the outer variables to its at most $w$ elements. Each creates at most $w$ fresh vertices. Consequently the number of supports and vertices in a template is bounded by
++Each new nonsingleton assigned support contains the center and has strictly greater cardinality than its parent support. Its size is at most $w$. One support generates at most $Nw^w$ instances of the existential requirements: count maps from the outer variables to its at most $w$ elements. Each creates at most $w$ fresh vertices. Consequently the number of supports and vertices in a template is bounded by
+@@ -59 +59 @@
+-There is no need to process singleton vertices other than the centre within this template: they will be centres of their own templates in the final model. Distinct local vertices may have the same image in $A$, but the map is injective on each assigned support, and it is a \emph{single} map on the whole template, so the exact tables of different supports agree with their values in $A$ on their respective images. This distinction avoids the need for the entire template to embed into $A$.
++There is no need to process singleton vertices other than the center within this template: they will be centers of their own templates in the final model. Distinct local vertices may have the same image in $A$, but the map is injective on each assigned support, and it is a \emph{single} map on the whole template, so the exact tables of different supports agree with their values in $A$ on their respective images. This distinction avoids the need for the entire template to embed into $A$.
+@@ -62 +62 @@
+-Let $L$ be the total number of noncentral positions across all the $T_\pi$; this number is singly exponential. Number these positions by $1,\ldots,L$. Assign them distinct integer offsets $d_i$ and give every centre offset $d_0=0$. Choose, for example,
++Let $L$ be the total number of noncentral positions across all the $T_\pi$; this number is singly exponential. Number these positions by $1,\ldots,L$. Assign them distinct integer offsets $d_i$ and give every center offset $d_0=0$. Choose, for example,
+@@ -66 +66 @@
+-The positive differences $d_i-d_j$, $i>j$, are all distinct: division by $2(L+1)^2$ gives quotient $i-j$ and remainder $i^2-j^2=(i-j)(i+j)$, determining both indices. Choose $M=2d_L+1$ (so $M=1$ if $L=0$), so the directed nonzero differences remain unique modulo $M$. The centre value 0 appears in all templates but every positive-index position belongs to just one template.
++The positive differences $d_i-d_j$, $i>j$, are all distinct: division by $2(L+1)^2$ gives quotient $i-j$ and remainder $i^2-j^2=(i-j)(i+j)$, determining both indices. Choose $M=2d_L+1$ (so $M=1$ if $L=0$), so the directed nonzero differences remain unique modulo $M$. The center value 0 appears in all templates but every positive-index position belongs to just one template.
+@@ -72 +72 @@
+-The one-type at $(\pi,a)$ is $\pi$. For every $(\pi,a)$ make a block by mapping the centre of $T_\pi$ to $(\pi,a)$ and a noncentral position $i$ of type $\rho$ to $(\rho,a+d_i)$. This map is injective. Distinct blocks intersect in at most one element: if two points are common, their ordered index differences coincide modulo $M$, hence the two indices within each block coincide with the corresponding indices of the other block. At least one of the indices is noncentral, so the template is the same. The equality of one of their translated coordinates then forces the same translation $a$. Thus the blocks would be identical, a contradiction. Figure~\ref{fig:research:offset} illustrates the modular construction for two noncentral positions.
++The one-type at $(\pi,a)$ is $\pi$. For every $(\pi,a)$ make a block by mapping the center of $T_\pi$ to $(\pi,a)$ and a noncentral position $i$ of type $\rho$ to $(\rho,a+d_i)$. This map is injective. Distinct blocks intersect in at most one element: if two points are common, their ordered index differences coincide modulo $M$, hence the two indices within each block coincide with the corresponding indices of the other block. At least one of the indices is noncentral, so the template is the same. The equality of one of their translated coordinates then forces the same translation $a$. Thus the blocks would be identical, a contradiction. Figure~\ref{fig:research:offset} illustrates the modular construction for two noncentral positions.
+@@ -97 +97 @@
+-Copy the assigned exact tables of each template to its translated block. Exact supports of size at least two belong to at most one block, so the prescription is consistent. One-types agree at all shared vertices. Set all other nonunary exact tables false. The cardinality $|P|M$ is singly exponential because $M=O((L+1)^3)$.
++Copy the assigned exact tables of each template to each of its translated blocks. Exact supports of size at least two belong to at most one block, so the prescription is consistent. One-types agree at all shared vertices. Set all other nonsingleton exact tables false. The cardinality $|P|M$ is singly exponential because $M=O((L+1)^3)$.
+@@ -115 +115 @@
+-\caption[The one-point overlap invariant]{Two translated witness blocks may share a vertex, but never two. Hence no exact relational table on a support of size at least two can receive incompatible prescriptions from the two blocks. The picture illustrates the overlap invariant, not an arbitrary embedding of the full template into the original model.}\label{fig:reader:blocks}
++\caption[The one-point overlap invariant]{Two translated witness blocks may share a vertex, but never two. Hence no exact relational table on a support of size at least two can receive incompatible prescriptions from the two blocks.}\label{fig:reader:blocks}
+@@ -119,2 +119,2 @@
+-The initial unary requirements hold since every type in $P$ is realized.
+-For an instance of \eqref{sup:E}, if its guard has singleton support, its element is the centre of a block; that block supplies the witness. If its guard has non-singleton support, that exact table is assigned by a unique block and contains its centre. It was processed in that template, so the witness again exists. Uniform matrices see the same exact table, equality pattern and one-types as in the template. The same reasoning covers the empty-inner-tuple case.
++The requirements for witnesses of specified one-types hold since every type in $P$ is realized.
++For an instance of \eqref{sup:E}, if its guard has singleton support, its element is the center of a block; that block supplies the witness. If its guard has nonsingleton support, that exact support is assigned by a unique block and contains its center. It was processed in that template, so the witness again exists. Uniform matrices see the same exact table, equality pattern and one-types as in the template. The same reasoning covers the empty-inner-tuple case.
+@@ -122 +122 @@
+-Consider \eqref{sup:U} with both guards true and with $\theta_j$ true. Let $S$ and $T$ be the exact supports of the outer and inner tuples; $S\subseteq T$. If $T$ is a singleton, all atoms are determined by its one-type and equality, and the requirement holds as in $A$. If $|T|\ge2$, its true inner guard belongs to a unique block. Map $T$ to $A$ by the map of that template. It is injective on $T$ and preserves the exact table and all the one-types. If $|S|\ge2$, the true outer guard must also belong to a block containing $S$. By the one-point intersection property, this is the same block. Its exact table on $S$ is therefore copied from the \emph{same} template map, and its image in $A$ is the restriction of the image of $T$. If $S$ is a singleton the one-type suffices. In all cases both guards and $\theta_j$ are true of the image assignment in $A$. It follows that $\eta_j$ holds in $A$. Uniformity transfers it back along the table of $T$, including equality and unary facts. This proves every universal requirement.
++Consider \eqref{sup:U} with both guards true and with $\theta_j$ true. Let $S$ and $T$ be the exact supports of the outer and inner guards; $S\subseteq T$. If $T$ is a singleton, all atoms are determined by its one-type and equality, and the requirement holds as in $A$. If $|T|\ge2$, its true inner guard belongs to a unique block. Map $T$ to $A$ by the map of that template. It is injective on $T$ and preserves the exact table and all the one-types. If $|S|\ge2$, the true outer guard must also belong to a block containing $S$. By the one-point intersection property, this is the same block. Its exact table on $S$ is therefore copied from the \emph{same} template map, and its image in $A$ is the restriction of the image of $T$. If $S$ is a singleton the one-type suffices. In all cases both guards and $\theta_j$ are true of the image assignment in $A$. It follows that $\eta_j$ holds in $A$. Uniformity transfers it back along the table of $T$, including equality and unary facts. This proves every universal requirement.
+@@ -124 +124 @@
+-We have thus obtained a finite model of the normal form of exponential size. The reduct satisfies the original sentence by the normal-form lemma; the normal-form length is polynomial in the input length. \qed
++We have thus obtained a finite model of exponential size for the normal form. The reduct satisfies the original sentence by the normal-form lemma; the normal-form length is polynomial in the input length. \qed
+--- a/math-slop/_src/08-craig-interpolation-in-the-uniform-one-dimensional-guarded-fragment.tex
++++ b/math-slop/_src/08-craig-interpolation-in-the-uniform-one-dimensional-guarded-fragment.tex
+@@ -4,3 +4,3 @@
+-\summary{We investigate the ordinary and compressed size of Craig interpolants, their quantifier rank, and the cost of constructing them. Unbounded arity creates a separate circuit-complexity question.}
+-
+-\workedexample{A separator using only shared vocabulary}{Let $P,Q,S$ be unary predicates and consider $\varphi=\exists x(P(x)\land Q(x))$ and $\psi=\exists x(Q(x)\lor S(x))$. Then $\chi=\exists x\,Q(x)$ is an interpolant: it forgets the private $P$ and does not introduce the private $S$. This elementary example is already in the uniform one-dimensional guarded setting (with the allowed singleton quantifiers). The quantitative problem is not whether some FO separator exists, but how long a separator in the fragment must be. A DAG may reuse a subformula that a syntax tree must write repeatedly.}
++\summary{Craig interpolants for the uniform one-dimensional guarded fragment have doubly exponential size, exponential quantifier rank and, for bounded arity, exponential DAG-size, and lower bounds of the same exponential height hold. For unbounded arity, the DAG-size question is tied to open problems in circuit complexity.}
++
++\workedexample{A separator using only shared vocabulary}{Let $P,Q,S$ be unary predicates and consider $\varphi=\exists x(P(x)\land Q(x))$ and $\psi=\exists x(Q(x)\lor S(x))$. Then $\chi=\exists x\,Q(x)$ is an interpolant: it forgets the private $P$ and does not introduce the private $S$. This elementary example is already in the uniform one-dimensional guarded setting (with the allowed singleton quantifiers). The quantitative problem is not whether some first-order separator exists, but how long a separator in the fragment must be. A directed acyclic graph (DAG) may reuse a subformula that a syntax tree must write repeatedly.}
+@@ -25 +25 @@
+-\caption[Formula trees and shared subformulas]{For the schematic expression $(P\land\theta)\lor(Q\land\theta)$, ordinary syntax copies the subtree for $\theta$ twice. A directed acyclic representation stores it once and uses two incoming edges. The formula is unchanged; the representation size differs. This is the distinction used in the quantitative interpolation results.}\label{fig:reader:dag-sharing}
++\caption[Formula trees and shared subformulas]{For the schematic expression $(P\land\theta)\lor(Q\land\theta)$, ordinary syntax copies the subtree for $\theta$ twice. A directed acyclic representation stores it once and uses two incoming edges. The formula is the same; only the size of its representation differs, and the DAG-size bounds below measure the shared representation.}\label{fig:reader:dag-sharing}
+@@ -398 +398 @@
+-For each fixed arity bound $r$, given sentences $\varphi,\psi\in\bkintUGF$ of combined size $n$ using only relation symbols of arity at most $r$, one can either report that $\varphi\not\models\psi$ or compute a DAG representation of an interpolant in time $2^{n^{O(1)}}$. In the latter case,
++For each fixed arity bound $r$, given sentences $\varphi,\psi\in\bkintUGF$ of combined size $n$ using only relation symbols of arity at most $r$, one can either report that $\varphi\not\models\psi$ or compute a DAG representation of an interpolant $\vartheta$ in time $2^{n^{O(1)}}$. In the latter case the DAG-size of $\vartheta$ satisfies
+@@ -410 +410 @@
+-The time and DAG-size bounds in Theorem~\ref{int:thm:bounded} also hold when, instead of bounding the arity of relation symbols, we fix a bound on the number of distinct variables in any guard in the input sentences. In particular, there is a singly exponential-time construction of DAG-represented $\bkintGF^2$-interpolants for entailments between $\bkintGF^2$-sentences, even if relation symbols of unbounded arity are used with repeated variables.
++For each fixed bound $b$, given sentences $\varphi,\psi\in\bkintUGF$ of combined size $n$ in which every guard has at most $b$ distinct variables, one can either report that $\varphi\not\models\psi$ or compute a DAG representation of an interpolant $\vartheta$ in time $2^{n^{O(1)}}$, with $\bkintdaglen{\vartheta}\leq 2^{n^{O(1)}}$. The arity of relation symbols is not bounded. In particular, there is a singly exponential-time construction of DAG-represented $\bkintGF^2$-interpolants for entailments between sentences of the two-variable guarded fragment $\bkintGF^2$, even if relation symbols of unbounded arity are used with repeated variables.
+@@ -423 +423 @@
+-For each fixed $r$, every entailment $\varphi\models\psi$ between sentences of $\bkintUGF$ of combined size $n$ has an interpolant of DAG-size $2^{n^{O(1)}}$, provided that the arity of every relation symbol in $\bkintsig(\varphi)\cap\bkintsig(\psi)$ is at most $r$. No bound on the private relation arities is required.
++For each fixed $r$, every entailment $\varphi\models\psi$ between sentences of $\bkintUGF$ of combined size $n$ has an interpolant of DAG-size $2^{n^{O(1)}}$, provided that every relation symbol occurring in both $\varphi$ and $\psi$ has arity at most $r$. No bound on the private relation arities is required.
+@@ -435 +435 @@
+-There exist sentences $\varphi_m,\psi_m\in\bkintGF^2$, with $|\varphi_m|+|\psi_m|=O(m)$ and $\varphi_m\models\psi_m$, such that every interpolant $\vartheta\in\bkintUGF$ for this entailment satisfies
++There exist sentences $\varphi_m,\psi_m$ of the two-variable guarded fragment $\bkintGF^2$, with $|\varphi_m|+|\psi_m|=O(m)$ and $\varphi_m\models\psi_m$, such that every interpolant $\vartheta\in\bkintUGF$ for this entailment satisfies
+@@ -439,3 +439,3 @@
+- \bkintqr(\vartheta)\geq 2^{\Omega(m)}.
+-\]
+-The common vocabulary is fixed and contains only two binary and two unary relation symbols.
++ \bkintqr(\vartheta)\geq 2^{\Omega(m)},
++\]
++where $|\vartheta|$, $\bkintdaglen{\vartheta}$ and $\bkintqr(\vartheta)$ are the ordinary size, the DAG-size and the quantifier rank of $\vartheta$. The common vocabulary is fixed and contains only two binary and two unary relation symbols.
+@@ -704 +704 @@
+-If there exists a disjoint pair of NP languages for which circuit separators require size at least $2^{N^\epsilon}$ for some $\epsilon>0$ at infinitely many lengths $N$, then $\bkintUGF$ has valid implications of size $n$ all of whose interpolants have DAG-size at least $2^{2^{n^{\Omega(1)}}}$ for infinitely many $n$.
++If there exists a disjoint pair of NP languages for which circuit separators require size at least $2^{N^\epsilon}$ for some $\epsilon>0$ at infinitely many lengths $N$, then the uniform one-dimensional guarded fragment $\bkintUGF$ has valid implications of size $n$ all of whose interpolants have DAG-size at least $2^{2^{n^{\Omega(1)}}}$ for infinitely many $n$.
+--- a/math-slop/_src/09-quantitative-and-lyndon-interpolation.tex
++++ b/math-slop/_src/09-quantitative-and-lyndon-interpolation.tex
+@@ -1 +1 @@
+-% title: Quantitative and Lyndon interpolation
++% title: Uniform and Lyndon interpolation for the prefix fragment
+@@ -4 +4 @@
+-\summary{An explicit construction of uniform and polarity-sensitive interpolants for the equality-free prefix fragment, with an ordinary formula-size bound.}
++\summary{Uniform interpolants and Lyndon interpolants of exponential formula size for the equality-free prefix fragment of ordered first-order logic, by an explicit construction.}
+@@ -6 +6 @@
+-The guarded interpolation problem in \ref{ch:int} controls witness structures. In the prefix language the comparable operation is projection of a layered type: the retained information must be sufficient to reconstruct an expansion up to prefix equivalence.
++In the prefix language the central operation is projection of a layered type: the retained information must be sufficient to reconstruct an expansion up to prefix equivalence.
+@@ -16 +16 @@
+-Given a sentence $\varphi$ of size $n$ of the equality-free prefix fragment of ordered first-order logic and a subset $\sigma$ of its vocabulary, one can compute a prefix sentence $U$ over $\sigma$ of size $2^{O(n)}$ such that $\varphi\models U$ and, for every prefix sentence $\psi$ whose vocabulary omits all forgotten symbols,
++Given a sentence $\varphi$ of size $n$ of the equality-free prefix fragment $\bkmcLprefix$ of ordered first-order logic and a subset $\sigma$ of its vocabulary, one can compute a prefix sentence $U$ over $\sigma$ of size $2^{O(n)}$ such that $\varphi\models U$ and, for every prefix sentence $\psi$ that uses no symbol of $\varphi$ outside $\sigma$,
+@@ -23,2 +23,2 @@
+-\begin{theorem}[Lyndon interpolation, prefix fragment]\label{new:lyndon}
+-If sentences $\varphi,\psi$ of the equality-free prefix fragment of ordered first-order logic satisfy $\varphi\models\psi$, there is a prefix interpolant $U$ of size $2^{O(|\varphi|)}$ whose positive (respectively negative) predicate occurrences are confined to the symbols occurring positively (respectively negatively) in both sentences.
++\begin{theorem}[Lyndon interpolation for the prefix fragment]\label{new:lyndon}
++If sentences $\varphi,\psi$ of the equality-free prefix fragment $\bkmcLprefix$ of ordered first-order logic satisfy $\varphi\models\psi$, there is a prefix interpolant $U$ of size $2^{O(|\varphi|)}$ whose positive (respectively negative) predicate occurrences are confined to the symbols occurring positively (respectively negatively) in both sentences.
+@@ -78 +78 @@
+-For each $t$ at level $k$, there are at most $2^{|F_{k+1}|}$ compatible extensions. The recursive display contains at most $(1+|F_k|)2^{|F_{k+1}|}$ copies of next-level formulas. Its local overhead consists of literal tests, connectives, and the same number of quantifiers and disjunction entries. The products of these factors satisfy
++For each $t$ at level $k$, there are at most $2^{|F_{k+1}|}$ compatible extensions. The recursive display contains at most $(1+|F_k|)2^{|F_{k+1}|}$ copies of next-level formulas. Its local overhead consists of literal tests, connectives, and the same number of quantifiers and disjunction entries. The product of these factors satisfies
+--- a/math-slop/_src/10-interpolant-existence-with-a-unary-interface.tex
++++ b/math-slop/_src/10-interpolant-existence-with-a-unary-interface.tex
+@@ -4 +4 @@
+-\summary{A decidable restricted case of interpolant existence for the fluted and forward fragments.}
++\summary{For the equality-free fluted and forward fragments, which lack Craig interpolation, deciding whether two sentences have an interpolant is \textsc{Tower}-complete when their shared vocabulary is unary.}
+@@ -6 +6 @@
+-Unlike uniform interpolation in the prefix language, the existence of an interpolant in fluted and forward logic need not follow from entailment. Restricting the interface to unary predicates isolates a case where this issue reduces to finite collections of types.
++In the fluted and forward fragments an entailment need not have an interpolant, unlike in the prefix fragment, which even has uniform interpolation (\ref{ch:preproject}). Restricting the interface, that is, the common vocabulary, to unary predicates isolates a case where this issue reduces to finite collections of types.
+@@ -8 +8 @@
+-\workedexample{Why multiplicities do not matter here}{With common vocabulary $\{P\}$, a structure realizes either only $P$, only $\neg P$, or both types. The sentence $(\exists x_1 P(x_1))\land(\exists x_1\neg P(x_1))$ describes the third case without distinguishing whether there are two elements or two hundred. Equality-free sentences cannot count duplicates of the same type in a purely unary signature. The fiber construction underlying this note uses this fact even when the private predicates have much higher arity.}
++\workedexample{Why multiplicities do not matter here}{With common vocabulary $\{P\}$, a structure realizes either only $P$, only $\neg P$, or both types. The sentence $(\exists x_1 P(x_1))\land(\exists x_1\neg P(x_1))$ describes the third case without distinguishing whether there are two elements or two hundred. Equality-free sentences cannot count duplicates of the same type in a purely unary signature. The decision procedure below uses this fact even when the private predicates have much higher arity.}
+@@ -10 +10 @@
+-The general interpolant-existence problem for these fragments is asked in~\cite[Section 5]{mc:BednarczykJ22}. Their failure of Craig interpolation makes it necessary to test whether an interpolant exists. In the following case the test succeeds precisely when there is a separator of finite collections of monadic types.
++The general interpolant-existence problem for these fragments is posed in~\cite[Section 5]{mc:BednarczykJ22}. Their failure of Craig interpolation makes it necessary to test whether an interpolant exists. In the following case the test succeeds precisely when there is a separator of finite collections of monadic types.
+@@ -25 +25 @@
+-\caption[Two structures with the same unary types]{Two structures over the common unary vocabulary $\{P,Q\}$. They realize the same two unary types but different numbers of elements of each type. Equality-free monadic sentences cannot distinguish these multiplicities, which explains the interface criterion.}\label{fig:reader:unary-interface}
++\caption[Two structures with the same unary types]{Two structures over the common unary vocabulary $\{P,Q\}$. They realize the same two unary types but different numbers of elements of each type. Equality-free monadic sentences cannot distinguish these multiplicities, so only the set of realized types matters.}\label{fig:reader:unary-interface}
+@@ -29 +29 @@
+-Given two sentences $\varphi,\psi$ of either equality-free $L_{\rm suf}$ or $L_{\rm inf}$, if their common vocabulary $\sigma$ has arity at most one, it is decidable whether they admit an interpolant in the same fragment. When one exists it can effectively be constructed. This also holds with entailment restricted to finite structures.
++Given two sentences $\varphi,\psi$ of either the equality-free fluted fragment $\bkmcLsuffix$ or the equality-free forward fragment $\bkmcLinfix$, if their common vocabulary $\sigma$ has arity at most one, it is decidable whether they admit an interpolant in the same fragment. When one exists it can effectively be constructed. This also holds with entailment restricted to finite structures.
+@@ -47 +47 @@
+-The bound on the number of interface profiles is doubly exponential in the number of common unary symbols (times the number of nullary valuations). The theorem makes no claim about the full interpolant-existence problem with shared relations of higher arity.
++The bound on the number of characteristic sentences is doubly exponential in the number of common unary symbols (times the number of nullary valuations). The theorem makes no claim about the full interpolant-existence problem with shared relations of higher arity.
+@@ -49 +49 @@
+-\section{Complexity of the unary-interface interpolation problem}
++\section{Complexity of the unary-interface interpolant-existence problem}
+@@ -54 +54 @@
+-Interpolant existence for sentences of equality-free fluted logic $L_{\rm suf}$ or forward logic $L_{\rm inf}$ with a common vocabulary of arity at most one is \textsc{Tower}-complete. Hardness holds with one fixed shared unary predicate (and with empty common vocabulary if truth constants are admitted). The classification also holds for finite entailment.
++Interpolant existence for the equality-free fluted fragment $\bkmcLsuffix$ or the equality-free forward fragment $\bkmcLinfix$, that is, deciding for given sentences $\varphi,\psi$ of the fragment whether some sentence $\theta$ of the fragment over their common vocabulary satisfies $\varphi\models\theta\models\psi$, is \textsc{Tower}-complete when the common vocabulary has arity at most one. Hardness holds with one fixed shared unary predicate (and with empty common vocabulary if truth constants are admitted). The classification also holds for finite entailment.
+--- a/math-slop/_src/11-preservation-in-guarded-ordered-logic.tex
++++ b/math-slop/_src/11-preservation-in-guarded-ordered-logic.tex
+@@ -4 +4 @@
+-\summary{A substructure preservation theorem for the guarded prefix and guarded forward fragments, with attribution of subsequent results.}
++\summary{The \L{}o\'{s}--Tarski theorem for the guarded prefix and guarded forward fragments: a sentence is preserved under substructures if and only if it is equivalent to a universal sentence of the same fragment. Related preservation results were obtained independently by Yin.}
+@@ -22 +22 @@
+-\caption[An induced extension retains the old table]{The old domain $\{a,b\}$ (blue enclosure) is an induced substructure of the enlarged domain. Its edge $a\to b$ and all its nonedges are unchanged; new edges may involve $c$ or $d$. Existential witnesses persist under extensions, and universal constraints restrict to induced substructures.}\label{fig:reader:induced-extension}
++\caption[An induced extension retains the old table]{The structure $\mathfrak A$ on the old domain $\{a,b\}$ (blue enclosure) is an induced substructure of the enlarged structure $\mathfrak B$. Its edge $a\to b$ and all its nonedges are unchanged; new edges may involve $c$ or $d$. Existential witnesses persist under extensions, and universal constraints restrict to induced substructures.}\label{fig:reader:induced-extension}
+@@ -25 +25 @@
+-Section~5 of~\cite{mc:BednarczykJ22} asks about the \L{}o\'{s}--Tarski theorem for ordered logics and suggests that guarded cases may admit suitable constructions. We prove it for equality-free $G_{\rm pre}$ and $G_{\rm inf}$ on arbitrary non-empty structures. The proof is for arbitrary structures. Yin has independently established guarded suffix and forward preservation~\cite{new:YinGuard26}; \ref{ch:homomorph} gives a finite-semantics consequence for guarded forward logic.
++Section~5 of~\cite{mc:BednarczykJ22} asks about the \L{}o\'{s}--Tarski theorem for ordered logics and suggests that guarded cases may admit suitable constructions. We prove it for the equality-free guarded prefix fragment $\bkmcGprefix$ and guarded forward fragment $\bkmcGinfix$ on arbitrary non-empty structures. Yin has independently established guarded suffix and forward preservation~\cite{new:YinGuard26}; \ref{ch:homomorph} gives a finite-semantics consequence for guarded forward logic.
+@@ -31 +31 @@
+-A live tuple has length at most one or belongs to some relation of matching arity. An affix means a prefix for $G_{\rm pre}$ and a contiguous infix for $G_{\rm inf}$. A tuple may be viewed as an assignment to an ordered variable interval; formulas on an affix are reindexed to that interval. Both logics allow Boolean conjunctions of formulas on these affixes in the context of the whole tuple, and a guarded existential block can extend an affix by new final coordinates. These are precisely the syntax properties needed below.
++A live tuple has length at most one or belongs to some relation of matching arity. An affix means a prefix for $\bkmcGprefix$ and a contiguous infix for $\bkmcGinfix$. A tuple may be viewed as an assignment to an ordered variable interval; formulas on an affix are reindexed to that interval. Both logics allow Boolean conjunctions of formulas on these affixes in the context of the whole tuple, and a guarded existential block can extend an affix by new final coordinates. These are precisely the syntax properties needed below.
+@@ -65 +65 @@
+-A sentence of guarded prefix logic $G_{\rm pre}$ or guarded forward logic $G_{\rm inf}$ is preserved under substructures if and only if it is equivalent to a universal sentence of the same guarded ordered logic. Dually, preservation under extensions is equivalent to existential definability.
++A sentence of the equality-free guarded prefix fragment $\bkmcGprefix$ or guarded forward fragment $\bkmcGinfix$ is preserved under substructures if and only if it is equivalent to a universal sentence of the same fragment. Dually, preservation under extensions is equivalent to existential definability.
+--- a/math-slop/_src/12-lyndon-interpolation-in-guarded-ordered-logic.tex
++++ b/math-slop/_src/12-lyndon-interpolation-in-guarded-ordered-logic.tex
+@@ -4,5 +4,5 @@
+-\summary{A polarity-sensitive amalgamation theorem for the guarded prefix and guarded forward fragments.}
+-
+-The preceding preservation result concerns semantic closure under extensions. The next construction imposes a different constraint on definability: a separator may use only the shared predicates and only their common signs.
+-
+-\workedexample{Polarity in a guard}{In $\exists y(R(x,y)\land P(y))$, both $R$ and $P$ are positive. In $\forall y(R(x,y)\to P(y))$, $R$ is negative and $P$ is positive. Enlarging $R$ can help the first formula and hurt the second. An ordinary interpolant may use any shared symbol in either sign; a Lyndon interpolant cannot. The matching lemma therefore transfers positive guards from the antecedent side and negative guards in the opposite direction. Figure~\ref{fig:reader:guard-polarity} illustrates these two requirements.}
++\summary{Lyndon interpolation for the guarded prefix and guarded forward fragments: an interpolant exists that uses each shared predicate only with a sign it has in both sentences. The proof is a polarity-sensitive amalgamation.}
++
++The construction below constrains definability differently from the preservation theorem of \ref{ch:preservation}: an interpolant may use only the shared predicates and only their common signs.
++
++\workedexample{Polarity in a guard}{In $\exists y(R(x,y)\land P(y))$, both $R$ and $P$ are positive. In $\forall y(R(x,y)\to P(y))$, $R$ is negative and $P$ is positive. Enlarging $R$ can help the first formula and hurt the second. An ordinary interpolant may use any shared symbol in either sign; a Lyndon interpolant cannot. The matching lemma below therefore transfers positive guards from the antecedent side and negative guards in the opposite direction. Figure~\ref{fig:reader:guard-polarity} illustrates these two requirements.}
+@@ -33 +33 @@
+-Throughout this note let $G$ be $G_{\rm pre}$ or $G_{\rm inf}$ as defined in~\cite{mc:BednarczykJ22}. Vocabularies are finite, relational and equality-free, and domains are non-empty. We use logical truth constants. A permitted affix is a prefix in the former logic and a contiguous infix in the latter; the empty tuple is permitted in either. As in \ref{ch:preservation}, we write guarded quantifier blocks as extensions of an affix by final coordinates. In negation normal form they are of the shapes
++Throughout, let $G$ be the guarded prefix fragment $\bkmcGprefix$ or the guarded forward fragment $\bkmcGinfix$, as defined in~\cite{mc:BednarczykJ22}. Vocabularies are finite, relational and equality-free, and domains are non-empty. We use logical truth constants. A permitted affix is a prefix in the former logic and a contiguous infix in the latter; the empty tuple is permitted in either. As in \ref{ch:preservation}, we write guarded quantifier blocks as extensions of an affix by final coordinates. In negation normal form they are of the shapes
+@@ -39,6 +39,4 @@
+-Here the guard contains every free variable of the body and all variables of the block (vacuous quantifiers can be removed). Unguarded quantification of a single free variable is also allowed. A block which does not bind a guard variable may be simplified by eliminating vacuous quantifiers. In particular, guard occurrences have positive sign in existential blocks and negative sign in universal blocks. Boolean combinations of formulas on permitted affixes of a tuple are allowed in its context. In the forward fragment we use the appropriate consecutive indices when shifting a formula to an infix; sentences are always usable as closed subformulas.
+-
+-Write $\operatorname{Pos}(\xi)$ and $\operatorname{Neg}(\xi)$ for the sets of predicates occurring positively and negatively, respectively, in $\xi$ (counting occurrences in guards).
+-
+-\begin{theorem}[Lyndon interpolation, guarded ordered logic]\label{res:guardlyndon}
+-Let $G$ be guarded prefix logic $G_{\rm pre}$ or guarded forward logic $G_{\rm inf}$. If $\varphi,\psi\in G$ are sentences and $\varphi\models\psi$, there is a sentence $\theta\in G$ with
++Here the guard contains every free variable of the body and all variables of the block (vacuous quantifiers can be removed). Unguarded quantification of a single free variable is also allowed. In the displayed shapes, guard occurrences have positive sign in existential blocks and negative sign in universal blocks. Boolean combinations of formulas on permitted affixes of a tuple are allowed in its context. In the forward fragment we use the appropriate consecutive indices when shifting a formula to an infix; sentences are always usable as closed subformulas.
++
++\begin{theorem}[Lyndon interpolation in guarded ordered logic]\label{res:guardlyndon}
++Let $G$ be the equality-free guarded prefix fragment $\bkmcGprefix$ or guarded forward fragment $\bkmcGinfix$, and write $\operatorname{Pos}(\xi)$ and $\operatorname{Neg}(\xi)$ for the sets of predicates occurring positively and negatively in $\xi$, guards included. If $\varphi,\psi\in G$ are sentences and $\varphi\models\psi$, there is a sentence $\theta\in G$ with
+@@ -55 +53 @@
+-The same conclusion holds for formulas evaluated on a common displayed tuple of variables permitted by $G$, with the interpolant in that tuple's context.
++The same conclusion holds for formulas $\varphi(\bar x),\psi(\bar x)$ in a common tuple $\bar x$ of free variables permitted by $G$, with the interpolant $\theta(\bar x)$ in the same tuple.
+@@ -188 +186 @@
+-Lyndon interpolation for sentences of guarded prefix logic $G_{\rm pre}$ or guarded forward logic $G_{\rm inf}$ also holds when entailment is taken over finite structures. A signed interpolant of an entailment can be computed effectively.
++Lyndon interpolation for sentences of the guarded prefix fragment $\bkmcGprefix$ or the guarded forward fragment $\bkmcGinfix$ also holds when entailment is taken over finite structures. A Lyndon interpolant of an entailment can be computed effectively.
+@@ -194,2 +192,2 @@
+-\begin{corollary}[Positivity]\label{res:positivity}
+-A sentence of guarded prefix logic $G_{\rm pre}$ or guarded forward logic $G_{\rm inf}$ monotone increasing in a relation $R$ has an equivalent sentence of the same fragment in which $R$ occurs only positively. Dually, monotone decrease gives an equivalent sentence with only negative occurrences. These conclusions also hold for any specified family of predicates with prescribed directions of monotonicity.
++\begin{corollary}[Monotone sentences have positive equivalents]\label{res:positivity}
++A sentence of the guarded prefix fragment $\bkmcGprefix$ or the guarded forward fragment $\bkmcGinfix$ that is monotone increasing in a relation $R$ has an equivalent sentence of the same fragment in which $R$ occurs only positively. Dually, monotone decrease gives an equivalent sentence with only negative occurrences. These conclusions also hold for any specified family of predicates with prescribed directions of monotonicity.
+@@ -207 +205 @@
+-The proof of Lemma~\ref{res:signedamalg} relies on prefixes of guard tuples being permitted affixes and on the ordered overlap property of intervals. It does not settle Lyndon interpolation for $G_{\rm suf}$. \ref{ch:bethotto} establishes a fixed-guard-vocabulary analogue of Otto interpolation by modifying the signed construction; other formulations are not treated.
++The proof of Lemma~\ref{res:signedamalg} relies on prefixes of guard tuples being permitted affixes and on the ordered overlap property of intervals. It does not settle Lyndon interpolation for the guarded suffix fragment $\bkmcGsuffix$. \ref{ch:bethotto} establishes a fixed-guard-vocabulary analogue of Otto interpolation by modifying the signed construction; other formulations are not treated.
+--- a/math-slop/_src/13-homomorphisms-and-existential-definability.tex
++++ b/math-slop/_src/13-homomorphisms-and-existential-definability.tex
+@@ -4 +4 @@
+-\summary{Positive existential preservation for two guarded fragments, and transfer of a fluted counterexample to the unguarded forward fragment.}
++\summary{Homomorphism preservation for the guarded prefix and guarded forward fragments, also over finite structures, and for the unguarded prefix fragment. For the unguarded forward fragment, Ding's results on the fluted fragment transfer: homomorphism preservation holds, also over finite structures, and the \L{}o\'{s}--Tarski theorem fails.}
+@@ -6 +6 @@
+-\workedexample{A map may merge vertices and add edges}{Let $A$ have two vertices joined by an edge. Map them both to the single vertex of $B$, which has a loop. This is a homomorphism, although it is not an embedding. The existential-positive sentence asserting an edge survives the map. A formula requiring a missing edge or two distinct vertices may not survive. The preservation theorem identifies exactly the appropriate positive syntactic forms in the fragments under consideration; the proofs require equality-free syntax where stated.}
++\workedexample{A map may merge vertices and add edges}{Let $A$ have two vertices joined by an edge. Map them both to the single vertex of $B$, which has a loop. This is a homomorphism, although it is not an embedding. The positive existential sentence asserting an edge survives the map. A formula requiring a missing edge or two distinct vertices may not survive. The preservation theorem identifies exactly the appropriate positive syntactic forms in the fragments under consideration; the proofs require equality-free syntax where stated.}
+@@ -24 +24 @@
+-This is a further preservation question of the kind posed in Section~5 of~\cite{mc:BednarczykJ22}. Let $G$ be either $G_{\rm pre}$ or $G_{\rm inf}$. A positive existential $G$-formula is built with unnegated atoms, truth constants, $\land,\lor$, guarded existential blocks, and unguarded singleton existential quantifiers. A homomorphism preserves all true relational tuples; it need not reflect them, be injective, or be surjective.
++Homomorphism preservation is a preservation question of the kind posed in Section~5 of~\cite{mc:BednarczykJ22}. Let $G$ be either the guarded prefix fragment $\bkmcGprefix$ or the guarded forward fragment $\bkmcGinfix$. A positive existential $G$-formula is built with unnegated atoms, truth constants, $\land,\lor$, guarded existential blocks, and unguarded singleton existential quantifiers. A homomorphism preserves all true relational tuples; it need not reflect them, be injective, or be surjective.
+@@ -26,2 +26,2 @@
+-\begin{theorem}[Homomorphism preservation]\label{res:hompres}
+-Let $G$ be guarded prefix logic $G_{\rm pre}$ or guarded forward logic $G_{\rm inf}$. A $G$-sentence is preserved under homomorphisms between arbitrary structures if and only if it is equivalent to a positive existential $G$-sentence.
++\begin{theorem}[Homomorphism preservation in guarded ordered logic]\label{res:hompres}
++Let $G$ be the guarded prefix fragment $\bkmcGprefix$ or the guarded forward fragment $\bkmcGinfix$. A $G$-sentence is preserved under homomorphisms between arbitrary structures if and only if it is equivalent to a positive existential $G$-sentence.
+@@ -50 +50 @@
+-The finite model property of GF transfers finite preservation to arbitrary structures. The relativized counterexample need not belong to the particular ordered subfragment.
++The finite model property of the guarded fragment GF transfers finite preservation to arbitrary structures. The relativized counterexample sentence used in the proof below need not belong to the particular ordered subfragment.
+@@ -53 +53 @@
+-Let $\varphi$ be an equality-free relational GF sentence. If it is preserved under extensions on finite structures, it is preserved under extensions on arbitrary structures. If it is preserved under homomorphisms on finite structures, it is preserved under homomorphisms on arbitrary structures.
++Let $\varphi$ be an equality-free relational sentence of the guarded fragment GF. If it is preserved under extensions on finite structures, it is preserved under extensions on arbitrary structures. If it is preserved under homomorphisms on finite structures, it is preserved under homomorphisms on arbitrary structures.
+@@ -71 +71 @@
+-The finite extension and substructure preservation theorems hold in guarded prefix, guarded forward and guarded fluted logic, with an equivalent existential or universal sentence, respectively, valid on all structures. Finite homomorphism preservation in guarded prefix and guarded forward logic also yields positive existential definitions valid on all structures.
++In the guarded prefix, guarded forward and guarded fluted fragments, a sentence preserved under extensions (respectively substructures) on finite structures is equivalent on all structures to an existential (respectively universal) sentence of the same fragment. In the guarded prefix and guarded forward fragments, a sentence preserved under homomorphisms on finite structures is equivalent on all structures to a positive existential sentence of the same fragment.
+@@ -81 +81 @@
+-The equality-free unguarded prefix fragment has homomorphism preservation over arbitrary non-empty structures.
++In the equality-free prefix fragment $\bkmcLprefix$, without guards, a sentence is preserved under homomorphisms between arbitrary non-empty structures if and only if it is equivalent to a positive existential sentence of the fragment.
+@@ -93 +93 @@
+-No bound on the size of the equivalent definition or finite-only homomorphism preservation claim is made for the prefix fragment.
++For the prefix fragment, no bound on the size of the equivalent definition is given, and homomorphism preservation over finite structures is not claimed.
+@@ -99 +99 @@
+-Write $L_{\rm inf}(n)$ and $L_{\rm suf}(n)$ for the forward and fluted syntactic levels of~\cite{mc:BednarczykJ22}. We work in negation normal form; existential formulas permit both signs of atoms but only existential quantifiers.
++Write $\bkmcLinfix(n)$ and $\bkmcLsuffix(n)$ for the forward and fluted syntactic levels of~\cite{mc:BednarczykJ22}. We work in negation normal form; existential formulas permit both signs of atoms but only existential quantifiers.
+@@ -116 +116 @@
+-The unguarded forward fragment does not satisfy the \L{}o\'{s}--Tarski preservation theorem over arbitrary structures or over finite structures.
++The forward fragment $\bkmcLinfix$, without guards, does not satisfy the \L{}o\'{s}--Tarski preservation theorem, over arbitrary structures or over finite structures: some sentence preserved under extensions has no existential equivalent in the fragment.
+@@ -123 +123 @@
+-The unguarded forward fragment has homomorphism preservation, both on arbitrary structures and on finite structures.
++In the forward fragment $\bkmcLinfix$, without guards, every sentence preserved under homomorphisms is equivalent to a positive existential sentence of the fragment, both on arbitrary structures and on finite structures.
+@@ -130,2 +130,2 @@
+-\section{Status of the original preservation question}
+-Yin~\cite{new:Yin26} establishes the unguarded prefix \L{}o\'{s}--Tarski result. In a separate publication, Yin~\cite{new:YinGuard26} establishes the guarded fluted and guarded forward results. Hence the guarded suffix case, which was not handled in \ref{ch:preservation}, is answered in that literature. The guarded prefix proof in \ref{ch:preservation}, and its guarded forward counterpart, are included as direct arguments; Corollary~\ref{res:unforwardlt} is a consequence of Ding's counterexample, not a new independent counterexample for fluted logic. Taken together these results give the following picture for the ordinary preservation theorem on arbitrary structures.
++\section{Status of the \L{}o\'{s}--Tarski question}
++Yin~\cite{new:Yin26} establishes the unguarded prefix \L{}o\'{s}--Tarski result. In a separate publication, Yin~\cite{new:YinGuard26} establishes the guarded fluted (suffix) and guarded forward (infix) results. Hence the guarded suffix case, which was not handled in \ref{ch:preservation}, is answered in that literature. The guarded prefix proof in \ref{ch:preservation}, and its guarded forward counterpart, are given there as direct arguments; Corollary~\ref{res:unforwardlt} is a consequence of Ding's fluted counterexample, not a new independent counterexample. Taken together these results give the following picture for the ordinary preservation theorem on arbitrary structures.
+--- a/math-slop/_src/14-beth-definability-and-relativized-interpolation.tex
++++ b/math-slop/_src/14-beth-definability-and-relativized-interpolation.tex
+@@ -4 +4 @@
+-\summary{Projective Beth definability and a guard-vocabulary-sensitive interpolation theorem for the ordered fragments.}
++\summary{Projective Beth definability fails for the fluted and forward fragments. For the guarded prefix and guarded forward fragments, Lyndon interpolation holds even when all quantifiers must be guarded by a fixed set of relation symbols.}
+@@ -31 +31 @@
+-\caption[The full/empty flag in projective Beth]{The implicit-definition argument, illustrated by a hypothetical three-element shared reduct (one shared binary edge). If two expansions of the same reduct gave opposite full/empty values to $P$, their private interpretations could be combined, contradicting $\varphi\models\psi$. Shading denotes membership in $P$; the arrow denotes a shared relational fact. This is a schematic reduct, not a pair of existing countermodels.}\label{fig:thematic:bethflag}
++\caption[The full/empty flag in projective Beth]{The implicit-definition argument, illustrated by a hypothetical three-element shared reduct (one shared binary edge). If two expansions of the same reduct gave opposite full/empty values to $P$, their private interpretations could be combined, contradicting $\varphi\models\psi$. Shading denotes membership in $P$; the arrow denotes a shared relational fact.}\label{fig:thematic:bethflag}
+@@ -35 +35 @@
+-Both the fluted fragment $L_{\rm suf}$ and the forward fragment $L_{\rm inf}$ fail projective Beth definability, already for an implicit definition of a unary predicate by a single sentence. The same holds over finite structures.
++Both the fluted fragment $\bkmcLsuffix$ and the forward fragment $\bkmcLinfix$ fail projective Beth definability, already for an implicit definition of a unary predicate by a single sentence. The same holds over finite structures.
+@@ -50 +50 @@
+-The reduction is general: for Boolean-closed sentence logics admitting full/empty unary flags and existential closure of unary definitions, projective Beth implies sentence Craig interpolation. Conversely, ordinary Craig interpolation implies projective Beth under the usual renaming and free-variable conditions, by the familiar two-copy argument. This is a sentence-interpolation reduction, not a proof of failure of ordinary Beth for the forward fragment. Ding's revised 2026 preprint \cite{cont:DingBeth} also establishes failure of ordinary and weak Beth for the fluted fragment. The argument above is self-contained relative to the published Craig counterexample; no priority claim is made.
++The reduction is general: for Boolean-closed sentence logics admitting full/empty unary flags and existential closure of unary definitions, projective Beth implies sentence Craig interpolation. Conversely, ordinary Craig interpolation implies projective Beth under the usual renaming and free-variable conditions, by the familiar two-copy argument. This is a sentence-interpolation reduction, not a proof of failure of ordinary Beth for the forward fragment. Ding's revised 2026 preprint \cite{new:Ding26} also establishes failure of ordinary and weak Beth for the fluted fragment. The argument above is self-contained relative to the published Craig counterexample; no priority claim is made.
+@@ -56 +56 @@
+-For $G\in\{G_{\rm pre},G_{\rm inf}\}$ and a fixed set $\mathcal U$ of relation symbols (of specified positive arities), let $G[\mathcal U]_{\rm guard}$ be the sublanguage in which every nonvacuous quantifier block has an atomic guard with symbol in $\mathcal U$. Ordinary atomic occurrences need not belong to $\mathcal U$. No unguarded singleton quantifiers are allowed in this sublanguage. Guard signs are counted in negation normal form as in \ref{ch:guardlyndon}.
++For $G\in\{\bkmcGprefix,\bkmcGinfix\}$ and a fixed set $\mathcal U$ of relation symbols (of specified positive arities), let $G[\mathcal U]_{\rm guard}$ be the sublanguage in which every nonvacuous quantifier block has an atomic guard with symbol in $\mathcal U$. Ordinary atomic occurrences need not belong to $\mathcal U$. No unguarded singleton quantifiers are allowed in this sublanguage. Guard signs are counted in negation normal form as in \ref{ch:guardlyndon}.
+@@ -59 +59 @@
+-Let $G$ be guarded prefix logic $G_{\rm pre}$ or guarded forward logic $G_{\rm inf}$, let $\mathcal U$ be a set of relation symbols, and let $G[\mathcal U]_{\rm guard}$ be the sublanguage in which every quantifier block is guarded by an atom whose symbol is in $\mathcal U$. Let $\varphi,\psi$ be sentences of $G[\mathcal U]_{\rm guard}$ with $\varphi\models\psi$. There is an interpolant in $G[\mathcal U]_{\rm guard}$ obeying both Lyndon sign restrictions. The interpolant may be computed effectively; the result also holds for finite entailment.
++Let $G$ be the guarded prefix fragment $\bkmcGprefix$ or the guarded forward fragment $\bkmcGinfix$, let $\mathcal U$ be a set of relation symbols, and let $G[\mathcal U]_{\rm guard}$ be the sublanguage in which every quantifier block is guarded by an atom whose symbol is in $\mathcal U$. Let $\varphi,\psi$ be sentences of $G[\mathcal U]_{\rm guard}$ with $\varphi\models\psi$. There is an interpolant in $G[\mathcal U]_{\rm guard}$ obeying both Lyndon sign restrictions. The interpolant may be computed effectively; the result also holds for finite entailment.
+@@ -62 +62 @@
+-Use $\beta=\neg\psi$, $A^+,A^-,B^+,B^-$ and $P,N$ as in \ref{ch:guardlyndon}. Let $S$ now be the signed language with atomic signs from $P,N$, existential guards from $P\cap\mathcal U$, universal guards from $N\cap\mathcal U$, and no unguarded quantifiers. Suppose there is no interpolant. The compactness argument of Theorem~\ref{res:guardlyndon}, applied to this $S$, gives countably saturated models $A\models\varphi$, $B\models\beta$ with inclusion of their $S$-theories at the empty tuples. On corresponding tuples use inclusion on all permitted affixes as before. The first two parts of Lemma~\ref{res:signedmatch} apply without change for guards in $P\cap\mathcal U$ and $N\cap\mathcal U$: their witnessing existential conjunction and obstructing universal disjunction belong to the restricted $S$. No matching of arbitrary singletons is needed or assumed.
++Use $\beta=\neg\psi$, $A^+,A^-,B^+,B^-$ and $P,N$ as in Chapter~\ref{ch:guardlyndon}. Let $S$ now be the signed language with atomic signs from $P,N$, existential guards from $P\cap\mathcal U$, universal guards from $N\cap\mathcal U$, and no unguarded quantifiers. Suppose there is no interpolant. The compactness argument of Theorem~\ref{res:guardlyndon}, applied to this $S$, gives countably saturated models $A\models\varphi$, $B\models\beta$ with inclusion of their $S$-theories at the empty tuples. On corresponding tuples use inclusion on all permitted affixes as before. The first two parts of Lemma~\ref{res:signedmatch} apply without change for guards in $P\cap\mathcal U$ and $N\cap\mathcal U$: their witnessing existential conjunction and obstructing universal disjunction belong to the restricted $S$. No matching of arbitrary singletons is needed or assumed.
+@@ -64 +64 @@
+-Here are the changes and the coherence details of the bag construction. Start with the paired empty record. Each record is a permitted affix of a bag, with one or both coherent source images; whenever both exist they satisfy $S$-theory inclusion. An $A$-only record must have no extension, including the zero-length extension, in a relation from $P\cap\mathcal U$; a $B$-only record has the dual condition for $N\cap\mathcal U$. Unlike \ref{ch:guardlyndon}, a singleton need not be paired. In the prefix case there is no reason even to record a singleton at a noninitial position unless it is an affix of some bag. In the forward case every singleton in a bag is an affix and is recorded, possibly with only one image.
++Here are the changes and the coherence details of the bag construction. Start with the paired empty record. Each record is a permitted affix of a bag, with one or both coherent source images; whenever both exist they satisfy $S$-theory inclusion. An $A$-only record must have no extension, including the zero-length extension, in a relation from $P\cap\mathcal U$; a $B$-only record has the dual condition for $N\cap\mathcal U$. Unlike Chapter~\ref{ch:guardlyndon}, a singleton need not be paired. In the prefix case there is no reason even to record a singleton at a noninitial position unless it is an affix of some bag. In the forward case every singleton in a bag is an affix and is recorded, possibly with only one image.
+--- a/math-slop/_src/15-determined-representations-over-finite-structures.tex
++++ b/math-slop/_src/15-determined-representations-over-finite-structures.tex
+@@ -4 +4 @@
+-\summary{We use a variant of interleaved reachability games to construct an equivalent SCL sentence whose evaluation games are determined. The source framework is static computation logic~\cite{sup:scl}.}
++\summary{On finite structures, every sentence of static computation logic (SCL)~\cite{sup:scl} is equivalent to one whose evaluation games are determined. The construction interleaves reachability games.}
+@@ -9 +9 @@
+-For every SCL sentence \ensuremath{\varphi} over a finite relational vocabulary there exists an SCL sentence \ensuremath{\theta}, equivalent to \ensuremath{\varphi} with respect to Verifier-winning truth on all finite non-empty structures, such that one of Verifier and Falsifier has a winning strategy in the evaluation game for \ensuremath{\theta} on every finite non-empty structure.
++For every sentence \ensuremath{\varphi} of static computation logic (SCL) over a finite relational vocabulary there exists an SCL sentence \ensuremath{\theta}, equivalent to \ensuremath{\varphi} on all finite non-empty structures when a sentence counts as true if Verifier has a winning strategy in its evaluation game, such that one of Verifier and Falsifier has a winning strategy in the evaluation game for \ensuremath{\theta} on every finite non-empty structure.
+--- a/math-slop/_src/16-existentially-looping-two-variable-static-computation-logic.tex
++++ b/math-slop/_src/16-existentially-looping-two-variable-static-computation-logic.tex
+@@ -4 +4 @@
+-\summary{Rank-minimizing representatives give an exponential finite-model property and a tight complexity classification.}
++\summary{Satisfiability for the existentially looping two-variable fragment of static computation logic is \textsc{NExpTime}-complete. Choosing rank-minimizing representatives gives models of exponential size.}
+@@ -8 +8 @@
+-We use the static evaluation-game semantics of \cite{sup:scl} and the definition of existentially looping SCL$^2$ from \cite[p.~105]{int:Jaakkola26}. Sentences are in strong negation normal form, so only ordinary FO atoms are negated; all claims are positive. The syntactic restriction, imposed on the input already in this normal form, is that no universal quantifier lies on a path from a binding label to a claim referring to it. We do not assume that an arbitrary normalization preserves the restriction. A free claim, if allowed, is a draw and can be treated as a nonwinning terminal for Verifier.
++We use the static evaluation-game semantics of static computation logic (SCL)~\cite{sup:scl} and the definition of existentially looping SCL$^2$ from \cite[p.~105]{int:Jaakkola26}. Sentences are in strong negation normal form, so only ordinary FO atoms are negated; all claims are positive. The syntactic restriction, imposed on the input already in this normal form, is that no universal quantifier lies on a path from a binding label to a claim referring to it. We do not assume that an arbitrary normalization preserves the restriction. A free claim, if allowed, is a draw and can be treated as a nonwinning terminal for Verifier.
+@@ -10,2 +10,2 @@
+-\begin{theorem}[Satisfiability is \textsc{NExpTime}-complete]\label{loop:thm:main}
+-Satisfiability and finite satisfiability of existentially looping $\bksupSCL^2$ are \textsc{NExpTime}-complete under polynomial-time many-one reductions. Moreover, there exists a polynomial $p$ such that every satisfiable sentence $\varphi$ of the fragment has a model of cardinality at most $2^{p(|\varphi|)}$.
++\begin{theorem}[Satisfiability of existentially looping $\mathrm{SCL}^2$ is \textsc{NExpTime}-complete]\label{loop:thm:main}
++Satisfiability and finite satisfiability of existentially looping $\bksupSCL^2$, the two-variable fragment of static computation logic in which no universal quantifier lies on a path from a binding label to a claim referring to it, are \textsc{NExpTime}-complete under polynomial-time many-one reductions. Moreover, there exists a polynomial $p$ such that every satisfiable sentence $\varphi$ of the fragment has a model of cardinality at most $2^{p(|\varphi|)}$.
+@@ -18 +18 @@
+-Fix a sentence $\varphi$ satisfied in a (possibly infinite) model $\mathfrak A$. Its finite control graph consists of subformula occurrences, including the claim-to-label edges. Universal-quantifier occurrences belong to no directed cycle. Indeed a cycle through such an occurrence would have to leave its syntactic subtree by a claim edge to a strict ancestor; the binding label of that claim would then have the universal occurrence on its path to the claim, contrary to the restriction. Use two registers for the current values of variables $x,y$. A position is a control state and a pair $(a,b)\in A^2$. Negated FO literals are treated as terminals. Giving arbitrary initial values to both registers has no effect on a closed sentence.
++Fix a sentence $\varphi$ satisfied in a (possibly infinite) model $\mathfrak A$. Its finite control graph consists of subformula occurrences and their successor edges, including the claim-to-label edges. Universal-quantifier occurrences belong to no directed cycle. Indeed a cycle through such an occurrence would have to leave its syntactic subtree by a claim edge to a strict ancestor; the binding label of that claim would then have the universal occurrence on its path to the claim, contrary to the restriction. Use two registers for the current values of variables $x,y$. A position is a control state and a pair $(a,b)\in A^2$. FO literals, positive or negated, are treated as terminals. Giving arbitrary initial values to both registers has no effect on a closed sentence.
+@@ -20 +20 @@
+-For each state $v$ write $W_v(a,b)$ for the assertion that Verifier wins from that position. This winning set is the reachability attractor of true terminal literals. Nonwinning positions admit an opponent survival strategy, even on infinite arenas: the complement of the least attractor is closed under all Verifier moves and has at least one successor at each opponent move. At an existential or universal quantifier over $x$, winning status depends only on the value of $y$, and vice versa.
++For each state $v$ write $W_v(a,b)$ for the assertion that Verifier wins from that position. This winning set is the reachability attractor of true terminal literals. Nonwinning positions admit an opponent survival strategy, even on infinite arenas: the complement of the least attractor is closed under all Verifier moves and contains a successor of each of its opponent positions. At an existential or universal quantifier over $x$, winning status depends only on the value of $y$, and vice versa.
+@@ -22 +22 @@
+-Give each element $a$ a \emph{extended $1$-type} consisting of its relevant diagonal and unary atomic facts and all these unary winning-status bits (one bit per quantifier occurrence, for the register that is not overwritten). We call this an extended $1$-type rather than an atomic $1$-type, since it includes semantic information about the evaluation game. An extended $2$-type (called a pair type below) records all relevant binary atomic facts in both orientations, equality, and the two extended $1$-types. For arbitrary relational arity we need only atoms whose arguments are $x,y$ and which occur in the sentence, together with variable-swaps and identifications; thus at most polynomially many atomic patterns suffice. Set any nullary facts globally from $A$. By construction the numbers of extended $1$-types and ordered atomic patterns are at most singly exponential.
++Give each element $a$ an \emph{extended $1$-type} consisting of its relevant diagonal and unary atomic facts and all these unary winning-status bits (one bit per quantifier occurrence, for the register that is not overwritten). We call this an extended $1$-type rather than an atomic $1$-type, since it includes semantic information about the evaluation game. An extended $2$-type (called a pair type below) records all relevant binary atomic facts in both orientations, equality, and the two extended $1$-types. For arbitrary relational arity we need only atoms whose arguments are $x,y$ and which occur in the sentence, together with variable-swaps and identifications; thus at most polynomially many atomic patterns suffice. Set any nullary facts globally from $\mathfrak A$. By construction the numbers of extended $1$-types and ordered atomic patterns are at most singly exponential.
+@@ -38 +38 @@
+-An element is called a \emph{king} if it is the unique realization of its extended $1$-type in $\mathfrak A$. Let $K$ denote the set of kings. We keep all kings. Recording the pair types of every element with respect to all kings could yield doubly exponentially many different records. Instead, we select elements that minimize ranks for specified sets of quantifier occurrences, imposing a pair-type requirement involving at most one king.
++An element is called a \emph{king} if it is the unique realization of its extended $1$-type in $\mathfrak A$. Let $K$ denote the set of kings, and call an extended $1$-type \emph{royal} if a king realizes it. We keep all kings. Recording the pair types of every element with respect to all kings could yield doubly exponentially many different records. Instead, we select elements that minimize ranks for specified sets of quantifier occurrences, imposing a pair-type requirement involving at most one king.
+@@ -44 +44 @@
+-for elements $a$ of extended $1$-type $\pi$. Select one element minimizing $\rho_{C,S}$ among elements of extended $1$-type $\pi$. In addition, for each king $k$ and each pair type $t$ realized by $(k,b)$ with $b$ of extended $1$-type $\pi$, select an element minimizing $\rho_{C,S}$ among those $a$ of extended $1$-type $\pi$ such that $\operatorname{tp}_{\mathfrak A}(k,a)=t$. Here $\operatorname{tp}_{\mathfrak A}$ denotes the ordered pair type defined above. All these minima exist because they are minima of non-empty sets of natural numbers. Also select an arbitrary element of each realized nonroyal extended $1$-type, whether or not the formula contains existential quantifiers. Let $D\subseteq A$ be the set of selected nonkings together with $K$. There are singly exponentially many extended $1$-types, kings and pair types, at most $n$ components and at most $2^n$ subsets per component. Consequently,
++for elements $a$ of extended $1$-type $\pi$. Select one element minimizing $\rho_{C,S}$ among elements of extended $1$-type $\pi$. In addition, for each king $k$ and each pair type $t$ realized by $(k,b)$ with $b$ of extended $1$-type $\pi$, select an element minimizing $\rho_{C,S}$ among those $a$ of extended $1$-type $\pi$ such that $\operatorname{tp}_{\mathfrak A}(k,a)=t$. Here $\operatorname{tp}_{\mathfrak A}$ denotes the ordered pair type defined above. All these minima exist because they are minima of non-empty sets of natural numbers. Also select an arbitrary element of each realized nonroyal extended $1$-type, whether or not the formula contains existential quantifiers. Let $D\subseteq A$ be the set of selected nonkings together with $K$. There are singly exponentially many extended $1$-types, kings and pair types, at most $n=|\varphi|$ components and at most $2^n$ subsets per component. Consequently,
+--- a/math-slop/_src/17-the-first-separating-ordinal-for-scl.tex
++++ b/math-slop/_src/17-the-first-separating-ordinal-for-scl.tex
+@@ -4,5 +4,5 @@
+-\summary{An exact characterization in terms of parameter-free existential second-order reflection over the constructible hierarchy.}
+-
+-\ref{ch:race} and \ref{ch:loop} use reachability ranks to control finite games and restricted loops. We now consider ranks without a finite bound and ask when an ordinal restriction can itself be expressed by unbounded SCL.
+-
+-\workedexample{A position of rank $\omega$}{Consider an arena with accepting terminal $v_0$ and vertices $v_i$ for positive integers $i$, each with a single edge to $v_{i-1}$. A further Falsifier vertex $u$ can choose any $v_i$. Every play from $u$ is finite, but its lengths are unbounded in the natural numbers. The minimum winning rank of $u$ is $\sup_{i<\omega}(i+1)=\omega$. Thus the same position is winning in the unbounded game and fails the strict rank cut at $\omega$. Figure~\ref{fig:reader:limit-rank} shows the construction. The ordinal problem asks when all such bounded truth tests cease to be expressible in SCL itself.}
++\summary{The least countable ordinal $\alpha$ for which static computation logic (SCL) with Verifier's winning rank bounded by $\alpha$ is not expressible in unbounded SCL is the least lightface $\Sigma^1_1$-reflecting ordinal, defined by parameter-free existential second-order reflection over the constructible hierarchy.}
++
++Reachability ranks also control the finite games of \ref{ch:race} and the restricted loops of \ref{ch:loop}. Here we consider ranks without a finite bound and ask when an ordinal restriction can itself be expressed by unbounded SCL.
++
++\workedexample{A position of rank $\omega$}{Consider an arena with accepting terminal $v_0$ and vertices $v_i$ for positive integers $i$, each with a single edge to $v_{i-1}$. A further Falsifier vertex $u$ can choose any $v_i$. Every play from $u$ is finite, but play lengths are unbounded in the natural numbers. The minimum winning rank of $u$ is $\sup_{i<\omega}(i+1)=\omega$. Thus the same position is winning in the unbounded game and fails the strict rank cut at $\omega$. Figure~\ref{fig:reader:limit-rank} shows the construction. The question studied here asks for the least ordinal at which such bounded truth tests cease to be expressible in SCL itself.}
+@@ -24 +24 @@
+-The ordinal-bounded variant of static computation logic (SCL) restricts the height of Verifier's winning strategies. Jaakkola asks for the least countable ordinal at which this variant ceases to be expressively contained in unbounded SCL~\cite[Chapter~5, Question~5, p.~149]{int:Jaakkola26}. We give a characterization of this ordinal in terms of parameter-free reflection. The characterization uses parameter-free reflection, not reflection with arbitrary set-theoretic parameters.
++The ordinal-bounded variant of static computation logic (SCL) restricts the height of Verifier's winning strategies. Jaakkola asks for the least countable ordinal at which this variant ceases to be expressively contained in unbounded SCL~\cite[Chapter~5, Question~5, p.~149]{int:Jaakkola26}. We characterize this ordinal in terms of parameter-free reflection, not reflection with arbitrary set-theoretic parameters.
+@@ -32 +32 @@
+-Here $\models_\infty$ denotes the ordinary Verifier-winning semantics of SCL and the rank is taken over all moves in the unbounded evaluation game. The clock of BndSCL in~\cite[Definition~4.29]{int:Jaakkola26} counts claim-to-label jumps rather than individual moves. For each fixed formula $\varphi$, there is a finite bound $c_\varphi$ on the number of moves in a segment without such a jump, since each other move proceeds down the finite syntax tree (or terminates). Hence a uniform finite bound $n$ on jumps gives a uniform finite bound $c_\varphi(n+1)+n$ on moves, and a uniform finite bound on moves bounds the jumps. Consequently the two definitions of BndSCL agree at $\omega$. At arbitrary ordinals we use the rank definition from the slides, not an unspecified extension of the finite clock rules. Write $\alpha\mathrm{SCL}\leq\mathrm{SCL}$ if each formula with this bounded semantics has an equivalent formula with unbounded Verifier-winning semantics, over the same vocabulary and all structures and assignments. All second-order quantifiers below have full semantics. Work in ordinary set theory with choice.
++Here $\mathcal G_\infty(\mathfrak A,s,\varphi)$ is the unbounded evaluation game of the ordinary Verifier-winning semantics of SCL, and the rank is taken over all its moves. The clock of the bounded variant BndSCL in~\cite[Definition~4.29]{int:Jaakkola26} counts claim-to-label jumps rather than individual moves. For each fixed formula $\varphi$, there is a finite bound $c_\varphi$ on the number of moves in a segment without such a jump, since each other move proceeds down the finite syntax tree (or terminates). Hence a uniform finite bound $n$ on jumps gives a uniform finite bound $c_\varphi(n+1)+n$ on moves, and a uniform finite bound on moves bounds the jumps. Consequently the two definitions of BndSCL agree at $\omega$. At arbitrary ordinals we use the rank definition from the slides, not an unspecified extension of the finite clock rules. Write $\alpha\mathrm{SCL}\leq\mathrm{SCL}$ if each formula with this bounded semantics has an equivalent formula with unbounded Verifier-winning semantics, over the same vocabulary and all structures and assignments. All second-order quantifiers below have full semantics. Work in ordinary set theory with choice.
+@@ -46 +46 @@
+-For an ordinal $\alpha$ let $\alpha\mathrm{SCL}$ be static computation logic in which Verifier's winning rank must be below $\alpha$, and let $\sigma_{\mathrm{lf}}$ be the least lightface $\Sigma^1_1$-reflecting ordinal (the least limit $\lambda>\omega$ such that every parameter-free existential second-order sentence true in $L_\lambda$ is true in some $L_\beta$, $\beta<\lambda$). The least countable ordinal $\alpha$ such that $\alpha\mathrm{SCL}\not\leq\mathrm{SCL}$ exists and is exactly $\sigma_{\mathrm{lf}}$. In particular,
++For an ordinal $\alpha$ let $\alpha\mathrm{SCL}$ be static computation logic in which Verifier's winning rank must be below $\alpha$, and let $\sigma_{\mathrm{lf}}$ be the least lightface $\Sigma^1_1$-reflecting ordinal (the least limit $\lambda>\omega$ such that every parameter-free existential second-order sentence true in $L_\lambda$ is true in some $L_\beta$, $\beta<\lambda$). Write $\alpha\mathrm{SCL}\leq\mathrm{SCL}$ if every $\alpha\mathrm{SCL}$ formula is equivalent to an SCL formula. The least countable ordinal $\alpha$ such that $\alpha\mathrm{SCL}\not\leq\mathrm{SCL}$ exists and is exactly $\sigma_{\mathrm{lf}}$. In particular,
+@@ -267 +267 @@
+-\caption[Recognizing a cut by testing initial segments]{The contradiction in Lemma~\ref{ord:reflectlower}: if a second-order sentence first held at $\delta$, the SCL test constructed in the proof would pass on every segment of an order shorter than $\delta$. An order of type $\delta$ or greater has a segment of type $\delta$ on which the test fails. The figure is schematic: horizontal position represents ordinal length, not a numerical scale.}\label{fig:reader:reflection-cut}
++\caption[Recognizing a cut by testing initial segments]{The contradiction in Lemma~\ref{ord:reflectlower}: if a second-order sentence first held at $\delta$, the SCL test constructed in the proof would pass on every segment of an order shorter than $\delta$. An order of type $\delta$ or greater has a segment of type $\delta$ on which the test fails. Horizontal position indicates ordinal length and is not to scale.}\label{fig:reader:reflection-cut}
+@@ -275 +275 @@
+-The argument uses the published SCL--$\mathrm{LFP}_1$ equivalence and the constructibility coding lemma as external inputs. The argument avoids changing the terminal set of the game whose rank is being measured. The separate comparison arena ensures exact ordinal comparisons; the finite overhead of an actual SCL sentence matters only at infinite limit thresholds. Both polarities of interpreted tests are supplied explicitly. No use is made of classical negation of an arbitrary SCL formula.
++The argument uses the published SCL--$\mathrm{LFP}_1$ equivalence and the constructibility coding theorem as external inputs. The argument avoids changing the terminal set of the game whose rank is being measured. The separate comparison arena ensures exact ordinal comparisons; the finite overhead of an actual SCL sentence enters only at infinite limit thresholds, where it is absorbed. Both polarities of interpreted tests are supplied explicitly. No use is made of classical negation of an arbitrary SCL formula.
+--- a/math-slop/_src/18-complexity-of-counterfactual-explanations-and-differences.tex
++++ b/math-slop/_src/18-complexity-of-counterfactual-explanations-and-differences.tex
+@@ -4,3 +4,3 @@
+-\summary{We study both explanation problems using propositional input and output formulas and distinguish the syntax of outputs and the representation of the size budget.}
+-
+-\workedexample{A shortest implicant}{For $F=q\lor r$, the literal $q$ implies $F$ regardless of $r$. Its length is one. Lemma~\ref{exp:lem:marker} transfers this cost to the explanation problem.}
++\summary{Two counterfactual explanation problems for propositional formulas are $\Sigma_2^p$-complete, except for arbitrary inputs with CNF outputs and a size budget written in binary, where they are \textsc{NExpTime}-complete.}
++
++\workedexample{A shortest implicant}{For $F=q\lor r$, the literal $q$ implies $F$ regardless of $r$. Its length is one. Lemma~\ref{exp:lem:marker} transfers this cost to both explanation problems.}
+@@ -13 +13 @@
+-\begin{theorem}[Complexity classification]\label{exp:thm:main}
++\begin{theorem}[Complexity of counterfactual explanations]\label{exp:thm:main}
+@@ -15,2 +15,3 @@
+-difference problem have the following complexities under polynomial-time
+-many-one reductions, where $k$ is the size budget. Each table entry applies to both problems.
++difference problem of Geibinger, Jaakkola, Kuusisto, Liu and Vilander~\cite{exp:jelia},
++in their versions with a size budget $k$, have the following complexities under polynomial-time
++many-one reductions. Each table entry applies to both problems.
+@@ -33 +34 @@
+-Let \(s=\bigwedge S\), \(A=\varphi\land\neg\psi\), and \(B=\neg\varphi\land\psi\).
++For an input consisting of a finite set \(S\) of formulas and two formulas \(\varphi,\psi\), let \(s=\bigwedge S\), \(A=\varphi\land\neg\psi\), and \(B=\neg\varphi\land\psi\).
+@@ -88 +89 @@
+-\caption[A one-literal implicant]{A minimal implicant of $p\lor q$. The outlined subcube is described by the single literal $p$ and lies entirely inside the satisfying assignments. The implicant optimization in this note measures the cost of such a description, not the number of assignments it covers.}\label{fig:reader:implicant}
++\caption[A one-literal implicant]{A shortest implicant of $p\lor q$. The outlined subcube is described by the single literal $p$ and lies entirely inside the satisfying assignments. The cost of an implicant is the length of this description, not the number of assignments it covers.}\label{fig:reader:implicant}
+@@ -118,2 +119,2 @@
+-from a foil model and simplify the entire triple. This preserves the
+-entailments and the foil model whenever \(s\) is satisfiable.
++from a model of \(E'\) and simplify the entire triple. This preserves the
++entailments and that model whenever \(s\) is satisfiable.
+@@ -184 +185 @@
+-occupied part and a fixed invalid code, say \((0^m,1^m)\), in each other part.
++occupied part and a fixed invalid code (the \emph{sentinel}), say \((0^m,1^m)\), in each other part.
+@@ -245 +246 @@
+-The function \(G\) just built is false when all six address blocks contain
++The function \(G\) just built is false when all six blocks contain
+@@ -274 +275 @@
+-Goldsmith, Hagen and Mundhenk assert after Theorem~14 that minimum DNF literal size for arbitrary formula input is in deterministic \(\bkexpEXP\) \cite{exp:goldsmith}, without giving an algorithm in that passage. Together with Proposition~\ref{exp:prop:dnf} this would imply \(\bkexpEXP=\bkexpNEXP\). Our upper bound instead guesses the DNF nondeterministically. The polynomial-budget classification is independent of this issue.
++Goldsmith, Hagen and Mundhenk assert after Theorem~14 that minimum DNF literal size for arbitrary formula input is in deterministic \(\bkexpEXP\) \cite{exp:goldsmith}, without giving an algorithm in that passage. Together with Proposition~\ref{exp:prop:dnf} this would imply \textsc{ExpTime}${}={}$\textsc{NExpTime}. Our upper bound instead guesses the DNF nondeterministically. The polynomial-budget classification is independent of this issue.
+--- a/math-slop/_src/19-graph-description-complexity.tex
++++ b/math-slop/_src/19-graph-description-complexity.tex
+@@ -4 +4 @@
+-\summary{The graph-description problem arises in the context of~\cite{graph:entropy}. The near-optimal formula-size bound for all graphs follows from encoding the classical Lupanov rectangle decomposition in first-order syntax~\cite{audit:Lupanov56}. Its counting converse motivates the problem of deterministic hard graphs.}
++\summary{How long must a first-order sentence be to define a given graph up to isomorphism, in the sense of~\cite{graph:entropy}? Encoding Lupanov's rectangle decomposition~\cite{audit:Lupanov56} gives $O(n^2/\log n)$ for every $n$-vertex graph, and almost all graphs need that much. Constructing such graphs explicitly would give strong Boolean circuit lower bounds.}
+@@ -26 +26 @@
+-\caption[Rectangle compression of adjacency]{A symmetric adjacency matrix of a six-vertex graph. In the first two rows, columns 3 and 6 have the same nonzero pattern. The rectangle $\{1,2\}\times\{3,6\}$ is encoded by two short disjunctions of vertex names. The sets need not be consecutive intervals.}\label{fig:reader:rectangles}
++\caption[Rectangle compression of adjacency]{A symmetric adjacency matrix of a six-vertex graph. In the first two rows, columns 3 and 6 have the same nonzero pattern. The rectangle $\{1,2\}\times\{3,6\}$ is encoded by two short disjunctions of vertex names. Here $Y_{B,S}$ is the set of columns that, within the rows in $B$, are nonzero exactly in the rows in $S$. The sets need not be consecutive intervals.}\label{fig:reader:rectangles}
+@@ -31 +31 @@
+-Every simple $n$-vertex graph $G$, $n\ge2$, has a first-order sentence defining $G$ up to isomorphism of size $O(n^2/\log n)$. For almost all labeled $n$-vertex graphs the minimum size is $\Theta(n^2/\log n)$. The result also holds for uniform unlabeled graphs. Here atoms, connectives and quantifiers have unit cost; variable indices are not charged by their bit length.
++Every simple $n$-vertex graph $G$, $n\ge2$, has a first-order sentence of size $O(n^2/\log n)$ defining $G$ up to isomorphism. For almost all labeled $n$-vertex graphs the minimum size is $\Theta(n^2/\log n)$. The result also holds for almost all unlabeled graphs. Here atoms, connectives and quantifiers have unit cost; variable indices are not charged by their bit length.
+@@ -45 +45 @@
+-The rectangle argument in the preceding section settles the almost-all bound, but not a polynomial-time deterministic construction. The following elementary reduction quantifies the obstacle.
++The arguments in the preceding section settle the almost-all bound, but give no polynomial-time deterministic construction. The following elementary reduction quantifies the obstacle.
+@@ -48 +48 @@
+-Write $C_{\mathrm{FO}}(G)$ for the minimum size of a first-order sentence defining the graph $G$ up to isomorphism. Let $G$ have $n$ vertices whose adjacency function on binary vertex indices has a Boolean circuit of size $s$ with bounded fan-in. Then
++Write $C_{\mathrm{FO}}(G)$ for the minimum size of a first-order sentence defining the graph $G$ up to isomorphism. Let $G$ have $n$ vertices, and suppose that its adjacency function on binary vertex indices has a Boolean circuit of size $s$ with bounded fan-in. Then
+@@ -52 +52 @@
+-in the formula-size measure used in the graph-description problem. Consequently a deterministic polynomial-time construction (in $n$) of graphs with $C_{\mathrm{FO}}(G_n)=\Omega(n^2/\log n)$ would yield a language in $\mathrm E=\mathrm{DTIME}(2^{O(m)})$ with Boolean circuit complexity $\Omega(2^m/m)$ at all sufficiently large input lengths $m$.
++where formula size counts atoms, connectives and quantifiers at unit cost. Consequently a deterministic polynomial-time construction (in $n$) of graphs with $C_{\mathrm{FO}}(G_n)=\Omega(n^2/\log n)$ would yield a language in $\mathrm E=\mathrm{DTIME}(2^{O(m)})$ with Boolean circuit complexity $\Omega(2^m/m)$ at all sufficiently large input lengths $m$.
+@@ -59 +59 @@
+-Randomized construction, by contrast, follows immediately from the previous counting proof: output independent fair edge bits, and with probability $1-2^{-\Omega(n^2)}$ the output meets the lower bound for a sufficiently small fixed constant. This does not give a deterministic explicit family or efficient certification of a specific output. We do not claim the deterministic problem solved.
++A randomized construction, by contrast, follows immediately from the previous counting proof: output independent fair edge bits, and with probability $1-2^{-\Omega(n^2)}$ the output meets the lower bound for a sufficiently small fixed constant. This does not give a deterministic explicit family or efficient certification of a specific output. We do not claim the deterministic problem solved.
+--- a/math-slop/_src/20-description-complexity-of-weighted-unary-structures.tex
++++ b/math-slop/_src/20-description-complexity-of-weighted-unary-structures.tex
+@@ -4 +4 @@
+-\summary{The leading term depends on the second-largest unary type multiplicity. A pointwise estimate yields a uniform expectation bound for weighted random structures.}
++\summary{The shortest first-order sentence defining a unary structure among structures of the same size has size $3m$ up to lower-order terms, where $m$ is the second-largest number of elements sharing a complete unary type. This gives the expected description size of random structures with weighted types.}
+@@ -6 +6 @@
+-\workedexample{Counts, not the order of the elements}{On a fixed seven-element domain with one unary predicate $P$, suppose $|P|=2$ and $|\neg P|=5$. The isomorphism class is determined by the two multiplicities, and in a comparison class of domain size seven one needs only specify the smaller one. With more predicates, the most frequent complete unary type can likewise be omitted when the other counts and the total size are fixed. The second-largest multiplicity controls the leading term of the bound below.}
++\workedexample{Counts, not the order of the elements}{On a fixed seven-element domain with one unary predicate $P$, suppose $|P|=2$ and $|\neg P|=5$. The isomorphism class is determined by the two multiplicities, and in a comparison class of domain size seven one need only specify the smaller one. With more predicates, the most frequent complete unary type can likewise be omitted when the other counts and the total size are fixed. The second-largest multiplicity controls the leading term of the bound below.}
+@@ -8 +8 @@
+-Fix a vocabulary $\tau=\{P_1,\ldots,P_k\}$ with $k\ge1$ and $t=2^k$ complete unary types. Write $C(\bkunaM)$ for the minimum size of a first-order sentence defining $\bkunaM$ up to isomorphism among all $\tau$-structures on $n=|\bkunaM|$ elements. We use the size measure of~\cite[Section~2]{una:JKV}: formulas are in negation normal form, and $\operatorname{size}(\varphi)$ counts literals, conjunctions, disjunctions and quantifiers. A $\tau$-type $\pi\subseteq\tau$ is realized at $a$ if $a\in P^{\mathfrak M}$ precisely when $P\in\pi$; we write $|\pi|_{\mathfrak M}$ for its multiplicity.
++Fix a vocabulary $\tau=\{P_1,\ldots,P_k\}$ with $k\ge1$ and $t=2^k$ complete unary types. Write $C(\bkunaM)$ for the minimum size of a first-order sentence defining $\bkunaM$ up to isomorphism among all $\tau$-structures on $n=|\bkunaM|$ elements. We use the size measure of~\cite[Section~2]{una:JKV}: formulas are in negation normal form, and $\operatorname{size}(\varphi)$ counts literals, conjunctions, disjunctions and quantifiers. A complete unary type $\pi\subseteq\tau$ is realized at $a$ if $a\in P^{\mathfrak M}$ precisely when $P\in\pi$; we write $|\pi|_{\mathfrak M}$ for its multiplicity.
+@@ -10 +10 @@
+-\begin{theorem}[Weighted type law]\label{una:thm:weighted}
++\begin{theorem}[Expected description complexity of random unary structures]\label{una:thm:weighted}
+@@ -14 +14 @@
+-  \ \le\ K_\tau\bigl(1+\sqrt{nq_{(2)}}\bigr).
++  \ \le\ K_\tau\bigl(1+\sqrt{nq_{(2)}}\bigr),
+@@ -16 +16 @@
+-The constant is uniform in $n$ and $q$. In particular, $\bkunaE C(\bkunaM_n)\sim 3nq_{(2)}$ whenever $nq_{(2)}\to\infty$, also for a sequence of laws $q=q_n$.
++where the constant $K_\tau$ depends only on $\tau$, not on $n$ or $q$. In particular, $\bkunaE C(\bkunaM_n)\sim 3nq_{(2)}$ whenever $nq_{(2)}\to\infty$, also for a sequence of laws $q=q_n$.
+@@ -29 +29 @@
+-\begin{theorem}[Type multiplicities]\label{una:thm:det}
++\begin{theorem}[The second-largest type multiplicity determines description complexity]\label{una:thm:det}
+@@ -32 +32 @@
+-   3m-3\ \le\ C(\bkunaM)\ \le\ 3m+K'_\tau\sqrt{m+1}.
++   3m-3\ \le\ C(\bkunaM)\ \le\ 3m+K'_\tau\sqrt{m+1},
+@@ -33,0 +34 @@
++where the constant $K'_\tau$ depends only on $\tau$.
+--- a/math-slop/_src/21-description-complexity-beyond-graphs.tex
++++ b/math-slop/_src/21-description-complexity-beyond-graphs.tex
+@@ -4 +4 @@
+-\summary{The logarithmic gap in the arbitrary fixed-vocabulary description bound is closed at every maximum arity at least two.}
++\summary{For every relational vocabulary of maximum arity $r\ge2$, the shortest first-order sentence defining an $n$-element structure has size $\Theta(n^r/\log n)$ in the worst case and on average. This closes a logarithmic gap left in~\cite{graph:entropy}.}
+@@ -6 +6 @@
+-The preceding description results separate the special behavior of unary multiplicities from the table structure of graphs. We now prove the general block-decomposition theorem underlying the graph upper bound, by flattening a relation into a matrix.
++The graph upper bound of \ref{ch:graph} is a special case of a general block-decomposition theorem, proved here by flattening a relation into a matrix.
+@@ -26 +26 @@
+-\caption[Flattening a ternary relation]{For $D=\{0,1\}$, a ternary relation has eight entries. Each ordered pair $(x,y)$ indexes a row and $z$ indexes a column. The example relation contains $(0,0,1),(1,0,0),(1,1,1)$. Flattening is only an indexing device for the compression argument; it does not change the relational vocabulary.}\label{fig:reader:flatten}
++\caption[Flattening a ternary relation]{For $D=\{0,1\}$, a ternary relation has eight entries. Each ordered pair $(x,y)$ indexes a row and $z$ indexes a column. The example relation contains $(0,0,1),(1,0,0),(1,1,1)$. Flattening only indexes the entries; the vocabulary is unchanged.}\label{fig:reader:flatten}
+@@ -29 +29 @@
+-Remark~5.3 of~\cite{graph:entropy} leaves a logarithmic gap between a worst-case upper bound and a high-probability lower bound. \ref{ch:graph} treats graphs. Here we apply the same classical rectangle-decomposition technique~\cite{audit:Lupanov56} to arbitrary fixed finite relational vocabularies. In the source, FO description complexity is measured in negation normal form, with unit cost for each literal, binary connective and quantifier. In this note one may instead charge each variable and predicate occurrence as a unit symbol: with fixed arities the two measures agree up to constant factors after pushing negations to atoms. This does not change the asymptotic bounds below. In contrast to the fixed-cardinality comparison class in \ref{ch:una}, we construct sentences defining structures among all structures; this implies the same upper bound for the fixed-cardinality version, and the counting lower bound applies there as well.
++Remark~5.3 of~\cite{graph:entropy} leaves a logarithmic gap between a worst-case upper bound and a high-probability lower bound. \ref{ch:graph} treats graphs. Here we apply the same classical rectangle-decomposition technique~\cite{audit:Lupanov56} to arbitrary fixed finite relational vocabularies. In~\cite{graph:entropy}, FO description complexity is measured in negation normal form, with unit cost for each literal, binary connective and quantifier. Here one may instead charge each variable and predicate occurrence as a unit symbol: with fixed arities the two measures agree up to constant factors after pushing negations to atoms. This does not change the asymptotic bounds below. In contrast to the fixed-cardinality comparison class in \ref{ch:una}, we construct sentences defining structures among all structures; this implies the same upper bound for the fixed-cardinality version, and the counting lower bound applies there as well.
+@@ -31 +31 @@
+-\begin{theorem}[Description complexity $\Theta(n^r/\log n)$]\label{new:polycomp}
++\begin{theorem}[Description complexity is $\Theta(n^r/\log n)$]\label{new:polycomp}
+--- a/math-slop/_src/22-minimum-equivalent-first-order-sentences.tex
++++ b/math-slop/_src/22-minimum-equivalent-first-order-sentences.tex
+@@ -4 +4 @@
+-\summary{A complexity transfer theorem for general explainability in several first-order fragments.}
++\summary{Deciding whether a sentence has an equivalent sentence of at most a given size: the complexity for first-order logic and several of its fragments, obtained by transferring the complexity of satisfiability.}
+@@ -10 +10 @@
+-The general explainability problem is introduced in~\cite{new:Explain25} (Definition~4 in the 2022 preprint). Here we study a sentence-based version for first-order fragments, with variable input vocabulary and the explicit size measure given below. This is a decision problem rather than the corresponding optimization problem, called general explanation in the source.
++The general explainability problem is introduced in~\cite{new:Explain25} (Definition~4 in the 2022 preprint). Here we study a sentence-based version for first-order fragments, with variable input vocabulary and the explicit size measure given below. This is a decision problem rather than the corresponding optimization problem, which~\cite{new:Explain25} calls general explanation.
+@@ -14 +14 @@
+-For a logic $L$ closed under sentence-level Boolean operations, let $\mathrm{MinEq}(L)$ take a sentence $\varphi\in L$ and integer $k$ (binary or unary), and ask whether an equivalent $L$-sentence of size at most $k$ exists using the vocabulary of $\varphi$. Count each atom, connective and quantifier occurrence towards size, so each mentioned predicate costs at least one node. Explicit arities and variable names are used in the encoding. The size of an atom's argument list may also be counted; the conclusions below remain the same. We require decidable syntax and the usual invariance under renaming variables. We assume the logics admit conjunction, negation, and $\exists x P(x)$ for fresh unary $P$, and can express a fixed-size contradiction in the vocabulary of that atom.
++For a logic $L$ closed under sentence-level Boolean operations, let $\mathrm{MinEq}(L)$ take a sentence $\varphi\in L$ and an integer $k$ (binary or unary), and ask whether an equivalent $L$-sentence of size at most $k$ exists using the vocabulary of $\varphi$. Count each atom, connective and quantifier occurrence toward size, so each mentioned predicate costs at least one node. Explicit arities and variable names are used in the encoding. The size of an atom's argument list may also be counted; the conclusions below remain the same. We require decidable syntax and the usual invariance under renaming variables. We assume the logics admit conjunction, negation, and $\exists x P(x)$ for fresh unary $P$, and can express a fixed-size contradiction in the vocabulary of that atom.
+@@ -30,3 +30,5 @@
+-\[
+-\begin{array}{c|c}
+-\text{Satisfiability of }L & \mathrm{MinEq}(L)\\ \hline
++\begin{center}
++\begin{tabular}{@{}ll@{}}
++\toprule
++\rowcolor{tablehead} \textbf{Satisfiability of \(L\) in} & \textbf{\(\mathrm{MinEq}(L)\) in}\\
++\midrule
+@@ -35 +37 @@
+-2\textsc{ExpTime} & 2\textsc{ExpTime}\\
++\(2\)\textsc{ExpTime} & \(2\)\textsc{ExpTime}\\
+@@ -37,4 +39,5 @@
+-\textsc{Tower} & \textsc{Tower}
+-\end{array}
+-\]
+-For full first-order logic, minimization is recursively enumerable.
++\textsc{Tower} & \textsc{Tower}\\
++\bottomrule
++\end{tabular}
++\end{center}
++For full first-order logic, minimization is recursively enumerable ($\Sigma^0_1$).
+@@ -54,11 +57,14 @@
+-Let $\mathrm{MinEq}(L)$ be the problem: given an $L$-sentence $\varphi$ and an integer $k$, is there an $L$-sentence of size at most $k$ over the vocabulary of $\varphi$ that is equivalent to $\varphi$? With arbitrary input vocabularies, the following completeness results hold for polynomial-time many-one reductions (computable many-one reductions for the first row):
+-\[
+-\begin{array}{l|l}
+- L & \mathrm{MinEq}(L)\\ \hline
+-\mathrm{FO} & \text{recursively enumerable-complete}\\
+-\mathrm{FO}^{2} & \textsc{coNExpTime-complete}\\
+-\mathrm{UGF} & \textsc{coNExpTime-complete}\\
+-\mathrm{GF} & 2\textsc{ExpTime-complete}\\
+-L_{\rm pre} & \textsc{PSpace-complete}
+-\end{array}
+-\]
++Let $\mathrm{MinEq}(L)$ be the problem: given an $L$-sentence $\varphi$ and an integer $k$, is there an $L$-sentence of size at most $k$ over the vocabulary of $\varphi$ that is equivalent to $\varphi$? Size counts each atom, connective and quantifier occurrence. With arbitrary input vocabularies, the following completeness results hold for polynomial-time many-one reductions (computable many-one reductions for the first row).
++\begin{center}
++\begin{tabular}{@{}ll@{}}
++\toprule
++\rowcolor{tablehead} \textbf{Logic \(L\)} & \textbf{Complexity of \(\mathrm{MinEq}(L)\)}\\
++\midrule
++First-order logic \(\mathrm{FO}\) & \(\Sigma^0_1\)-complete\\
++Two-variable logic \(\mathrm{FO}^{2}\) & \textsc{coNExpTime}-complete\\
++Uniform guarded fragment \(\mathrm{UGF}\) & \textsc{coNExpTime}-complete\\
++Guarded fragment \(\mathrm{GF}\) & \(2\)\textsc{ExpTime}-complete\\
++Prefix fragment \(\bkmcLprefix\) & \textsc{PSpace}-complete\\
++\bottomrule
++\end{tabular}
++\end{center}
+@@ -72 +78 @@
+-For the minimization problem $\mathrm{MinEq}(L)$ (is there an equivalent $L$-sentence of size at most $k$?), $\mathrm{MinEq}(L_{\rm suf})$ and $\mathrm{MinEq}(L_{\rm inf})$ are \textsc{Tower}-complete under elementary many-one reductions. Moreover $\mathrm{MinEq}(G_{\rm pre})$ is \textsc{PSpace}-complete under polynomial-time many-one reductions.
++For the minimization problem $\mathrm{MinEq}(L)$ (given an $L$-sentence and an integer $k$, is there an equivalent $L$-sentence of size at most $k$ over the same vocabulary?), $\mathrm{MinEq}(\bkmcLsuffix)$ and $\mathrm{MinEq}(\bkmcLinfix)$ are \textsc{Tower}-complete under elementary many-one reductions, for the fluted fragment $\bkmcLsuffix$ and the forward fragment $\bkmcLinfix$. For the guarded prefix fragment $\bkmcGprefix$, $\mathrm{MinEq}(\bkmcGprefix)$ is \textsc{PSpace}-complete under polynomial-time many-one reductions.
+@@ -91 +97 @@
+-\section{A small-domain consequence for prefix logic}
++\section{A small-domain consequence for the prefix fragment}
+@@ -93 +99 @@
+-Every satisfiable equality-free prefix sentence of size $n$ has a model whose domain has size at most $n+1$ (size counted after a linear-size normalization).
++Every satisfiable sentence of size $n$ of the equality-free prefix fragment $\bkmcLprefix$ of ordered first-order logic has a model whose domain has size at most $n+1$ (size counted after a linear-size normalization).
+@@ -100 +106 @@
+-This reduction explains why allowing the input vocabulary to grow matters. It does not settle fixed-vocabulary minimization, minimization into a different output logic, or the minimal local explanation problem. The classifications are derived here for the stated variant; they are not claims of priority over the literature on minimum equivalent expressions.
++The reduction of Lemma~\ref{new:min-hard} explains why allowing the input vocabulary to grow matters. It does not settle fixed-vocabulary minimization, minimization into a different output logic, or the minimal local explanation problem. The classifications are derived here for the stated variant; they are not claims of priority over the literature on minimum equivalent expressions.
+--- a/math-slop/_src/references.tex
++++ b/math-slop/_src/references.tex
+@@ -8 +8 @@
+-\href{https://doi.org/10.1016/j.apal.2003.10.013}{Published article}.
++\href{https://doi.org/10.1016/j.apal.2003.10.013}{doi:10.1016/j.apal.2003.10.013}.
+@@ -12 +12 @@
+-\href{https://doi.org/10.2307/2271519}{Published article}.
++\href{https://doi.org/10.2307/2271519}{doi:10.2307/2271519}.
+@@ -23 +23 @@
+-\href{https://doi.org/10.1112/jlms.12707}{Published article}; \href{https://arxiv.org/abs/2109.11652}{preprint}.
++\href{https://doi.org/10.1112/jlms.12707}{doi:10.1112/jlms.12707}; \href{https://arxiv.org/abs/2109.11652}{arXiv:2109.11652}.
+@@ -32 +32 @@
+-\href{https://doi.org/10.1007/s10992-026-09845-7}{Published article}.
++\href{https://doi.org/10.1007/s10992-026-09845-7}{doi:10.1007/s10992-026-09845-7}.
+@@ -37 +37 @@
+-\href{https://doi.org/10.1007/978-3-032-21540-6_15}{Published article}.
++\href{https://doi.org/10.1007/978-3-032-21540-6_15}{doi:10.1007/978-3-032-21540-6\_15}.
+@@ -41,2 +41 @@
+-arXiv:2607.12970, 2026; first version entitled Failure of the Los--Tarski Preservation Theorem for the Fluted Fragment.
+-\href{https://arxiv.org/abs/2607.12970}{Preprint}.
++\href{https://arxiv.org/abs/2607.12970}{arXiv:2607.12970}, 2026. The first version was entitled ``Failure of the \L{}o\'{s}--Tarski Preservation Theorem for the Fluted Fragment''.
+@@ -48,2 +47 @@
+-\href{https://doi.org/10.1613/JAIR.1.17422}{Published article}.
+-\href{https://arxiv.org/abs/2209.01403}{Preprint}.
++\href{https://doi.org/10.1613/JAIR.1.17422}{doi:10.1613/JAIR.1.17422}; \href{https://arxiv.org/abs/2209.01403}{arXiv:2209.01403}.
+@@ -54 +52 @@
+-\href{https://doi.org/10.2307/2586808}{Published article}.
++\href{https://doi.org/10.2307/2586808}{doi:10.2307/2586808}.
+@@ -57,6 +55,2 @@
+-Bartosz Bednarczyk and Reijo Jaakkola.
+-\newblock Towards a model theory of ordered logics: Expressivity and
+-  interpolation.
+-\newblock In {\em 47th International Symposium on Mathematical Foundations of
+-  Computer Science, {MFCS} 2022}, volume 241 of {\em LIPIcs}, pages
+-  15:1--15:14. Schloss Dagstuhl - Leibniz-Zentrum f{\"{u}}r Informatik, 2022.
++B. Bednarczyk and R. Jaakkola. Towards a model theory of ordered logics: Expressivity and interpolation.
++In \emph{47th International Symposium on Mathematical Foundations of Computer Science (MFCS 2022)}, LIPIcs 241, 15:1--15:14, 2022.
+@@ -104 +98 @@
+-L. Valby. The Universal Theory of First Order Algebras and Various Reducts. 2015. \url{https://arxiv.org/abs/1403.1805}.
++L. Valby. The Universal Theory of First Order Algebras and Various Reducts. 2015. \href{https://arxiv.org/abs/1403.1805}{arXiv:1403.1805}.
+@@ -122,4 +116 @@
+-Leonid Libkin.
+-\newblock {\em {Elements of Finite Model Theory}}.
+-\newblock Texts in Theoretical Computer Science. An {EATCS} Series. Springer,
+-  2004.
++L. Libkin. \emph{Elements of Finite Model Theory}. Texts in Theoretical Computer Science. An EATCS Series. Springer, 2004.
+@@ -128,5 +119,2 @@
+-Erich Graedel, Phokion Kolaitis, Leonid Libkin, Maarten Marx, Joel Spencer,
+-  Moshe~Y. Vardi, Yde Venema, and Scott Weinstein.
+-\newblock {\em {Finite Model Theory and Its Applications}}.
+-\newblock Texts in Theoretical Computer Science. An {EATCS} Series. Springer,
+-  2007.
++E. Gr\"adel, P. G. Kolaitis, L. Libkin, M. Marx, J. Spencer, M. Y. Vardi, Y. Venema and S. Weinstein.
++\emph{Finite Model Theory and Its Applications}. Texts in Theoretical Computer Science. An EATCS Series. Springer, 2007.
+@@ -135,3 +123 @@
+-Dietmar Berwanger and Erich Graedel.
+-\newblock {Games and Model Checking for Guarded Logics}.
+-\newblock In {\em {LPAR} 2001}, 2001.
++D. Berwanger and E. Gr\"adel. Games and Model Checking for Guarded Logics. In \emph{LPAR 2001}, 2001.
+@@ -165 +151 @@
+-\href{https://arxiv.org/abs/1106.0239}{Full text}.
++\href{https://arxiv.org/abs/1106.0239}{arXiv:1106.0239}.
+@@ -180 +166 @@
+-R. Jaakkola and A. Kuusisto. First-order logic with self-reference. 2022. \url{https://arxiv.org/abs/2207.07397}.
++R. Jaakkola and A. Kuusisto. First-order logic with self-reference. 2022. \href{https://arxiv.org/abs/2207.07397}{arXiv:2207.07397}.
+@@ -183,3 +169,2 @@
+-Reijo Jaakkola. \emph{Expressing boundedness in static computational logic}.
+-Talk slides, 30 January 2025.
+-\url{https://reijojaakkola.github.io/BoundednessInSCL.pdf}.
++R. Jaakkola. Expressing boundedness in static computational logic. Seminar presentation, 30 January 2025.
++\href{https://reijojaakkola.github.io/BoundednessInSCL.pdf}{Slides}.
+@@ -191,2 +176 @@
+-\href{https://doi.org/10.1007/978-3-032-04587-4_4}{Published paper}.
+-\href{https://arxiv.org/abs/2507.08454}{Full version}.
++\href{https://doi.org/10.1007/978-3-032-04587-4_4}{doi:10.1007/978-3-032-04587-4\_4}. Full version: \href{https://arxiv.org/abs/2507.08454}{arXiv:2507.08454}.
+@@ -197 +181 @@
+-\href{https://doi.org/10.1006/jcss.2001.1775}{Journal article}.
++\href{https://doi.org/10.1006/jcss.2001.1775}{doi:10.1006/jcss.2001.1775}.
+@@ -208 +192 @@
+-\href{https://doi.org/10.1137/060664537}{Journal article}.
++\href{https://doi.org/10.1137/060664537}{doi:10.1137/060664537}.
+@@ -214 +198 @@
+-\href{https://doi.org/10.1016/j.ic.2008.03.002}{Journal article}.
++\href{https://doi.org/10.1016/j.ic.2008.03.002}{doi:10.1016/j.ic.2008.03.002}.
+@@ -217 +201 @@
+-Reijo Jaakkola, Antti Kuusisto and Miikka Vilander.
++R. Jaakkola, A. Kuusisto and M. Vilander.
+@@ -221 +205 @@
+-Reijo Jaakkola, Antti Kuusisto and Miikka Vilander.
++R. Jaakkola, A. Kuusisto and M. Vilander.
+@@ -258,3 +242,2 @@
+-Erich Gr{\"{a}}del, Phokion~G. Kolaitis, and Moshe~Y. Vardi.
+-\newblock {On the decision problem for two-variable first-order logic}.
+-\newblock {\em Bull. Symb. Log.}, 1997.
++E. Gr\"adel, P. G. Kolaitis and M. Y. Vardi. On the decision problem for two-variable first-order logic.
++\emph{Bulletin of Symbolic Logic}, 1997.
+@@ -339,9 +322 @@
+-Martin Otto.
+-\newblock An interpolation theorem.
+-\newblock \emph{Bulletin of Symbolic Logic}, 6(4):447--462, 2000.
+-
+-\bibitem{cont:DingBeth}
+-Yiwen Ding.
+-\newblock Preservation and definability for the fluted fragment.
+-\newblock Revised preprint, arXiv:2607.12970, 2026.
+-\newblock \url{https://arxiv.org/abs/2607.12970}.
++M. Otto. An interpolation theorem. \emph{Bulletin of Symbolic Logic}, 6(4):447--462, 2000.
+--- a/_tools/build_math_slop.py
++++ b/_tools/build_math_slop.py
+@@ -261,0 +262,12 @@
++def manual_tags(src):
++    """Equation numbers a write-up sets by hand with \\tag{N}; automatic numbering skips them."""
++    return {int(x) for x in re.findall(r"\\tag\*?\{\s*(\d+)\s*\}", src)}
++
++
++def next_eq(n, reserved):
++    n += 1
++    while n in reserved:
++        n += 1
++    return n
++
++
+@@ -285,0 +298 @@
++    reserved = set()
+@@ -305,0 +319,2 @@
++            nxt = body.find("\\chapter{", j)
++            reserved = manual_tags(body[j:nxt if nxt != -1 else len(body)])
+@@ -337 +352 @@
+-                            eq += 1
++                            eq = next_eq(eq, reserved)
+@@ -420,0 +436 @@
++        self.reserved_eq = set()  # numbers set by hand with \tag{N} on this page
+@@ -454 +470 @@
+-        txt = "%s in \u201c%s\u201d" % (txt, other)
++        txt = "%s of \u201c%s\u201d" % (txt, other)
+@@ -534,0 +551,8 @@
++
++
++def cc_only(m):
++    """A formula that is nothing but a complexity class (\\textsc{...}) is set as text in small
++    capitals, like the classes in running text; MathJax has no small capitals."""
++    core = re.sub(r"[{}\s]|\\textnormal(?![A-Za-z])", "", m)
++    mm = re.fullmatch(r"\\textsc([A-Za-z0-9/]+)", core)
++    return '<span class="sc">%s</span>' % esc(mm.group(1)) if mm else None
+@@ -559 +583 @@
+-                r, i = glue_suffix(s, e + 1, "\\(" + fix_math(ctx, s[i + 1:e]) + "\\)", out)
++                r, i = glue_suffix(s, e + 1, cc_only(s[i + 1:e]) or "\\(" + fix_math(ctx, s[i + 1:e]) + "\\)", out)
+@@ -659,0 +684 @@
++        sc = cc_only(s[i:e]) if name == "(" else None
+@@ -662 +687 @@
+-            return "\\(" + m + "\\)", i
++            return sc or "\\(" + m + "\\)", i
+@@ -784 +809 @@
+-        return '<div class="idea"><em>Proof idea.</em> %s</div>' % conv(ctx, a), i
++        return "", i  # informal proof sketch ("Proof idea."); the archive shows only the proofs themselves
+@@ -863 +888 @@
+-                ctx.eq += 1
++                ctx.eq = next_eq(ctx.eq, ctx.reserved_eq)
+@@ -1284,0 +1310,11 @@
++def clip_desc(s, limit=200):
++    """Meta description: whole sentences where possible, otherwise cut at a word, with an ellipsis."""
++    if len(s) <= limit:
++        return s
++    cut = s[:limit]
++    k = cut.rfind(". ")
++    if k >= 80:
++        return cut[:k + 1]
++    return cut[:cut.rfind(" ")].rstrip(",;:(") + "…"
++
++
+@@ -1314 +1350,5 @@
+-    biblio = re.findall(r"\\bibitem\{([^}]*)\}", bib_src)
++    # only cited entries are listed (as with BibTeX), numbered in the order of references.tex
++    cited = {k.strip() for t in topics
++             for ks in re.findall(r"\\cite(?![A-Za-z])\s*(?:\[[^\]]*\])?\s*\{([^}]*)\}", t["src"])
++             for k in ks.split(",")}
++    biblio = [k for k in re.findall(r"\\bibitem\{([^}]*)\}", bib_src) if k in cited]
+@@ -1324,0 +1365 @@
++        ctx.reserved_eq = manual_tags(t["src"])
+@@ -1344,0 +1386,2 @@
++        if key not in bibnum:
++            continue
+@@ -1404 +1447 @@
+-                 'placeholder="Search results" autocomplete="off" spellcheck="false" aria-label="Search results">'
++                 'placeholder="Search the archive" autocomplete="off" spellcheck="false" aria-label="Search the archive">'
+@@ -1436 +1479 @@
+-        parts = []
++        # a result page shows the statement only; the proof stays in the write-up, exactly as the tex has it
+@@ -1438,25 +1481,2 @@
+-            parts.append(blk["proof"])
+-            # results the statement or proof refers to, transitively, within this topic
+-            seen, todo, deps = {r["anchor"]}, list(blk["refs"] + blk["proof_refs"]), []
+-            while todo:
+-                lab = todo.pop()
+-                info = labels.map.get(lab)
+-                if not info or info["page"] != t["file"] or info["anchor"] not in ctx.blocks:
+-                    continue
+-                a = info["anchor"]
+-                if a in seen:
+-                    continue
+-                seen.add(a)
+-                deps.append(a)
+-                todo += ctx.blocks[a]["refs"] + ctx.blocks[a]["proof_refs"]
+-            if deps:
+-                items = []
+-                for a in sorted(deps, key=ctx.order.index):
+-                    b = ctx.blocks[a]
+-                    pr = ('<details class="dep-proof"><summary>Proof</summary>%s</details>' % b["proof"]
+-                          if b["proof"] else "")
+-                    items.append('<div class="dep">%s%s</div>' % (b["html"], pr))
+-                parts.append('<details class="deps"><summary><span>Results used in the proof</span>'
+-                             '<span class="deps-n">%d</span></summary>'
+-                             '<p class="deps-note">From the same write-up, in order of appearance.</p>%s</details>'
+-                             % (len(items), "".join(items)))
++            where = ('The proof is in the write-up <a href="%s#%s">%s</a>, right after the statement.'
++                     % (t["file"], r["anchor"], t["title"]))
+@@ -1464,4 +1484,4 @@
+-            parts.append('<div class="note">%s<p>The proof is developed over several sections of the write-up '
+-                         '<a href="%s#%s">%s</a>, starting right after the statement.</p></div>'
+-                         % (ICON["doc"], t["file"], r["anchor"], t["title"]))
+-        main_html = '<div class="thm statement" id="%s">%s</div>%s' % (r["anchor"], r["body"], "".join(parts))
++            where = ('The proof spans several sections of the write-up <a href="%s#%s">%s</a>, '
++                     'starting right after the statement.' % (t["file"], r["anchor"], t["title"]))
++        parts = ['<div class="note">%s<p>%s</p></div>' % (ICON["doc"], where)]
++        main_html = '<div class="thm statement" id="%s">%s</div>' % (r["anchor"], r["body"])
+@@ -1471,0 +1492,2 @@
++        # the proof note is added afterwards: its link must lead to the write-up, not back to this statement
++        main_html += "".join(parts)
+@@ -1494 +1516 @@
+-               desc=plain_title(r["body"])[:200], page_class="page-result")
++               desc=clip_desc(plain_title(r["body"])), page_class="page-result")
+@@ -1528 +1550 @@
+-               desc=plain_title(t["lead"])[:200], page_class="page-topic", wide=True)
++               desc=clip_desc(plain_title(t["lead"])), page_class="page-topic", wide=True)
+@@ -1553 +1575 @@
+-        'autocomplete="off" spellcheck="false" aria-label="Search all results"></label>'
++        'autocomplete="off" spellcheck="false" aria-label="Search the archive"></label>'
