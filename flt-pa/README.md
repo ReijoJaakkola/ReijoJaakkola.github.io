@@ -3,8 +3,8 @@
 [Read the 78-page manuscript](note.pdf) · 16 December 2026 · *The four-party crossing argument*
 
 **The manuscript proposes a proof. The full result remains unverified.** The accompanying
-Lean development proves the exponent-three case in Peano arithmetic (PA). It also proves
-that PA decides Fermat’s Last Theorem (FLT) **if** the uniform height bound in Theorem 1.3
+Lean development proves the exponent-three and exponent-four cases in Peano arithmetic (PA).
+It also proves that PA decides Fermat’s Last Theorem (FLT) **if** the uniform height bound in Theorem 1.3
 holds. The main open obligation in this project is to prove that bound.
 
 The manuscript is an AI-generated research draft for mathematical review. Its claim about
@@ -12,7 +12,8 @@ PA and FLT should not be cited as an established result.
 
 ## Status of the formalization
 
-The current entry point is [Conditional.lean](FLTPA/Conditional.lean). Earlier versions of
+The main decision result is in [Conditional.lean](FLTPA/Conditional.lean).
+[Contact/Five.lean](FLTPA/Contact/Five.lean) gives an additional sufficient condition. Earlier versions of
 the reduction took three hypotheses. Normalization and exponent three are now theorems
 about arbitrary models of PA, including nonstandard models. The height theorem remains a
 hypothesis.
@@ -23,6 +24,7 @@ hypothesis.
 | A solution with exponent at least four yields a primitive one with bounds on all coordinates | [`normalization`](FLTPA/Normalize.lean) | Proved |
 | Every model of PA satisfies the exponent-three case | [`exponent_three_in`](FLTPA/Cube/Descent.lean) | Proved |
 | PA proves the exponent-three sentence | [`provable_fltThree`](FLTPA/Conditional.lean) | Proved |
+| PA proves the exponent-four sentence | [`provable_fltFour`](FLTPA/Four/Descent.lean) | Proved |
 | The height formula has the intended meaning in every PA model | [`eval_heightOfSolutionDef`](FLTPA/HeightFormula.lean) | Proved |
 | A PA-provable uniform bound is equivalent to excluding a nonstandard solution height in countable models | [`provableHeightBound_iff_obstruction`](FLTPA/Reduction.lean) | Proved |
 | Theorem 1.3, the uniform height bound itself | [`ProvableHeightBound`](FLTPA/HeightFormula.lean) or [`HeightObstruction`](FLTPA/Reduction.lean) | **Open here** |
@@ -86,18 +88,145 @@ nonstandard. A theorem restricted to ordinary natural numbers does not discharge
    [Main.lean](FLTPA/Main.lean) records soundness in each direction. These files retain
    the general three-input statements for reuse.
 
+## Checked work on the height problem
+
+[Contact/Triple.lean](FLTPA/Contact/Triple.lean) treats the arithmetic input to §13.1.
+It takes a hypothetical `LargeSolution` and constructs the three contact divisors in
+the same model. The checked results include pairwise coprimality, the standard range
+`4 ≤ e ≤ 15`, divisibility after scaling, and the two-sided gain estimate.
+[`ContactTriple.gain`](FLTPA/Contact/Triple.lean) uses integer ceiling heights and
+clears the denominator `10000 h`. This avoids real logarithms in this step.
+
+### An alternative sufficient condition
+
+[Contact/Six.lean](FLTPA/Contact/Six.lean) reduces the twelve choices in the
+manuscript to **six fixed exponents**. For each of `e = 4, 5, 6, 7, 8, 10`, consider
+
+```text
+x^e u + y^e v = z^e w = c
+u³ ≤ x^(e−4)     v³ ≤ y^(e−4)     w³ ≤ z^(e−4)
+```
+
+All variables are positive and `x,y,z` are pairwise coprime. For each fixed `e`, ask
+whether some standard numeral bounds `c` provably in PA. The exact formula
+[`Contact.output`](FLTPA/Contact/Polynomial.lean) uses only arithmetic terms, comparisons
+and existential quantifiers. Each power is a fixed product.
+
+**One bound is proved. Five are open here.** When `e = 4`, all three cofactors are one.
+[Triangle.lean](FLTPA/Four/Triangle.lean) and [Descent.lean](FLTPA/Four/Descent.lean)
+rule out `x⁴ + y⁴ = z²` for positive elements of any PA model. This gives
+[`Contact.bound_four`](FLTPA/Contact/Five.lean).
+
+[`Contact.decides_of_five_bounds`](FLTPA/Contact/Five.lean) proves that bounds for
+**5, 6, 7, 8 and 10** would suffice for the decision theorem. This is a separate
+sufficient condition. No equivalence to the original height theorem is claimed.
+The minimality theorem
+`Profile.six_required` applies only to covers satisfying the two block inequalities
+`je ≤ r` and `3r ≤ 4j(e−1)` for every `r ≥ 4`. It says nothing about the number of cases
+required by other methods.
+
+### The four-party crossing test
+
+The reduction in §6 uses tables and sums whose dimensions may be nonstandard.
+[Internal/Sum.lean](FLTPA/Internal/Sum.lean) codes an initial segment of a definable
+function by a model element and computes prefix sums by primitive recursion.
+[Integral.lean](FLTPA/Internal/Integral.lean) and
+[SignedSum.lean](FLTPA/Internal/SignedSum.lean) give the signed version, including
+changes of summation order. These results apply to functions with Σ₁ arithmetic graphs, allowing parameters.
+
+[Trial.lean](FLTPA/Crossing/Trial.lean) defines the ternary test `F` and the integer
+test `G` in a PA model. The checked steps are
+
+- [Four-table digit expansion](FLTPA/Crossing/Expand.lean). A single list of ternary rows
+  works simultaneously for every input. The [count estimate](FLTPA/Crossing/Counts.lean)
+  holds from width `2D(64+4CD)` onwards, including for nonstandard `C`.
+- [Normalization](FLTPA/Crossing/Normalize.lean). Lowering precision by one unit
+  permits an exponent window. The [cropping calculation](FLTPA/Crossing/Crop.lean)
+  controls both the absolute error and the integer multiple.
+- [The crossing implication](FLTPA/Crossing/Obstruction.lean).
+  `G.to_F` turns `G(A+1,2D,C,k)` into `F(A,D,k)` above the threshold.
+  `BadScales.noCrossing` proves that Theorem 6.3 implies the obstruction of
+  Corollary 6.4 in every PA model.
+
+[Code.lean](FLTPA/Crossing/Code.lean) replaces a trial by one number coding its
+metadata and four tables. [TestFormula.lean](FLTPA/Crossing/TestFormula.lean)
+defines actual formulas of first-order arithmetic for both tests and proves
+that they agree with the model interpretation. The two nested sums use
+[SumFormula.lean](FLTPA/Internal/SumFormula.lean).
+
+In [Crossing/PA.lean](FLTPA/Crossing/PA.lean),
+`Arith.provable_digit_reduction` and `Arith.provable_implication` establish
+PA proofs of the reductions. The outstanding statement
+`Crossing.Arith.FiniteObstruction` asks for **five standard constants**
+and a PA proof of the two-list obstruction with those constants.
+`Arith.provable_noCrossing_of_finite` depends on that statement.
+Neither the obstruction nor the spectral plane follows from the reductions alone.
+
+### An exact block size for §6.3
+
+The test widths in Theorem 6.3 are powers of two. Choose a standard power of two
+`b` with `4D ≤ b < 8D`. All sufficiently large test widths are then exactly
+`b · 2^m`. [Blocks.lean](FLTPA/Crossing/Blocks.lean) and
+[BlockFormula.lean](FLTPA/Crossing/BlockFormula.lean) use this to avoid the
+remainder step in the manuscript. Under `FiniteObstruction`, PA refutes
+`powerComparisonDef` at such a standard block size. The test allows arbitrary
+dyadic row coefficients and at most `2^n · 2^n` rows for `n = 2^m` blocks.
+
+[DirectSum.lean](FLTPA/Crossing/DirectSum.lean) treats the sum over words once
+the four local maps are indexed by image and word. It absorbs the coefficient of
+each image into its first map. The translation from the full blocked tensor
+preorder of §3 to these indexed maps remains to be formalized.
+
+### The approximation calculation in Appendix B
+
+[Choice.lean](FLTPA/Internal/Choice.lean) gives one coded sequence of witnesses
+for an arbitrary arithmetic relation on a model-finite interval. This justifies
+choosing the integer multiples simultaneously in
+[Precision.lean](FLTPA/Crossing/Precision.lean). Summing at most `2^a` errors
+costs `a` bits of absolute precision with no loss in modular precision.
+
+[Uncross.lean](FLTPA/Crossing/Uncross.lean) sums one local crossing replacement
+over all old assignments. [Propagation.lean](FLTPA/Crossing/Propagation.lean)
+checks the one-step error estimate at the manuscript's precision. These lemmas
+assume the old state labels, weights and bounds are supplied. They do not
+construct the graph decomposition. The final contradiction between two quarter
+errors modulo two and a unit difference is checked as `Near.diagonal`.
+
+### A simpler precision bound in the Lean development
+
+The manuscript increases the test precision at each depth. The alternative in
+[FixedPrecision.lean](FLTPA/Crossing/FixedPrecision.lean) uses **one test precision**
+`J(2a+C+1)` when `U = Jk`, the target precision is `aU`, the state count is at most
+`2^(CU)` and `k ≥ 2h` for standard depth `h`. It keeps track of the cumulative
+exponent along a path. [Pruning.lean](FLTPA/Crossing/Pruning.lean) discards a whole
+integer subtree when it is small enough or divisible by the modulus.
+[Paths.lean](FLTPA/Crossing/Paths.lean) gives one list of slots, independent of
+the boundary input, with at most `2^(k/2)` slots.
+
+The exact hypothesis on the supplied plan is
+[`Plan.Built`](FLTPA/Crossing/Replacement.lean). It allows one crossing
+replacement or a step that passes a value through unchanged. The result covers
+the error estimate for such plans. It does not prove that every patch has one.
+
+[Exact.lean](FLTPA/Crossing/Exact.lean) combines this estimate with the
+[terminal decomposition](FLTPA/Crossing/Terminal.lean), [term count](FLTPA/Crossing/TermCount.lean)
+and [restoration of equality](FLTPA/Crossing/Restore.lean). Given a plan and
+`Plan.Decoded` for the terminal values, `Plan.fixed_exact` obtains the exact
+identity using at most `2^(2U)` terms, including two blocks of correction digits.
+The construction of the plan and terminal decoder is still needed.
+
 ## Where the manuscript goes beyond the checked proof
 
-The checked reduction covers the logic of §1. The proof proposed for Theorem 1.3
-occupies most of the manuscript. **The following arguments have not been verified in this
+The formalization covers the reduction in §1, parts of §6 and Appendix B,
+the arithmetic input in §13.1 and the additional fourth-power descent above. **The following arguments have not been verified in this
 Lean development.**
 
 | Manuscript | Proposed argument |
 |---|---|
-| §§2–6 and Appendices A–E | Work in a countable model with definable sets. Deduce a spectral plane from one four-party comparison. Theorem 6.3 is the finite obstruction used here. It must apply to internal tables at possibly nonstandard sizes. |
+| §§2–6 and Appendices A–E | Establish the spectral theory and prove Theorem 6.3 for internal tables at possibly nonstandard sizes. Deduce a spectral plane from the four-party comparison. |
 | §§7–9 | Choose a minimal plane, control its width and derive the power height estimate by a finite smoothing argument and an integral contradiction. |
 | §§10–12 | Obtain local inequalities and specialize at sufficiently large primes in the same model. Prove the matrix obstruction of Theorem 12.1. |
-| §§13–17 | Construct the integer matrices, rational transports and residue-field tests from the putative solution. |
+| §§13.2–17 | Use the contact data to construct the integer matrices, rational transports and residue-field tests. |
 | §18 | Choose the parameters in order and apply the matrix obstruction to rule out the solution. |
 
 The paper gives the sources and the scope of each adaptation on its last page. In

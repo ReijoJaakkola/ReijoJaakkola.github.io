@@ -66,6 +66,72 @@ its presence would mean something was left unproved.
 #print axioms FLTPA.decides_of_provable_height_bound
 #print axioms FLTPA.provable_of_height_obstruction
 
+
+-- The arithmetic input to §13.1 and the optional reduction to polynomial bounds
+#print axioms FLTPA.LargeSolution.pairwise_coprime
+#print axioms FLTPA.Profile.exists_of_four
+#print axioms FLTPA.ContactTriple.scaled_divisibility
+#print axioms FLTPA.ContactTriple.gain
+#print axioms FLTPA.Profile.six
+#print axioms FLTPA.Profile.six_required
+#print axioms FLTPA.Contact.bound_iff_excluded
+#print axioms FLTPA.Contact.decides_of_six_bounds
+
+
+-- The fourth-power descent and the remaining five polynomial bounds
+#print axioms FLTPA.Four.no_sum_fourth_model
+#print axioms FLTPA.provable_fltFour
+#print axioms FLTPA.Contact.bound_four
+#print axioms FLTPA.Contact.decides_of_five_bounds
+
+-- Internal arithmetic and the conditional crossing argument in §6
+#print axioms FLTPA.Internal.zsum_comm
+#print axioms FLTPA.Crossing.digit_count
+#print axioms FLTPA.Crossing.block_budget
+#print axioms FLTPA.Crossing.Trial.expandRows_value
+#print axioms FLTPA.Crossing.normalize
+#print axioms FLTPA.Crossing.F.mono
+#print axioms FLTPA.Crossing.G.to_F
+#print axioms FLTPA.Crossing.BadScales.noCrossing
+
+-- A single code for each trial, its formulas and the derivations in PA
+#print axioms FLTPA.Crossing.coded_iff
+#print axioms FLTPA.Internal.eval_zsumDef
+#print axioms FLTPA.Crossing.Arith.eval_ternary
+#print axioms FLTPA.Crossing.Arith.eval_integer
+#print axioms FLTPA.Crossing.Arith.provable_digit_reduction
+#print axioms FLTPA.Crossing.Arith.provable_implication
+#print axioms FLTPA.Crossing.Arith.provable_noCrossing_of_finite
+
+-- The dyadic block choice avoids leftover widths
+#print axioms FLTPA.Crossing.BadScales.exact_blocks
+#print axioms FLTPA.Crossing.Arith.provable_exact_blocks
+#print axioms FLTPA.Crossing.Arith.provable_noncomparison_of_finite
+
+-- Absorption of coefficients in the direct sum
+#print axioms FLTPA.Crossing.Trial.weight_value
+#print axioms FLTPA.Crossing.BadScales.reject_direct
+
+-- Internal choice and the error propagation in Appendix B
+#print axioms FLTPA.Internal.choose_table
+#print axioms FLTPA.Crossing.Near.sum
+#print axioms FLTPA.Crossing.Near.diagonal
+#print axioms FLTPA.Crossing.Trial.uncross
+#print axioms FLTPA.Crossing.Trial.patch_step
+
+-- Fixed precision and the common list of terminal paths
+#print axioms FLTPA.Crossing.Plan.valid_run
+#print axioms FLTPA.Crossing.Plan.route_cases
+#print axioms FLTPA.Crossing.Plan.flatten
+#print axioms FLTPA.Crossing.Plan.slots_bound
+#print axioms FLTPA.Crossing.Plan.fixed_precision
+
+-- Terminal decoding, lists of the stated size and exact restoration
+#print axioms FLTPA.Crossing.Restore.equality
+#print axioms FLTPA.Crossing.Plan.Decoded.value
+#print axioms FLTPA.Crossing.Plan.restored_count
+#print axioms FLTPA.Crossing.Plan.fixed_exact
+
 -- Check every declaration in the project namespace, including intermediate results.
 open Lean in
 run_cmd do
