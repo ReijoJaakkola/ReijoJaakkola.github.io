@@ -1,8 +1,8 @@
-# Fermat’s Last Theorem in Peano arithmetic
+# Fermat’s Last Theorem in Peano Arithmetic
 
-[Read the 72-page manuscript](note.pdf) · 16 December 2026 · *The four-party crossing argument*
+[Read the 78-page manuscript](note.pdf) · 17 December 2026
 
-**The manuscript proposes a proof. The full result remains unverified.** The accompanying
+**The manuscript proposes a proof. The Lean formalization is partial.** The accompanying
 Lean development proves the exponent-three and exponent-four cases in Peano arithmetic (PA).
 It also proves that PA decides Fermat’s Last Theorem (FLT) **if** the uniform height bound in Theorem 1.3
 holds. The main open obligation in this project is to prove that bound.
@@ -229,8 +229,8 @@ Lean development.**
 | §§13.2–17 | Use the contact data to construct the integer matrices, rational transports and residue-field tests. |
 | §18 | Choose the parameters in order and apply the matrix obstruction to rule out the solution. |
 
-The paper gives the sources and the scope of each adaptation on its last page. In
-particular, the [source of the four-party argument](https://github.com/openai/math/tree/main/lean/OAI/NumberTheory/Transcendence/Tensor/Diagonal)
+Pages 77–78 give the sources and the scope of each adaptation. In
+particular, the [source of the four-party argument](https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Transcendence/Tensor/Diagonal)
 concerns ordinary mathematical objects. The required uniform assertion for internal
 objects is a separate proof obligation.
 
