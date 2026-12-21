@@ -21,8 +21,6 @@ have free variables besides `x̄`.
 * `Formula.len` and `LFP1.len` count symbols: an atom costs its arity plus one, a quantifier two,
   and `[LFP_{X,x̄} φ](ū)` costs `|φ| + 2|x̄| + 1`. These measure the size of translations
   (Theorem 4.21: "there are polynomial translations in both directions").
-
-**Not yet author-audited.**
 -/
 
 universe u

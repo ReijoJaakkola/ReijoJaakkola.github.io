@@ -29,8 +29,6 @@ until the next quantifier").
 
 Strong negation normal form is used once: quantifier positions reachable from the root have
 polarity `+` (`pol_of_reach`).
-
-**Not yet author-audited.**
 -/
 
 universe u v

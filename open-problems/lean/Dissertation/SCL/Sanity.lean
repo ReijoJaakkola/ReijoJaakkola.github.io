@@ -10,8 +10,6 @@ conventions (Definitions 4.6–4.9). They prove nothing about the manuscripts.
   of an FO formula is the usual Hintikka game (p. 93).
 * `label_claim_undetermined`: `L C_L` is neither true nor false. Its only play loops forever, and
   an infinite play is won by nobody (p. 92).
-
-**Not yet author-audited.**
 -/
 
 universe u

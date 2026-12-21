@@ -12,8 +12,6 @@ import Dissertation.UGF.SmallModel
   outer guard (exact variables `x̄`) lies in the same block. All three premises therefore hold in
   `A` at the image assignment, the conclusion holds in `A`, and it transfers back.
 * `exists_small_model_nf`: assembly, with the bound `|Dom| ≤ 2^{|S|} · M(2^{|S|} · w · w · K^w)`.
-
-**Not yet author-audited.**
 -/
 
 universe u

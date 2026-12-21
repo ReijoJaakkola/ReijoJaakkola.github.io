@@ -9,8 +9,6 @@ define a relational structure". This file proves that statement. The prescriptio
 realized, have the extended 1-types of the two elements in their components, be compatible with
 swapping the elements, and record equality correctly (`PairData`). Then, on every assignment,
 the atomic facts of the patterns of `φ` are exactly the prescribed ones (`PairData.atomEquiv`).
-
-**Not yet author-audited.**
 -/
 
 universe u v

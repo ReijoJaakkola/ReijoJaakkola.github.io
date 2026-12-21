@@ -15,8 +15,6 @@ table on the *exact* set of values of `X`.
 * `sat_iff_of_similar`: truth transfers between assignments that agree on that data.
 * `NFMatrices`: the conjuncts of a strong normal form are uniform in this sense, which follows from
   Definition 3.
-
-**Not yet author-audited.**
 -/
 
 universe u v

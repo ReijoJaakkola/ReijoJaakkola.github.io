@@ -14,8 +14,6 @@ Size facts used by the bounds of §4 of 005 (Theorem `int:thm:ordinaryupper`, Co
 * Counting facts: `card_subF_le`, `card_symsF_le`, `arity_lt_size_of_mem_symsF`.
 * Parameters of the normal form of a run, in terms of the size of the input
   (`nfOf_req_size`, `card_symsF_nfOf_le`, `wOfL_nfOf_le`).
-
-**Not yet author-audited.**
 -/
 
 namespace Dissertation

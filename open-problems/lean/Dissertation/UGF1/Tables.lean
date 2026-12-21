@@ -21,8 +21,6 @@ Equalities are not recorded: the positions are distinct. A 1-type over `σ` is t
   an assignment onto the positions. Realized tables are admissible (`adm_realTable`).
 * `exists_enum`: an assignment, restricted to a finite set of variables, factors through an
   injective tuple on positions `0, …, k`, with a chosen variable at position `0`.
-
-**Not yet author-audited.**
 -/
 
 universe u

@@ -22,8 +22,6 @@ that exact support"). The instance yields the child `U ++ new`, where `new` list
 witness values that are not in `U`; repeated values give one new vertex. A child that adds no
 element is `U` itself. Every node has length at most `width n`, so nodes stop appearing after
 depth `width n`.
-
-**Not yet author-audited.**
 -/
 
 universe u

@@ -17,8 +17,6 @@ not arbitrary: a copy guard forces the Verifier to load them from `β₁` and `�
 * `holds_raceF_of_stage`, `falsifierWins_raceF_of_stage`: the same in terms of stages, through
   the quantitative race lemma `race_wins_stage`. Verifier wins if the first position enters the
   attractor no later (`t = false`) or strictly earlier (`t = true`) than the second.
-
-**Not yet author-audited** (`AtomAgree`, `copyGuard`, `raceF`).
 -/
 
 universe u

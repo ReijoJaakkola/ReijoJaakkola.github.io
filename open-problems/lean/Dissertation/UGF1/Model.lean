@@ -20,8 +20,6 @@ relational tuples are false". `AttSys.holdsAll` shows that it satisfies the norm
 
 The left and right structures of the tree are two attachment systems with the same placements.
 They agree on `σ₀` because compatible tables do.
-
-**Not yet author-audited.**
 -/
 
 universe u

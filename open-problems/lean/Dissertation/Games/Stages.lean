@@ -16,8 +16,6 @@ control the race of two games (`Race.lean`).
   from component `k` wins the race. In rank terms: component `k` wins a tie exactly when it moves
   first. This is the stage comparison of Moschovakis and Immerman, played as a race; manuscript 012
   (Lemma `ord:compare`) states it with relations `L` (`≤`) and `S` (`<`).
-
-**Not yet author-audited.**
 -/
 
 universe u v

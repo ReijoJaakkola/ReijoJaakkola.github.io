@@ -2,12 +2,8 @@
 
 Snapshot of 21 December 2026 · Lean 4.36.0 · Mathlib `fc4f59e`
 
-**Lean has checked every proof in this folder. I have not yet checked the definitions, and not
-every part of every answer is formalized.**
-
-The Lean code was written by AI. A wrong definition makes a correct-looking theorem
-meaningless, so these results count only once the definitions have been checked. The files to
-check are listed below.
+**Lean has checked every proof in this folder. Not every part of every answer is formalized.**
+The Lean code, definitions included, was written by AI.
 
 Chapter 5 of my [doctoral dissertation](https://urn.fi/URN:ISBN:978-952-03-4675-1) asks five
 questions (p. 149). The
@@ -34,17 +30,14 @@ All names are in the namespace `Dissertation`.
 
 | Question | Claim | Lean declaration | Status |
 |---|---|---|---|
-| Q1 | Every satisfiable sentence φ of the uniform guarded fragment, with relation symbols of positive arity, has a finite model with at most 2^(2^21·(\|φ\|+1)^6) elements | [`UGF.ugf_exponential_model_property`](Dissertation/UGF/Main.lean) | Proved |
-| Q1 | The normal form of my FoSSaCS 2022 paper (Lemma 6), which the manuscript cites | [`UGF.fossacs_lemma6`](Dissertation/UGF/Main.lean) | Proved |
+| Q1 | Every satisfiable sentence φ of the uniform guarded fragment, with relation symbols of positive arity, has a finite model with at most 2^(2^21·(\|φ\|+1)^6) elements. The proof includes the Scott normal form of my dissertation (Lemma 2.27) | [`UGF.ugf_exponential_model_property`](Dissertation/UGF/Main.lean); normal form: [`UGF.normal_form`](Dissertation/UGF/Main.lean) | Proved |
 | Q2 | Satisfiability of PML(p, s, ¬) reduces, with length at most 6(\|φ\|+1)^4, to PML(p, s) + ⟨E⟩, where a type elimination over at most 2^(6(\|φ\|+1)^4) candidate types decides it | [`PML.q2_decision`](Dissertation/PML/Main.lean), [`PML.q2_counts`](Dissertation/PML/Main.lean) | Proved. ExpTime-completeness is not formalized |
 | Q3 | A satisfiable existentially looping SCL² sentence φ has a model with at most 2^(24\|φ\|+4) elements | [`SCL.ExLoop.sat_iff_fin`](Dissertation/SCL/ExLoop/Main.lean) | Proved. NExpTime-completeness is not formalized |
 | Q4 | Every SCL sentence over a finite vocabulary is equivalent, on finite non-empty structures, to an SCL sentence that is determined on all of them | [`SCL.Determined.determined_equivalent`](Dissertation/SCL/Complement/Main.lean) | Proved |
-| Q5, Part I | The least α with α-bounded SCL ⊄ SCL is the least α such that no SCL sentence defines, among well-orders, those of type below α. It is also the least such α for ∀SO, and it is a countable limit ordinal greater than ω | [`Bounded.part1`](Dissertation/SCL/Bounded/Part1.lean) | Proved |
-| Q5, Part II | This ordinal is `σ_lf` | — | **Not formalized**: depends on Aguilera–Pakhomov, Lemma 23 |
-| Theorem 4.21 (used in Q5) | SCL ≡ LFP₁, with polynomial translations in both directions, for each fixed finite vocabulary | [`scl_equiv_lfp1`](Dissertation/LFP1/FromSCL.lean) | Proved |
+| Q5 | Part I: the least α with α-bounded SCL ⊄ SCL is the least α such that no SCL sentence defines, among well-orders, those of type below α. It is also the least such α for ∀SO, and it is a countable limit ordinal greater than ω. The proof includes Theorem 4.21 of my dissertation (SCL ≡ LFP₁, with polynomial translations in both directions). Part II: this ordinal is `σ_lf` | [`Bounded.part1`](Dissertation/SCL/Bounded/Part1.lean); Theorem 4.21: [`scl_equiv_lfp1`](Dissertation/LFP1/FromSCL.lean) | Part I proved. Part II **not formalized**: it depends on Aguilera–Pakhomov, Lemma 23 |
 
-[STATUS.md](STATUS.md) gives, for each question, the exact statement, how the proof compares
-with the manuscript (reorganizations and located issues) and which definitions to check.
+[STATUS.md](STATUS.md) gives, for each question, the exact statement and how the proof compares
+with the manuscript (reorganizations and located issues).
 
 ### Also formalized: interpolants in UGF₁
 
@@ -56,14 +49,17 @@ UGF₁. It is not one of the five questions. Parts of the manuscript on it are f
 bounds (`UGF.lower`). Not formalized: the corollary for a bounded number of variables per
 guard, the reduction to propositional interpolation and its corollary, and the running times.
 
-## Definitions to check
+## Definitions
 
-| Question | Files in [Dissertation/](Dissertation) |
+The main theorems are stated in terms of the definitions in these files of
+[Dissertation/](Dissertation):
+
+| Question | Files |
 |---|---|
 | Q1 | `Logic/Vocab.lean`, `UGF/Syntax.lean`, `UGF/NormalForm/Defs.lean` |
 | Q2 | `PML/Syntax.lean`, `PML/Elim.lean` |
 | Q3, Q4 | `Logic/Vocab.lean`, `SCL/Basic.lean`, `Games/Reachability.lean` |
-| Q5 and Theorem 4.21 | Those of Q3 and Q4, and `Games/StrategyRank.lean`, `SCL/Bounded/Defs.lean`, `LFP1/Defs.lean` |
+| Q5 | Those of Q3 and Q4, and `Games/StrategyRank.lean`, `SCL/Bounded/Defs.lean`, `LFP1/Defs.lean` |
 
 ## Building
 

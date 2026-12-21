@@ -26,8 +26,6 @@ Here, for a fixed finite vocabulary:
 The length of `tr φ` is at most `c (|φ| + 1)²` (`len_tr`), where `c` depends only on the vocabulary:
 `Θ` is a disjunction over the at most `2^|τ|` one-element structures. This gives
 `scl_le_lfp1`, and with `lfp1_le_scl` (`LFP1/ToSCL.lean`), **Theorem 4.21** (`scl_equiv_lfp1`).
-
-**Not yet author-audited.**
 -/
 
 universe u

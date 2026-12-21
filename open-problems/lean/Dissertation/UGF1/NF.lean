@@ -7,7 +7,7 @@ import Mathlib.Data.Finset.Union
 
 Manuscript 005 uses a Scott normal form (Lemma `int:lem:nf`), "a special case of the Scott normal
 form of [dissertation §2.7]". We use the dissertation's normal form as proved for 004: `nfOf`,
-`completeness`, `soundness`, `nfOf_good` (FoSSaCS Lemma 6 as corrected by the dissertation's
+`completeness`, `soundness`, `nfOf_good` (the dissertation's
 Lemma 2.27). This file adds what 005 needs.
 
 * `nfOf_single`: on one-dimensional input every existential and universal requirement has a single
@@ -24,8 +24,6 @@ true, 005 adds `∃x η'(x)` (with defining constraints for the fresh predicate 
 itself when `ȳ` is empty). The dissertation's form names the block by a unary `λ_θ` and adds
 `∃y₁ λ_θ(y₁)` and `∀y₁(λ_θ(y₁) → ∃(ȳ∖y₁)(α ∧ ψ'))`. Both outputs have 005's shape, and the type
 elimination uses only the shape and conditions (i), (ii).
-
-**Not yet author-audited.**
 -/
 
 universe u
@@ -293,7 +291,7 @@ noncomputable def NF.symsF (n : NF σ V) : Finset σ.Sym :=
     n.I.toFinset.biUnion (fun r => r.α.symsF ∪ r.β.symsF ∪ r.ψ.symsF) ∪
     n.J.toFinset.biUnion (fun r => r.κ.symsF ∪ r.θ.symsF ∪ r.γ.symsF ∪ r.χ.symsF)
 
-/-- Normal-form data for the type elimination: FoSSaCS-good requirements with one variable `x̄`,
+/-- Normal-form data for the type elimination: good requirements with one variable `x̄`,
 whose symbols lie in `S`. -/
 structure NFok (n : NF σ V) (S : Finset σ.Sym) : Prop where
   good : n.Good

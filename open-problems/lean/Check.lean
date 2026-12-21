@@ -76,7 +76,7 @@ import Dissertation
 #print axioms Dissertation.UGF.soundness
 #print axioms Dissertation.UGF.completeness
 #print axioms Dissertation.UGF.nfOf_shape
-#print axioms Dissertation.UGF.fossacs_lemma6
+#print axioms Dissertation.UGF.normal_form
 #print axioms Dissertation.UGF.ugf_exponential_model_property
 #print axioms Dissertation.UGF.cip
 #print axioms Dissertation.UGF.ordinaryupper

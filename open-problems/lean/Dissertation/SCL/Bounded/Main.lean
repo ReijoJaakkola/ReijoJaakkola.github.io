@@ -35,8 +35,6 @@ On an order of type `≥ δ`, the segment of type `δ` satisfies `C` and fails `
 
 Formulas are combined through positive formulas (`sclAnd`, `sclOr`). Truth is compositional there,
 and the translations in both directions are those of Theorem 4.21.
-
-**Not yet author-audited.**
 -/
 
 universe u

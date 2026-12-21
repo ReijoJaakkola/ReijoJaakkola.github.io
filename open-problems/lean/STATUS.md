@@ -1,7 +1,7 @@
 # Lean formalization of answers to the dissertation's open questions
 
 **Caveats first.**
-- **Every in-scope target is proved (2026-12-21): layer 1 only, and for Q5 only Part I (see the scope decisions below). Nothing is author-audited yet.** A wrong definition makes a correct-looking theorem meaningless, so results become meaningful only after the dissertation author checks the definitions. Start with `Logic/Vocab.lean`, `SCL/Basic.lean`, `Games/Reachability.lean` (the core; Q3, Q4), `UGF/Syntax.lean`, `UGF/NormalForm/Defs.lean` (Q1), `PML/Syntax.lean`, `PML/Elim.lean` (Q2), `Games/StrategyRank.lean`, `SCL/Bounded/Defs.lean` (Q5) and `LFP1/Defs.lean` (Theorem 4.21).
+- **Every in-scope target is proved (2026-12-21): layer 1 only, and for Q5 only Part I (see the scope decisions below).** The definitions were written by AI, like the proofs. The main theorems are stated in terms of `Logic/Vocab.lean`, `SCL/Basic.lean`, `Games/Reachability.lean` (the core; Q3, Q4), `UGF/Syntax.lean`, `UGF/NormalForm/Defs.lean` (Q1), `PML/Syntax.lean`, `PML/Elim.lean` (Q2), and `Games/StrategyRank.lean`, `SCL/Bounded/Defs.lean`, `LFP1/Defs.lean` (Q5).
 - **Cited results.** These are carried as named `Prop` hypotheses (never `axiom`), quoting their source and theorem number, until they are discharged.
 - **Never weakened.** Statements are not weakened to get a green build. A located gap is recorded here as a result.
 - **012 (Q5): the manuscript's answer depends on a published result that is not proved here.** The manuscript identifies the least separating ordinal with `σ_lf`, the least lightface `Σ¹₁`-reflecting ordinal of the constructible hierarchy. That identification depends on Aguilera–Pakhomov, Lemma 23 (J. P. Aguilera and F. Pakhomov, *The Π¹₂ consequences of a theory*, J. London Math. Soc. 107(3):1045–1073, 2023, doi:10.1112/jlms.12707; arXiv:2109.11652, §6, p. 19, statement checked verbatim on 2026-12-18). That lemma codes `L_β ⊨ ϑ`, for existential second-order sentences `ϑ` of set theory, by a first-order formula with a ternary predicate over the order `(β, <)`. **The `σ_lf` form of the answer is correct only if that lemma is.**
@@ -16,17 +16,15 @@ Manuscripts: `open-problems/preprints/*/build/body.tex` in the website repo (Rei
 
 | Dissertation question | Manuscript | Layer 1 (combinatorial core) | Layer 2 (complexity classes) |
 |---|---|---|---|
-| Q1 (p. 149): UGF exponential model property | Exponential-Models-for-UGF (004) | **proved**, no cited results (see below) | — (not needed) |
-| ↳ FoSSaCS 2022 normal form (Jaakkola22 Lemma 6), which 004 cites | — | **proved**, strengthened form (see below) | out of scope (polynomial time) |
+| Q1 (p. 149): UGF exponential model property | Exponential-Models-for-UGF (004) | **proved**, no cited results. The proof includes the dissertation's Scott normal form (Lemma 2.27), in a strengthened form (see below) | out of scope (the running time of the normal-form procedure) |
 | Q2 (p. 149): complexity of PML(s,p,¬) | Polyadic-Boolean-Modal-Logics (003), its two theorems answering Q2 (`mod:th:pos`, `mod:th:sign`) | **proved**, no cited results: the reduction and the type elimination, with explicit bounds (see below) | out of scope (ExpTime membership; hardness is cited by the manuscript) |
 | Q3 (p. 149): existentially looping SCL² decidable? | Existentially-Looping-SCL2 (011) | **proved**, no cited results (see below) | out of scope |
 | Q4 (p. 149): determined SCL equivalents on finite structures | Determined-SCL-on-Finite-Structures (010) | **proved**, no cited results (since 2026-12-18). Closure of SCL under negation on finite structures (p. 101), formerly the hypothesis `NegClosedFin`, is proved by a stage comparison inside SCL (see below) | — |
-| Q5 (p. 149): least α with α-bounded SCL ⊄ SCL | SCL-Separating-Ordinal (012) | **Part I proved** (2026-12-21), no cited results: the least separating ordinal is `δ_SCL = δ_USO`, a countable limit `> ω` (see below). Part I only, by the author's decision (2026-12-20). The manuscript's `σ_lf` form **depends on the cited Aguilera–Pakhomov Lemma 23** and is not formalized (see Caveats) | — |
-| ↳ Theorem 4.21 (pp. 99–101): `SCL ≡ LFP₁`, polynomial translations both ways, used by 012 | — | **proved** (2026-12-20), no cited results: both directions, with explicit polynomial length bounds (quadratic and linear), for each fixed finite vocabulary (see below) | — |
+| Q5 (p. 149): least α with α-bounded SCL ⊄ SCL | SCL-Separating-Ordinal (012) | **Part I proved** (2026-12-21), no cited results: the least separating ordinal is `δ_SCL = δ_USO`, a countable limit `> ω` (see below). Part I only, by the author's decision (2026-12-20). The manuscript's `σ_lf` form **depends on the cited Aguilera–Pakhomov Lemma 23** and is not formalized (see Caveats). The proof includes Theorem 4.21 (pp. 99–101, `SCL ≡ LFP₁`), with explicit polynomial translations in both directions (see below) | — |
 | §1.1.2 (p. 19): constructing interpolants (UGF₁) | Interpolants-in-UGF1 (005) | core **proved**, no cited results: Theorem `int:thm:cip`, the construction and the decision test, the size bound of Theorem `int:thm:ordinaryupper`, Corollary `int:cor:rank`, Theorem `int:thm:common`, the size part of Theorem `int:thm:bounded`, and the lower bounds of Theorem `int:thm:lower` with the Trace lemma (see below). The rest is out of scope: §1.1.2 is not one of Q1–Q5 (author's decision 2026-12-21) | out of scope (running times) |
 | Remark 4.28 (p. 104): SCL² satisfiability non-arithmetical | none | excluded: no manuscript, and not one of Q1–Q5 (author's decision 2026-12-21) | — |
 
-Planned order: SCL core → 011 → 004 (+ normal form) → 010 → 003 → 005 → 012. Done: SCL core, 011, 004 with the normal form, 010 (with no hypothesis since 2026-12-18), 003, the 005 core with its size, rank and DAG-size bounds, Theorem 4.21 (for 012, 2026-12-20), and 012 Part I (2026-12-21), and Theorem `int:thm:lower` of 005 (2026-12-21). **Nothing in scope remains** (2026-12-21): Q1–Q5 are proved within the scope decisions in the Caveats.
+**Nothing in scope remains** (2026-12-21): Q1–Q5 are proved within the scope decisions in the Caveats.
 
 ## Proved so far
 
@@ -37,7 +35,7 @@ All of these build with no `sorry`. `Check.lean` (`lake env lean Check.lean`) pr
 - SCL syntax and the evaluation game `𝒢∞` (Definitions 4.6–4.9). Here `Arena.rank` is the attractor *stage*, one more than the ordinal rank of Proposition 4.3. It is used only inside proofs.
 - Truth of a sentence does not depend on the assignment (`holds_sentence`). Truth is invariant under bijections of the domain (`holds_transport_iff`).
 - **Sanity checks** (`SCL/Sanity.lean`): on claim-free formulas game truth is Tarski truth (`holds_iff_sat`); `L C_L` is neither true nor false (`label_claim_undetermined`).
-- **Strategy ranks** (`Games/StrategyRank.lean`, for 012). `Arena.RankLT i v α` is the dissertation's `rank_i(𝒢, v) < α` (§4.1.1, slides 13–14). The rank of a strategy is the rank of its tree of plays, with root `[v]` and leaves of rank 0. `rankLT_iff_mem_stage`: `RankLT i v α ↔ v ∈ stage i α`. Strategies are positional, as in the dissertation. Not yet author-audited (`Strategy.Child`, `RankLT`).
+- **Strategy ranks** (`Games/StrategyRank.lean`, for 012). `Arena.RankLT i v α` is the dissertation's `rank_i(𝒢, v) < α` (§4.1.1, slides 13–14). The rank of a strategy is the rank of its tree of plays, with root `[v]` and leaves of rank 0. `rankLT_iff_mem_stage`: `RankLT i v α ↔ v ∈ stage i α`. Strategies are positional, as in the dissertation.
 
 ### 011 / Q3, layer 1 (`SCL/ExLoop/*.lean`)
 - **Main statement** (`ExLoop.sat_iff_fin`): an existentially looping SCL² sentence `φ` is satisfiable iff it is true in a structure on `Fin n` with `0 < n ≤ 2^(24|φ|+4)` (`|φ|` = `Formula.size`). Corollary `ExLoop.sat_iff_finsat`: satisfiability = finite satisfiability.
@@ -53,23 +51,16 @@ All of these build with no `sorry`. `Check.lean` (`lake env lean Check.lean`) pr
   - Every satisfiable UGF sentence `φ` has a finite model with at most `2 ^ (2^21 · (|φ|+1)^6)` elements.
   - `|φ|` is `Fml.size`, the symbol count.
   - This is the manuscript's Theorem 1 ("there is a polynomial `p`…") with `p(n) = 2^21 (n+1)^6` explicit.
-  - Assumptions: relation symbols have positive arity (FoSSaCS excludes nullary symbols too), and the variable type is inhabited.
-  - The proof cites no published result. The FoSSaCS normal form, which the manuscript cites, is proved here (next item).
-- **FoSSaCS 2022 Lemma 6** (`UGF.fossacs_lemma6`; `UGF/NormalForm/Translation.lean`, `Shape.lean`).
+  - Assumptions: relation symbols have positive arity, and the variable type is inhabited.
+  - The proof cites no published result. The normal form, which the manuscript cites, is proved here (next item).
+- **Scott normal form: the dissertation's Lemma 2.27** (`UGF.normal_form`; `UGF/NormalForm/Translation.lean`, `Shape.lean`), with the step on p. 55 that gives every polyadic chase constraint a body.
   - The procedure's nondeterminism is a run `g`: a guess of truth values for the existential subsentences.
-  - Every run outputs a UGF sentence in normal form (Definition 8) of size at most `75 (|φ|+1)²`.
+  - Every run outputs a UGF sentence in Scott normal form (Definition 2.25 and p. 55, slightly stricter: see `UGF/NormalForm/Defs.lean`) of size at most `75 (|φ|+1)²`.
   - Every model of `φ` expands to a model of the output of some admissible run.
   - For an admissible run, the reduct of any model of the output is a model of `φ`.
   - The output satisfies the *strong* variable conditions that 004 uses (`NF.Strong`): every guard has exactly the displayed variables, `x̄ ∩ ȳ = ∅`, and `Free κ = x̄`. The matrices are uniform because of `fv_eq_of_boolSub`: in a UGF formula, an existential Boolean constituent `θ` of the body of `∃z̄(α′ ∧ ψ′)` with `|Free θ| ≥ 2` has `Free θ = Free α′`.
   - Polynomial running time is not formalized (layer 2). The model property does not need it, only the output size.
-- **Located issue: a slip in FoSSaCS's proof of Lemma 6 (p. 10), already corrected in the dissertation. 004 is not affected.** Re-checked against the texts on 2026-12-17.
-  - FoSSaCS replaces `θ = ∃ȳ(α(x̄,ȳ) ∧ ψ)` and adds `∀x̄(α′(x̄) → (¬R(x̄) → ∀ȳ(α(x̄,ȳ) → ¬ψ)))`, where `α′` is the enclosing guard, writing `α′(x̄)` with `x̄ = Free θ`.
-  - FoSSaCS's convention (p. 4): `φ(x₁,…,xₙ)` means `Free φ = {x₁,…,xₙ}`, or `φ` has at most one free variable and it is among them, or `φ` is `xᵢ = xⱼ`.
-  - When `θ` has one free variable, `Free α′` can be larger. Example: `∃xy(G(x,y) ∧ ¬∃z(H(x,z) ∧ P(z)))` is UGF, with `θ = ∃z(H(x,z) ∧ P(z))` and `α′ = G(x,y)`.
-  - The added conjunct then has `y` free. Closing it gives `κ = G(x,y)` with `x̄ = {x,y}` but `Free γ = {x,z}`, which is not in Definition 8's displayed form under that convention.
-  - We did not check whether FoSSaCS's Lemmas 7–9 would survive this looser form.
-  - The dissertation's proof of Lemma 2.27 (pp. 53–54) treats this case with `κ = (x = x)`. For `|Free θ| ≥ 2` it proves `Free θ = Free α′` from uniformity. The formalization follows the dissertation (`kappa` in `Translation.lean`, `fv_eq_of_boolSub` in `Shape.lean`).
-  - 004 cites FoSSaCS Lemma 6 together with the dissertation's Definition 2.25 and Remark 2.26. Its verification of universal requirements uses `S ⊆ T` (outer support inside inner support), which holds for the corrected construction.
+- **The dissertation's proof is the one formalized.** When the replaced subformula `θ` has one free variable `x`, the proof of Lemma 2.27 (pp. 53–54) takes `κ = (x = x)`; for `|Free θ| ≥ 2` it proves `Free θ = Free α′` from uniformity, where `α′` is the enclosing guard. The formalization follows it (`kappa` in `Translation.lean`, `fv_eq_of_boolSub` in `Shape.lean`). Taking `κ = α′` also in the one-variable case would break the displayed form: in `∃xy(G(x,y) ∧ ¬∃z(H(x,z) ∧ P(z)))` it gives `κ = G(x,y)` but `Free γ = {x,z}`. 004's verification of universal requirements uses `S ⊆ T` (outer support inside inner support), which holds for this construction.
 - **The construction** (`Template.lean`, `Offsets.lean`, `SmallModel.lean`, `Verify.lean`) is the manuscript's.
   - Finite centered witness templates: duplicate-free lists starting at the center, with the non-empty prefixes as supports.
   - Copies of templates placed by the offsets `d_i = 2(L+1)² i + i²` modulo `M = 2 d_L + 1`. Distinct copies meet in at most one point (`off_diff_inj`).
@@ -106,7 +97,7 @@ All of these build with no `sorry`. `Check.lean` (`lake env lean Check.lean`) pr
   - The manuscript's own variant (`K` distinct markers, diagrams of all structures with fewer than `K` elements) was replaced, not verified.
 - **Scope of "no gap".** No gap was found in the race and in its realization as one SCL sentence: the paragraphs "Interleaved reachability games", "Finite control" and "Realizing the joint control in SCL", and "Small domains" in the two-register form. The statement of "Complementing verifiability" is proved by another route (above). The manuscript's own argument for it was not checked.
 - `negClosedFin_claimFree` checks the shape of `NegClosedFin`: on claim-free sentences `¬φ` is a witness.
-- **What to audit.** The statements of `negClosedFin` and `determined_equivalent` use only the core definitions (`Logic/Vocab.lean`, `SCL/Basic.lean`, `Games/Reachability.lean`), `IsSentence` and `NegClosedFin`. The definitions in `SCL/Complement` (`AtomAgree`, `copyGuard`, `raceF`, `notAcc`, `third`, `closedF`, `noAcc`, `psiBig`, `deltaC`, `psi`) only build the witness `ψ`. They are not yet author-audited, but an error in them could only make the proof fail; it cannot change what the theorems state.
+- **Definitions in the statements.** The statements of `negClosedFin` and `determined_equivalent` use only the core definitions (`Logic/Vocab.lean`, `SCL/Basic.lean`, `Games/Reachability.lean`), `IsSentence` and `NegClosedFin`. The definitions in `SCL/Complement` (`AtomAgree`, `copyGuard`, `raceF`, `notAcc`, `third`, `closedF`, `noAcc`, `psiBig`, `deltaC`, `psi`) only build the witness `ψ`. An error in them could only make the proof fail; it cannot change what the theorems state.
 
 ### 003 / Q2, layer 1 (`PML/*.lean`)
 - **Main statement** (`PML.q2_decision`, in `PML/Main.lean`). Let `φ` be a formula of `PML(p,s,¬)` (`Fml.EFree`: no `⟨E⟩`).
@@ -188,18 +179,18 @@ All of these build with no `sorry`. `Check.lean` (`lake env lean Check.lean`) pr
   - Lemma `int:lem:trace`: `UGF.trace_lemma`. For a GF sentence over `σ₀` of size `s`, the structures `A_w`, `B_w` disagree for at most `s³` words, and if they disagree for some `w` then `ℓ ≤ 2 qr`. The proof is 005's four steps: traces as partial bijections, a minimal distinguishing block, the matching of initial elements, and the count `w = q(p⁻¹(ε))`.
   - Equation `int:eq:sepw`: `UGF.dist_of_interpolant`, via the expansions `sat_expA` and `sat_expB`, with counters given by depth. `M` marks the first tree; `M′` marks the path to `w` in the second.
   - The DAG bound uses `size_lt_two_pow_dagS`: a DAG of size `s` unfolds to size below `2^s`.
-  - **Definitions to audit** (not yet author-audited): `phiL`, `psiL` and their parts (`ctrAx`, `zeroF`, `incF`, …), the vocabulary `τL` and `σ0`, and the structures `IA`, `IB` (`treeI`), which are 005's `A_w`, `B_w`. The statement of `lower` uses only `phiL`, `psiL`, `σ0` and the definitions of the 005 core (`size`, `dag`, `qr`, `IsGF`, `IsUGF1`, `Entails`).
+  - **Definitions in the statement**: `phiL`, `psiL` and their parts (`ctrAx`, `zeroF`, `incF`, …), the vocabulary `τL` and `σ0`, and the structures `IA`, `IB` (`treeI`), which are 005's `A_w`, `B_w`. The statement of `lower` uses only `phiL`, `psiL`, `σ0` and the definitions of the 005 core (`size`, `dag`, `qr`, `IsGF`, `IsUGF1`, `Entails`).
 - **Out of scope (author's decision 2026-12-21: §1.1.2 is not one of Q1–Q5), not formalized:** Corollary `int:cor:width` (for width, also membership in GF²); Theorem `int:thm:reduction` and the first part of Corollary `int:cor:conditional`.
 - **Out of scope (layer 2):** all running-time claims (including the time bound of Lemma `int:lem:nf`), the `NP ⊆ P/poly` part of Corollary `int:cor:conditional`, Lemma `int:lem:tableau`, Theorem `int:thm:reverse` and Corollary `int:cor:lowerconditional`. These concern Turing machines and circuit complexity.
 
-### Theorem 4.21: `SCL ≡ LFP₁` (for 012; `LFP1/*.lean`, `PF/*.lean`)
+### Theorem 4.21: `SCL ≡ LFP₁`, part of the proof for Q5 (`LFP1/*.lean`, `PF/*.lean`)
 - **Main statement** (`scl_equiv_lfp1`, in `LFP1/FromSCL.lean`): `SCLEquivLFP1 τ` holds for every vocabulary `τ` with finitely many relation symbols (`[Fintype τ.Sym]`), in every universe. This is the dissertation's Theorem 4.21 ("SCL ≡ LFP₁. Furthermore, there are polynomial translations in both direction"), with the polynomials explicit:
   - `scl_le_lfp1`: every SCL formula `φ` has an equivalent well-formed `LFP₁` formula of length at most `c_τ (|φ|+1)²`, where `c_τ = 40 + 2^|τ| (4 + |τ| (Σ_R ar(R) + 3))` depends only on `τ` (`deltaBound τ + 26`).
   - `lfp1_le_scl`: every well-formed `LFP₁` formula `ψ` has an equivalent SCL formula of length at most `24 (|ψ|+1)`. This direction holds for every vocabulary.
   - *Equivalent* means the same truth value in every structure under every assignment, so the theorem covers formulas, not only sentences. Length is `len`, the symbol count: an atom costs its arity plus one, and `[LFP_{X,x̄} φ](ū)` costs `|φ| + 2|x̄| + 1`.
   - "Polynomial" is read for each fixed finite vocabulary: `c_τ` is exponential in the number of symbols of `τ`, through the sentence `Θ` for one-element structures (below).
   - The proof cites no published result.
-- **Definitions to audit** (`LFP1/Defs.lean`, not yet author-audited):
+- **Definitions** (`LFP1/Defs.lean`):
   - `Vocab.ext` is `τ ∪ {X}`.
   - `LFP1` is first-order formulas and atoms `[LFP_{X,x̄} φ](ū)`, closed under `∧ ∨ ∃ ∀`. The body `φ` may have parameters.
   - `WF`: first-order parts have no claims and no labels, `x̄` is duplicate-free, and the body is positive in `X` (`XPol`).
@@ -272,7 +263,7 @@ All of these build with no `sorry`. `Check.lean` (`lake env lean Check.lean`) pr
   - `CutForward` and `CutBackward` make it the least `α` with `αSCL ≰ SCL`.
   - `SCLtoUSO` gives `δ_SCL ≤ δ_USO`.
   - `δ_USO ≤ δ_SCL` is the first half of Lemma `ord:reflectlower`, without the constructible hierarchy. "Every proper initial segment, and the whole order, satisfies `¬C ∨ G_Ψ`" would define `B_δ` in SCL.
-- **Definitions to audit** (`SCL/Bounded/Defs.lean`, not yet author-audited):
+- **Definitions** (`SCL/Bounded/Defs.lean`):
   - `HoldsLT α` is `⊨_α`: the root has rank `< α` (`Arena.RankLT`).
   - `BoundedLE α` is `αSCL ≤ SCL`, over every finite vocabulary, in all structures under all assignments.
   - `ordVocab` and `ordInterp`.

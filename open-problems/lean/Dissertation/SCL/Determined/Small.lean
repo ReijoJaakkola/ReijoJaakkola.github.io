@@ -15,8 +15,6 @@ hold at its unique tuple. `delta φ` is the first-order sentence
 
 It is false on structures with two distinct elements (`delta_not_sat`) and, on one-element
 structures, true exactly when `φ` holds (`delta_sat_iff`).
-
-**Not yet author-audited.**
 -/
 
 universe u

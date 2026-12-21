@@ -21,8 +21,6 @@ won by the Verifier enter at stage `1`, so the manuscript's rank `r` corresponds
   The root is in stage `6·β + 1` (`d = 1`), and `β < l` implies `6·β + 1 < l` (`six_mul_add_lt`,
   via `β = ω·q + n`).
 * `cutBackward`: if `lSCL ≤ SCL`, the SCL equivalent of the bounded `χ` defines `B_l`.
-
-**Not yet author-audited.**
 -/
 
 namespace Dissertation

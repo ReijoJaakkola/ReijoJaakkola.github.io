@@ -17,8 +17,6 @@ SCL-definable exists, is countable, is a limit above `ω`, and is also the least
 
 Part II (the identification with `σ_lf`) uses the cited Aguilera–Pakhomov Lemma 23 and is not
 formalized.
-
-**Not yet author-audited** (see `STATUS.md` for the definitions to check).
 -/
 
 namespace Dissertation

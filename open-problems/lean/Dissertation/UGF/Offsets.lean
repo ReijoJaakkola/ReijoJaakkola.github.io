@@ -11,8 +11,6 @@ The manuscript takes `d_i = 2(L+1)²·i + i²` for `0 ≤ i ≤ L` and `M = 2·d
 nonzero differences `d_i − d_j` are distinct modulo `M`: dividing by `2(L+1)²` recovers `i − j` as
 quotient and `i² − j²` as remainder. Here this is `off_diff_inj`, proved via
 `d_i − d_j = (i − j)(2(L+1)² + i + j)`.
-
-**Not yet author-audited.**
 -/
 
 namespace Dissertation

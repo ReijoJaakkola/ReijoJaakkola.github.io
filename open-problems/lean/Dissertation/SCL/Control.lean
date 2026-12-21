@@ -12,8 +12,6 @@ import Mathlib.Data.Finset.Prod
 * **Escape lemma** and its consequence for existentially looping formulas: a universal quantifier
   occurrence lies on no cycle of the control graph (manuscript 011, §1).
 * In strong negation normal form, from polarity `+` only atoms are reached at polarity `−`.
-
-**Not yet author-audited.**
 -/
 
 universe u

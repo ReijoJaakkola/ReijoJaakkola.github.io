@@ -35,8 +35,6 @@ right pair types (`tpB_witB`); the representative keeps the ranks small (`rkq_wi
 The ranks are the ordinal ranks of the whole evaluation game, not finite ranks of restricted
 games as in the manuscript. Only their minima, their strict descent along winning moves, and their
 independence of the overwritten register are used.
-
-**Not yet author-audited.**
 -/
 
 universe u

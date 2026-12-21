@@ -7,8 +7,6 @@ An `LFP₁` formula is a positive formula after pushing negations inside its fir
 (`nnf`), which keeps the length within a factor of two. With the translation of positive formulas
 into SCL (`PF/Compile.lean`, factor twelve), every well-formed `LFP₁` formula `ψ` has an equivalent
 SCL formula of length at most `24 (|ψ| + 1)` (`lfp1_le_scl`), for every vocabulary.
-
-**Not yet author-audited.**
 -/
 
 universe u

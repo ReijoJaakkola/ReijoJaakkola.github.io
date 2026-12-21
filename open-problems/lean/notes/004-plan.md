@@ -1,4 +1,4 @@
-# Plan: Q1 / manuscript 004 (UGF exponential model property) + FoSSaCS normal form
+# Plan: Q1 / manuscript 004 (UGF exponential model property) + the normal form (dissertation Lemma 2.27)
 
 Sources:
 - FoSSaCS: Jaakkola, "Uniform Guarded Fragments", arXiv 2110.03821 **v2**. Local text: scratchpad `fossacs.txt`. Definitions: §2.3 (GF), Def 2 (relative X-atom), Def 3 (uniform), Def 8 + Remark 3 (normal form), Lemma 6 (normal form lemma).
@@ -13,7 +13,7 @@ Sources:
 - Relative X-atom (Def 2): in GF and (1) sentence, (2) one free variable, in X, (3) `x = y` with x, y ∈ X, (4) X-atom (rel with variable set X), or (5) `ex z (conj α ψ)` with free variables exactly X.
 - Uniform (Def 3): every subformula ψ is a Boolean combination (inductive, by ¬/∧) of relative Free(ψ)-atoms.
 
-## Normal form (Lemma 6), strengthened
+## Normal form (dissertation Lemma 2.27), strengthened
 The proof uses a direct translation parametrized by guesses `g` (bits for sentence ∃-occurrences), not the iterative procedure. Runs are the `g` with top-level Boolean value true.
 - Non-sentence ∃-occurrence θ_p = ∃ȳ(α∧ψ): fresh `R_p` of arity |Free θ_p|.
   - Existential requirement: `∀x̄(R_p(x̄) → ∃ȳ(α ∧ flat ψ))`.

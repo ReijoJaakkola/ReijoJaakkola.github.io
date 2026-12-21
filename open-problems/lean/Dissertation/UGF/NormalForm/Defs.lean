@@ -1,7 +1,7 @@
 import Dissertation.UGF.Syntax
 
 /-!
-# The normal form of FoSSaCS Definition 8
+# Scott normal form (dissertation Definition 2.25 and p. 55)
 
 A sentence of UGF is in *normal form* if it has the shape
 
@@ -9,13 +9,13 @@ A sentence of UGF is in *normal form* if it has the shape
       ∧ ⋀_j ∀x̄(κ_j(x̄) → (θ_j(x̄) → ∀ȳ(γ_j(x̄,ȳ) → ψ_j(x̄,ȳ))))`
 
 with `T, I, J` non-empty, `λ_t, α_i, β_i, κ_j, γ_j` atomic, `ψ_i, θ_j, ψ_j` quantifier-free, and
-(Remark 3) the tuples `x̄` non-empty. `∀`, `→` abbreviate `¬∃¬`, `¬(·∧¬·)` (see `gall`, `imp`).
+the tuples `x̄` non-empty. This is the dissertation's form (Definition 2.25, Remark 2.26 and the
+form with existential constraints on p. 55), slightly stricter: there `T` may be empty, `λ_t`
+may be any quantifier-free formula, and `x̄` may be empty except in polyadic chase constraints. `∀`, `→` abbreviate `¬∃¬`, `¬(·∧¬·)` (see `gall`, `imp`).
 `∃z λ(z)` is written `∃z(λ(z) ∧ λ(z))` to fit the GF syntax.
 
 `NF.Strong` adds the variable conditions that the notation `α_i(x̄)`, `β_i(x̄,ȳ)`, ... suggests
 and that manuscript 004 uses: every guard has exactly the displayed variables, `x̄ ∩ ȳ = ∅`.
-
-**Not yet author-audited.**
 -/
 
 universe u
@@ -75,7 +75,7 @@ def UnReq.toFml (r : UnReq τ V) : Fml τ V := gall r.xs r.κ (imp r.θ (gall r.
 def NF.conjuncts (n : NF τ V) : List (Fml τ V) :=
   n.T.map TReq.toFml ++ n.I.map ExReq.toFml ++ n.J.map UnReq.toFml
 
-/-- **FoSSaCS Definition 8 (with Remark 3).** -/
+/-- **Scott normal form**, in the slightly stricter form described above. -/
 def IsNormalForm (φ : Fml τ V) : Prop :=
   φ.IsSentence ∧ φ.IsUGF ∧
     ∃ n : NF τ V, conjList n.conjuncts = some φ ∧ n.T ≠ [] ∧ n.I ≠ [] ∧ n.J ≠ [] ∧

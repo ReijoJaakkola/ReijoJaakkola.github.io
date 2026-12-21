@@ -26,8 +26,6 @@ equivalent to an SCL formula. This is part (d) of `CodingSim`, and `codingSim` p
 `roundF` visits every node of `θ` once, and each visit adds `O(|θ|)` symbols (the keys). By
 inspection `simF` has size `O(|θ|²)`, and `toSCL` is linear (`PF.len_toSCL`). The quadratic bound
 for `simF` is not formalized.
-
-**Not yet author-audited.**
 -/
 
 universe u

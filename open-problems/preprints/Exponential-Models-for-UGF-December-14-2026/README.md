@@ -8,9 +8,9 @@ AI-written manuscript · Curated by Reijo Jaakkola · December 14, 2026
 
 > Does every satisfiable sentence φ of UGF have a model of size at most exponential with respect to the size of φ? We expect the answer to be yes and this would yield a new proof for the fact that the satisfiability problem for UGF is NExpTime-complete.
 
-**Status.** Candidate answer, written by AI. Not peer reviewed and not independently verified.
+**Status.** Answer written by AI and proved in Lean; the Lean code, definitions included, is also written by AI. Not peer reviewed.
 
-**Lean formalization.** Proved: every satisfiable UGF sentence φ, with relation symbols of positive arity, has a finite model with at most 2^(2^21·(\|φ\|+1)^6) elements (`UGF.ugf_exponential_model_property`). The normal form from FoSSaCS 2022 (Lemma 6), which the manuscript cites, is proved too. The Lean code is also written by AI, and its definitions have not yet been checked. See the [Lean folder](https://github.com/ReijoJaakkola/ReijoJaakkola.github.io/tree/main/open-problems/lean).
+**Lean formalization.** Proved: every satisfiable UGF sentence φ, with relation symbols of positive arity, has a finite model with at most 2^(2^21·(\|φ\|+1)^6) elements (`UGF.ugf_exponential_model_property`). The proof includes the Scott normal form of the dissertation (Lemma 2.27), so it assumes no cited result. See the [Lean folder](https://github.com/ReijoJaakkola/ReijoJaakkola.github.io/tree/main/open-problems/lean).
 
 **Abstract.** Every satisfiable sentence of the uniform guarded fragment has a finite model of exponential size. The construction assembles finite witnesses by controlling the exact supports of relational atoms, which uniformity makes possible.
 

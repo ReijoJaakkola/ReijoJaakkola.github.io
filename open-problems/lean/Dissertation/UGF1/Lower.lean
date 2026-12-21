@@ -22,8 +22,6 @@ The common vocabulary is `σ₀ = {R, S, P, Q}`.
   size below `2^s`, `size_lt_two_pow_dagS`), and `ℓ ≤ 2 qr(θ)`. The bounds hold for every GF
   interpolant, in particular for every UGF₁ interpolant. `lower_interp` applies them to the
   interpolant computed by `interp`.
-
-**Not yet author-audited.**
 -/
 
 namespace Dissertation

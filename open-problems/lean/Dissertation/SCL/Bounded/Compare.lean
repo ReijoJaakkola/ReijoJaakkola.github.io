@@ -23,8 +23,6 @@ these variables (`QBelow`, `sat_nnf_frz`).
 
 The correctness lemmas `sat_wF`, `sat_sF`, `sat_lF` hold at encodings of positions with a valid
 path, under any assignment with `z ↦ zv`, `o ↦ ov`, `zv ≠ ov`.
-
-**Not yet author-audited.**
 -/
 
 universe u

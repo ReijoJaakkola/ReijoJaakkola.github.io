@@ -18,7 +18,7 @@ position of `w` that `σ` allows. If `σ` is winning, the tree is well-founded a
 * `Arena.rankLT_iff_mem_stage`: `RankLT i v α ↔ v ∈ stage i α`. So the stage index of
   `Reachability.lean` is the strategy rank plus one.
 
-**Not yet author-audited** (`Strategy.Child`, `RankLT`). As in `Reachability.lean`, strategies
+As in `Reachability.lean`, strategies
 are positional (the dissertation's strategies are functions `V_i → V`).
 -/
 

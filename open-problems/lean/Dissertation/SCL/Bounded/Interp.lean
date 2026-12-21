@@ -26,8 +26,6 @@ identifies the resulting fixed point with that on the quotient".
 The manuscript's version translates SCL formulas into SCL formulas. Here formulas go through
 positive formulas (Theorem 4.21) in both directions, and the interpreted relations need no
 invariance hypothesis because `π` is a function: equal values of `π` are the interpreted equality.
-
-**Not yet author-audited.**
 -/
 
 universe u v

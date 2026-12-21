@@ -119,7 +119,9 @@ def escape_pipes(text):
 def lean_lines(cat, fam, standalone=False):
     if not fam.get("lean"):
         return []
-    caveat = " The Lean code is also written by AI, and its definitions have not yet been checked." if standalone else ""
+    # A formalized family's status line already says this.
+    caveat = (" The Lean code, definitions included, is also written by AI."
+              if standalone and fam["status"] != "formalized" else "")
     return ["**Lean formalization.** %s%s See the [Lean folder](%s)." % (escape_pipes(fam["lean"]), caveat, lean_url(cat)), ""]
 
 
@@ -217,15 +219,20 @@ def write_contents(cat):
     titles = {ms["folder"]: ms for f in fams for ms in f["manuscript"]}
     where = ("my papers and doctoral dissertation" if any(f["source_short"] == "Dissertation" for f in fams)
              else "my papers")
+    has_lean = any(f.get("lean") for f in fams)
     lean_note = (" The column *Lean* says how much of an answer is proved in the proof assistant Lean "
-                 "([Lean folder](%s)). The Lean code is also written by AI, and I have not yet checked "
-                 "its definitions." % lean_url(cat)) if any(f.get("lean") for f in fams) else ""
+                 "([Lean folder](%s)). The Lean code, definitions included, is also written by AI."
+                 % lean_url(cat)) if has_lean else ""
+    formalized = ("; *formalized* means that the answer is also proved in Lean"
+                  if any(f["status"] == "formalized" for f in fams) else "")
     out = [
         "# Contents",
         "",
         "**%d AI-written manuscripts on %d problems** stated in %s. "
         "*Candidate* means that the manuscripts claim a full answer; *partial* means that they answer "
-        "part of the problem or a restricted case. None of the answers has been independently verified." % (n_ms, len(fams), where)
+        "part of the problem or a restricted case%s. %s been independently verified."
+        % (n_ms, len(fams), where, formalized,
+           "Apart from the Lean proofs, none of the answers has" if has_lean else "None of the answers has")
         + lean_note,
         "",
         "| No. | Problem | Stated in | Status | Lean | Manuscripts |",

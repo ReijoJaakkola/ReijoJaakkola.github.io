@@ -24,8 +24,6 @@ Reorganization: the manuscript compares the order types through Lemma `ord:compa
 abstract descent arenas of the two orders. Here the comparison is the back-and-forth fixed point of
 `OrdCmp.lean`, which compares ranks directly. One-dimensional subsets of the order
 (segments, tails, the intervals `I`, `J`, the whole order) share one template (`subT`).
-
-**Not yet author-audited.**
 -/
 
 namespace Dissertation

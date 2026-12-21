@@ -22,8 +22,6 @@ than the rank of the pair in `ml` (`pr`).
 pairs. Here `C` says that `ml` has type at most `ξ` and that `ξ` is a limit. This makes the code of
 `(x, y)` one more than the rank of `(x, y)`, and its graph positive. Comparisons use the
 back-and-forth fixed point of `OrdCmp.lean`.
-
-**Not yet author-audited.**
 -/
 
 universe u

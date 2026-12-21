@@ -1,7 +1,7 @@
 import Dissertation.UGF.NormalForm.Translation
 
 /-!
-# The normal form (FoSSaCS Lemma 6): shape, uniformity and size
+# Scott normal form (dissertation Lemma 2.27): shape, uniformity and size
 
 For every run `g` this file shows that the conjunction `φ'` of `nfOf g φ` satisfies the following.
 * It is a UGF sentence in normal form, with the strengthened variable conditions (`IsStrongNF`).
@@ -14,8 +14,6 @@ Two facts carry the uniformity argument.
 * `fv_eq_of_boolSub`: in a uniform formula, a Boolean constituent `θ = ∃ȳ(α ∧ ψ)` of the body
   `α' ∧ ψ'` of an enclosing quantifier, with `|Free θ| ≥ 2`, has `Free θ = Free α'`. So the
   enclosing guard is a legitimate outer guard `κ` for `θ`'s universal requirement.
-
-**Not yet author-audited.**
 -/
 
 universe u
@@ -994,7 +992,7 @@ theorem mem_conjuncts {σ : Vocab} {n : NF σ V} {ψ : Fml σ V} :
       ∃ r ∈ n.J, r.toFml = ψ := by
   simp [NF.conjuncts, or_assoc]
 
-/-- **FoSSaCS Lemma 6, the syntactic part (strengthened).** For every run, the conjunction of the
+/-- **Lemma 2.27, the syntactic part (strengthened).** For every run, the conjunction of the
 requirements is a UGF sentence in normal form with the strong variable conditions, of size at
 most `75 (|φ| + 1)²`. -/
 theorem nfOf_shape [Inhabited V] (hτ : ∀ R, 0 < τ.arity R) (g : Fml τ V → Prop) {φ : Fml τ V}

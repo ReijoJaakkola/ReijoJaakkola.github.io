@@ -22,8 +22,6 @@ Definition `int:def:compatible`.
 * `Zr i`: the rounds of §3.2; `Zs`: the fixed point `Z*` (`not_defective_Zs`).
 * `Passes`: the test of Lemma `int:lem:fixed`.
 * `passes_of_joint`: **Lemma `int:lem:fixed`, (⇒)**.
-
-**Not yet author-audited.**
 -/
 
 universe u

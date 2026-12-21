@@ -2,9 +2,9 @@ import Dissertation.UGF.Uniform
 import Mathlib.Data.Fintype.EquivFin
 
 /-!
-# The normal form (FoSSaCS Lemma 6): the translation and its semantics
+# Scott normal form (dissertation Lemma 2.27): the translation and its semantics
 
-FoSSaCS proves Lemma 6 with a nondeterministic procedure. It repeatedly picks an innermost
+Lemma 2.27 is proved with a nondeterministic procedure. It repeatedly picks an innermost
 existential subformula `θ = ∃ȳ(α ∧ ψ)`. If `θ` has free variables, it replaces `θ` by a fresh
 atom `R_θ(x̄)` and adds the defining requirements. If `θ` is a sentence, it guesses `θ`'s truth
 value. Here the procedure is applied to all occurrences at once, parametrized by the guesses
@@ -23,18 +23,16 @@ value. Here the procedure is applied to all occurrences at once, parametrized by
   `∀y₁(y₁=y₁ → (y₁=y₁ → ∀(ȳ∖y₁)(α → ¬flat ψ)))`.
 * A run is admissible if the Boolean value `bval g φ` of the top level is true.
 
-The choice of `κ` follows the dissertation (Lemma 2.27, p. 54), not FoSSaCS. FoSSaCS uses the
-enclosing guard also when `|X| = 1`, and then `Free κ ⊆ Free γ` can fail (see `STATUS.md`).
+The choice of `κ` is the dissertation's (proof of Lemma 2.27, p. 54). Using the enclosing guard
+also when `|X| = 1` would break `Free κ ⊆ Free γ` (see `STATUS.md`).
 
-This file proves the two semantic conditions of Lemma 6:
+This file proves the two semantic conditions of Lemma 2.27:
 * `completeness`: if `A ⊨ φ`, then for the guesses read off `A`, an expansion of `A` satisfies all
   requirements, and the run is admissible;
 * `soundness`: if some structure satisfies all requirements of an admissible run, then its
   reduct satisfies `φ`.
 
 The syntactic conditions (normal form, uniformity, polynomial size) are in `Shape.lean`.
-
-**Not yet author-audited.**
 -/
 
 universe u
@@ -471,7 +469,7 @@ theorem flat_sound [Inhabited V] (g : Fml τ V → Prop) {B : Type u}
   | _, ex _ (neg _), hgf, _, _, _, _ => by cases hgf
   | _, ex _ (ex _ _), hgf, _, _, _, _ => by cases hgf
 
-/-- **FoSSaCS Lemma 6, condition 2.** If a structure satisfies all requirements of an
+/-- **Lemma 2.27, condition 2.** If a structure satisfies all requirements of an
 admissible run, its reduct satisfies `φ`. -/
 theorem soundness [Inhabited V] (hτ : ∀ R, 0 < τ.arity R) {φ : Fml τ V} (hgf : φ.IsGF)
     (hs : φ.IsSentence) {g : Fml τ V → Prop} (hg : bval g φ) {B : Type u}
@@ -640,7 +638,7 @@ theorem intended_holds :
   | _, ex _ (neg _) => NF.holdsAll_empty _
   | _, ex _ (ex _ _) => NF.holdsAll_empty _
 
-/-- **FoSSaCS Lemma 6, condition 1.** If `A ⊨ φ`, the run read off `A` is admissible and an
+/-- **Lemma 2.27, condition 1.** If `A ⊨ φ`, the run read off `A` is admissible and an
 expansion of `A` satisfies all its requirements. -/
 theorem completeness (hτ : ∀ R, 0 < τ.arity R) {φ : Fml τ V} (hs : φ.IsSentence)
     (h : Sat I φ s0) :

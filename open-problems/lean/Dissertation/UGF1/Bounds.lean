@@ -13,8 +13,6 @@ bounds on the separators of an elimination `S : Setup τ` in terms of its parame
   `BB (i+1) = FB (BB i)` and `FB` is an explicit polynomial in the parameters (`FB_le`:
   `FB B ≤ 100 Q^4 (B+1)`).
 * `qr_sepAt_le`: the separators of round `i` have quantifier rank at most `i (aS + 1)`.
-
-**Not yet author-audited.**
 -/
 
 namespace Dissertation

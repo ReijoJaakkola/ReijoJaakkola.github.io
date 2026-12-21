@@ -14,8 +14,6 @@ The proof follows 005: polynomially many symbols, exponentially many 1-types and
 and growth by a doubly exponential factor per round (`Setup.size_sepAt_le`, `Setup.BB_le`).
 The number of disjuncts `Θ_T` in one elimination is at most the number of keys
 (`Setup.card_image_theta_le`).
-
-**Not yet author-audited.**
 -/
 
 namespace Dissertation

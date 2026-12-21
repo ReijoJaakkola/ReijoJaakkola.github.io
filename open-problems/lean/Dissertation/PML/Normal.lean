@@ -14,8 +14,6 @@ Every word over `p, s, ¬` denotes a permutation `π` of the coordinates and a s
 
 The file also proves that truth is invariant under bijections of the domain (`Fml.sat_map`),
 which makes satisfiability independent of the universe of domains (`satisfiable_ulift`).
-
-**Not yet author-audited.**
 -/
 
 universe u v

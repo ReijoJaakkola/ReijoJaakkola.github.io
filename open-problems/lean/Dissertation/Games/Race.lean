@@ -20,8 +20,6 @@ manuscript deactivates it instead. This changes no winner below.
 The file also proves general facts about attractors: no position is won by both players
 (`not_mem_attr_opp`), and a position whose moves all lead to determined positions is determined
 (`determined_of_moves`).
-
-**Not yet author-audited** (the definitions `race`, `Player.flipIf`).
 -/
 
 universe u

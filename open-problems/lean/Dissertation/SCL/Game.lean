@@ -10,8 +10,6 @@ import Mathlib.Logic.Relation
 * `holds_congr`: truth depends only on the values of the free variables. In particular a
   sentence is true under one assignment iff under every assignment (the dissertation evaluates
   sentences under the empty assignment).
-
-**Not yet author-audited.**
 -/
 
 universe u v

@@ -1,19 +1,19 @@
 # Contents
 
-**18 AI-written manuscripts on 15 problems** stated in my papers and doctoral dissertation. *Candidate* means that the manuscripts claim a full answer; *partial* means that they answer part of the problem or a restricted case. None of the answers has been independently verified. The column *Lean* says how much of an answer is proved in the proof assistant Lean ([Lean folder](https://github.com/ReijoJaakkola/ReijoJaakkola.github.io/tree/main/open-problems/lean)). The Lean code is also written by AI, and I have not yet checked its definitions.
+**18 AI-written manuscripts on 15 problems** stated in my papers and doctoral dissertation. *Candidate* means that the manuscripts claim a full answer; *partial* means that they answer part of the problem or a restricted case; *formalized* means that the answer is also proved in Lean. Apart from the Lean proofs, none of the answers has been independently verified. The column *Lean* says how much of an answer is proved in the proof assistant Lean ([Lean folder](https://github.com/ReijoJaakkola/ReijoJaakkola.github.io/tree/main/open-problems/lean)). The Lean code, definitions included, is also written by AI.
 
 | No. | Problem | Stated in | Status | Lean | Manuscripts |
 | --- | --- | --- | --- | --- | --- |
 | [001](#f001) | Decidability of GRA(s, E, ¬, C, ∩, ∃) | MFCS 2021 | Candidate | — | 1 |
 | [002](#f002) | GRA without cyclic permutation | CSL 2023 | Candidate | — | 1 |
 | [003](#f003) | Polyadic Boolean modal logics | CSL 2023 | Candidate | Partly | 1 |
-| [004](#f004) | Exponential models for UGF | Dissertation | Candidate | Proved | 1 |
+| [004](#f004) | Exponential models for UGF | Dissertation | Formalized | Proved | 1 |
 | [005](#f005) | Craig interpolants in UGF₁ | Dissertation | Partial | Partly | 1 |
 | [006](#f006) | Projective Beth definability, fluted and forward logic | MFCS 2022 | Candidate | — | 1 |
 | [007](#f007) | Preservation theorems, ordered logics | MFCS 2022 | Partial | — | 2 |
 | [008](#f008) | Effective interpolation, interpolant existence | MFCS 2022 | Partial | — | 2 |
 | [009](#f009) | Lyndon and Otto interpolation, guarded ordered logics | MFCS 2022 | Partial | — | 1 |
-| [010](#f010) | Determined SCL sentences, finite structures | Dissertation | Candidate | Proved | 1 |
+| [010](#f010) | Determined SCL sentences, finite structures | Dissertation | Formalized | Proved | 1 |
 | [011](#f011) | Existentially looping SCL² | Dissertation | Candidate | Partly | 1 |
 | [012](#f012) | Separating ordinal for bounded SCL | Dissertation | Candidate | Partly | 1 |
 | [013](#f013) | Counterfactual explanations | JELIA 2025 | Candidate | — | 1 |
@@ -77,9 +77,9 @@
 
 **Proposed answer.** Yes. Every satisfiable sentence has a finite model whose size is at most exponential in the length of the sentence.
 
-**Status.** Candidate.
+**Status.** Formalized.
 
-**Lean formalization.** Proved: every satisfiable UGF sentence φ, with relation symbols of positive arity, has a finite model with at most 2^(2^21·(\|φ\|+1)^6) elements (`UGF.ugf_exponential_model_property`). The normal form from FoSSaCS 2022 (Lemma 6), which the manuscript cites, is proved too. See the [Lean folder](https://github.com/ReijoJaakkola/ReijoJaakkola.github.io/tree/main/open-problems/lean).
+**Lean formalization.** Proved: every satisfiable UGF sentence φ, with relation symbols of positive arity, has a finite model with at most 2^(2^21·(\|φ\|+1)^6) elements (`UGF.ugf_exponential_model_property`). The proof includes the Scott normal form of the dissertation (Lemma 2.27), so it assumes no cited result. See the [Lean folder](https://github.com/ReijoJaakkola/ReijoJaakkola.github.io/tree/main/open-problems/lean).
 
 - [**Exponential finite models for the uniform guarded fragment**](preprints/Exponential-Models-for-UGF-December-14-2026/paper.pdf) · [details and citation](preprints/Exponential-Models-for-UGF-December-14-2026/)  
   Every satisfiable sentence of the uniform guarded fragment has a finite model of exponential size. The construction assembles finite witnesses by controlling the exact supports of relational atoms, which uniformity makes possible.
@@ -176,7 +176,7 @@
 
 **Proposed answer.** Yes. Over finite structures, every SCL sentence is equivalent to one whose evaluation games are determined. The proof interleaves the evaluation game with a reachability game for the complement.
 
-**Status.** Candidate.
+**Status.** Formalized.
 
 **Lean formalization.** Proved, for finite vocabularies and finite non-empty structures, without assuming any cited result (`SCL.Determined.determined_equivalent`). The manuscript obtains closure of SCL under negation on finite structures from Theorem 4.21 of the dissertation and a theorem of Immerman. The Lean proof instead compares the stages of evaluation games inside SCL. See the [Lean folder](https://github.com/ReijoJaakkola/ReijoJaakkola.github.io/tree/main/open-problems/lean).
 
@@ -212,7 +212,7 @@
 
 **Status.** Candidate. The dissertation does not define α-bounded games for infinite α. The manuscript bounds Verifier's winning rank by α, as in the seminar talk *Expressing boundedness in static computational logic* (January 2025), and shows that this agrees with the dissertation's bounded SCL at α = ω.
 
-**Lean formalization.** Part I is proved (`Bounded.part1`): the separating ordinal is the least α such that no SCL sentence defines, among well-orders, those of type below α. It is also the least such α for ∀SO, and it is a countable limit ordinal greater than ω. Theorem 4.21 of the dissertation (SCL ≡ LFP₁, with polynomial translations) is proved on the way. The identification with the least lightface Σ¹₁-reflecting ordinal is not formalized: it depends on Lemma 23 of Aguilera and Pakhomov (2023). See the [Lean folder](https://github.com/ReijoJaakkola/ReijoJaakkola.github.io/tree/main/open-problems/lean).
+**Lean formalization.** Part I is proved (`Bounded.part1`): the separating ordinal is the least α such that no SCL sentence defines, among well-orders, those of type below α. It is also the least such α for ∀SO, and it is a countable limit ordinal greater than ω. The proof includes Theorem 4.21 of the dissertation (SCL ≡ LFP₁, with polynomial translations). The identification with the least lightface Σ¹₁-reflecting ordinal is not formalized: it depends on Lemma 23 of Aguilera and Pakhomov (2023). See the [Lean folder](https://github.com/ReijoJaakkola/ReijoJaakkola.github.io/tree/main/open-problems/lean).
 
 - [**The first separating ordinal for SCL**](preprints/SCL-Separating-Ordinal-December-14-2026/paper.pdf) · [details and citation](preprints/SCL-Separating-Ordinal-December-14-2026/)  
   The least countable ordinal α for which static computation logic (SCL) with Verifier's winning rank bounded by α is not expressible in unbounded SCL is the least lightface Σ¹₁-reflecting ordinal, defined by parameter-free existential second-order reflection over the constructible hierarchy.

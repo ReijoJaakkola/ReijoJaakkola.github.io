@@ -4,8 +4,9 @@ import Dissertation.UGF.NormalForm.Shape
 /-!
 # The exponential model property of UGF (dissertation Question 1, manuscript 004)
 
-* `fossacs_lemma6`: FoSSaCS 2022 Lemma 6 (normal form), in the strengthened form of the
-  dissertation (Lemma 2.27). The nondeterministic procedure is parametrized by its guesses `g`.
+* `normal_form`: the Scott normal form of the dissertation (Lemma 2.27, with the step on p. 55
+  that gives every polyadic chase constraint a body). The nondeterministic procedure is
+  parametrized by its guesses `g`.
   - Every run produces a UGF sentence in strong normal form of size at most `75 (|φ| + 1)²`.
   - Every model of `φ` expands to a model of the output of some admissible run.
   - The reduct of a model of the output of an admissible run is a model of `φ`.
@@ -16,8 +17,6 @@ import Dissertation.UGF.NormalForm.Shape
 Standing assumptions: relation symbols have positive arity (`hτ`), and the variable type is
 inhabited. Sizes count symbols (`Fml.size`). That the procedure runs in polynomial time is a
 complexity statement (layer 2) and is not formalized here; its output size is.
-
-**Not yet author-audited.**
 -/
 
 universe u
@@ -174,13 +173,13 @@ theorem exponent_le {N n : ℕ} (h : N ≤ 75 * (n + 1) ^ 2) :
 
 /-! ### The main results -/
 
-/-- **FoSSaCS 2022 Lemma 6 (normal form), strengthened as in the dissertation's Lemma 2.27.**
-The procedure's nondeterminism is the run `g`, a guess of truth values for the existential
+/-- **Lemma 2.27 of the dissertation (Scott normal form), in a strengthened form.** It includes
+the step on p. 55 that gives every polyadic chase constraint a body. The procedure's nondeterminism is the run `g`, a guess of truth values for the existential
 subsentences.
 1. Every run outputs a UGF sentence in strong normal form, of size at most `75 (|φ| + 1)²`.
 2. Every model of `φ` expands to a model of the output of some admissible run.
 3. For an admissible run, the reduct of any model of the output is a model of `φ`. -/
-theorem fossacs_lemma6 [Inhabited V] (hτ : ∀ R, 0 < τ.arity R) {φ : Fml τ V}
+theorem normal_form [Inhabited V] (hτ : ∀ R, 0 < τ.arity R) {φ : Fml τ V}
     (hu : φ.IsUGF) (hs : φ.IsSentence) :
     (∀ g : Fml τ V → Prop, ∃ φ' : Fml (extV τ V) V,
         conjList (nfOf g φ).conjuncts = some φ' ∧ IsStrongNF φ' ∧

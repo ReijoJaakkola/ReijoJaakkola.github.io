@@ -24,8 +24,6 @@ subformulas adds at most `cost A θ` to the total label size, where `cost A θ` 
 of the earlier rounds (`Setup.nodes`), and only their new top parts count
 (`Setup.cost_sepAt_succ_le`). That part has singly exponential size when the common arity is
 bounded, since `Setup.card_image_theta_le` counts the disjuncts `Θ_T` by their keys.
-
-**Not yet author-audited.**
 -/
 
 namespace Dissertation

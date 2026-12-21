@@ -23,8 +23,6 @@ and evaluates `θ` there.
   the sentence `deltaLT α φ`, which lists the one-element structures (over the finite vocabulary)
   where `φ` holds with rank `< α`. The pattern is the same as for `delta` (manuscript 010).
 * For `α = 0`, `⊥` serves.
-
-**Not yet author-audited.**
 -/
 
 universe u

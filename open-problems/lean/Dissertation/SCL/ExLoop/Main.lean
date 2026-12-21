@@ -15,8 +15,6 @@ structures on `Fin n`, `n ≤ 2^(24|φ|+4)`. So satisfiability and finite satisf
 
 Not formalized (layer 2): the NExpTime upper bound, which needs finite model checking in time
 polynomial in the model; and hardness, which comes from FO² (Grädel–Kolaitis–Vardi 1997).
-
-**Not yet author-audited.**
 -/
 
 universe u

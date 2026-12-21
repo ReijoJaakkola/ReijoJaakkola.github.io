@@ -26,8 +26,6 @@ only meaningful for `π_j ∈ Π_L`. 005 uses `𝒯` only for tables realized in
 **The failing constraint.** When a pair is defective, `leftSep` uses a chosen failing left chase
 requirement (`Classical.choose`). A right failure is handled by exchanging the sides and negating,
 as 005 says after Lemma `int:lem:round`.
-
-**Not yet author-audited.**
 -/
 
 universe u

@@ -15,8 +15,6 @@ are its building blocks.
   `(α ∧ U) ∨ (¬α ∧ W)` (`litTest`).
 * `ref_of_labelFree`: a claim below an `L`-labelled node whose body has no labels refers to that
   node.
-
-**Not yet author-audited** (the gadget definitions).
 -/
 
 universe u

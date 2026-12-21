@@ -24,8 +24,6 @@ values.
 Deviation from the manuscript: the manuscript records bits for the polarity `+` only. We record
 both polarities, which costs a factor `2` in the exponent bound and makes the lemma hold at every
 position (positions of polarity `−` at quantifiers are unreachable in strong negation normal form).
-
-**Not yet author-audited.**
 -/
 
 universe u

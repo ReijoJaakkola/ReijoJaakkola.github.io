@@ -26,8 +26,6 @@ Main results:
   quantifier-free formula sees.
 * `model_sat`: the model satisfies the normal form.
 * `exists_small_model_nf`: a finite model with an explicit size bound.
-
-**Not yet author-audited.**
 -/
 
 universe u

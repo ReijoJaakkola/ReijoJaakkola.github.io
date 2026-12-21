@@ -26,8 +26,6 @@ operators `\`, `∪` of p. 63 are not needed for Question 2.
   evaluated at `b j.succ`.
 * Kripke models have non-empty domains (p. 62). `Satisfiable` is pointed satisfiability.
 * Subformula *occurrences* are addressed by paths (`List ℕ`, read from the root), as for SCL.
-
-**Not yet author-audited.**
 -/
 
 universe u v

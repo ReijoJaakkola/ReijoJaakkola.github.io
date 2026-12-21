@@ -15,8 +15,6 @@ import Mathlib.Data.Fin.VecNotation
   first-order sentence "there is a greatest element, and every element with a predecessor has an
   immediate predecessor" (`omegaF`). The manuscript uses the abstract reachability test instead;
   any definition of `B_ω` serves.
-
-**Not yet author-audited.**
 -/
 
 namespace Dissertation

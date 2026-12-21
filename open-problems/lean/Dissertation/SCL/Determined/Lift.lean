@@ -15,8 +15,6 @@ players (`Gadgets.lean`): a wrong disjunct of the dispatch, a wrong value for a 
 wrong literal guess can each be challenged by the opponent, who then wins at once. The manuscript
 asserts this ("Hence each winning race strategy lifts to a winning SCL strategy of the same
 player"); here it is checked case by case, for the Falsifier as well as the Verifier.
-
-**Not yet author-audited** (`Z`, `StepCond`).
 -/
 
 universe u

@@ -10,7 +10,7 @@ AI-written manuscript · Curated by Reijo Jaakkola · December 14, 2026
 
 **Status.** Partial answer, written by AI. Not peer reviewed and not independently verified.
 
-**Lean formalization.** Proved: the construction and the decision test (`UGF.cip`, `UGF.entails_iff`), the upper bounds on size and quantifier rank (`UGF.ordinaryupper`, `UGF.rank`) and on DAG-size for bounded arity (`UGF.common`, `UGF.bounded`), and the lower bounds (`UGF.lower`). Not formalized: the corollary for a bounded number of variables per guard, the reduction to propositional interpolation and its corollary, and the running times. The Lean code is also written by AI, and its definitions have not yet been checked. See the [Lean folder](https://github.com/ReijoJaakkola/ReijoJaakkola.github.io/tree/main/open-problems/lean).
+**Lean formalization.** Proved: the construction and the decision test (`UGF.cip`, `UGF.entails_iff`), the upper bounds on size and quantifier rank (`UGF.ordinaryupper`, `UGF.rank`) and on DAG-size for bounded arity (`UGF.common`, `UGF.bounded`), and the lower bounds (`UGF.lower`). Not formalized: the corollary for a bounded number of variables per guard, the reduction to propositional interpolation and its corollary, and the running times. The Lean code, definitions included, is also written by AI. See the [Lean folder](https://github.com/ReijoJaakkola/ReijoJaakkola.github.io/tree/main/open-problems/lean).
 
 **Abstract.** Craig interpolants for the uniform one-dimensional guarded fragment have doubly exponential size, exponential quantifier rank and, for bounded arity, exponential DAG-size, and lower bounds of the same exponential height hold. For unbounded arity, the DAG-size question is tied to open problems in circuit complexity.
 

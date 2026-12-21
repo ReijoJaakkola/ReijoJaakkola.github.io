@@ -39,8 +39,6 @@ Results:
 
 Not formalized (layer 2): that the procedure runs in deterministic exponential time on a machine,
 and the ExpTime lower bound, which the manuscript takes from `ML + ⟨E⟩` [arXiv Proposition 2].
-
-**Not yet author-audited** (the definitions `IsType`, `Allowed`, `Supported`, `Final`).
 -/
 
 universe u

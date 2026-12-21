@@ -16,8 +16,6 @@ This is a reorganization. Its least fixed point holds exactly at pairs of equal 
 
 The two orders are given by templates (`Tmpl`) that are correct for surjections onto well-orders
 (`Tmpl.Valid`), as in Lemma `ord:interpret`.
-
-**Not yet author-audited.**
 -/
 
 universe u

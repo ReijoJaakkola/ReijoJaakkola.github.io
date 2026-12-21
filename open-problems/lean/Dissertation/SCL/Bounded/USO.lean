@@ -22,8 +22,6 @@ The proof goes through Theorem 4.21. `φ` holds iff `δ ∨ ∃z ∃o (z ≠ o �
 
 The tags `z`, `o` are quantified universally inside the scope of `X`. For each choice
 `z ≠ o` the fixed point at `ū` says that `φ` holds (`ToLFP1.sat_lfp_holds`), so all choices agree.
-
-**Not yet author-audited.**
 -/
 
 universe u

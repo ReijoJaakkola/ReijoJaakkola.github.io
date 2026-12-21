@@ -17,8 +17,6 @@ of this logic compiles into SCL (`PF/Compile.lean`).
   arities of the free ones), that fixed-point variables are distinct and that `|x̄| = |ū|`.
 * `[LFP_{X,x̄} φ](ū)` is true iff `s(ū)` lies in every relation `P` closed under the operator of
   `φ`: the least fixed point (`lfpF_post`, `lfpF_pre`, `lfpF_least`).
-
-**Not yet author-audited.**
 -/
 
 universe u

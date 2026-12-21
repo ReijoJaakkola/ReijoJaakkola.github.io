@@ -19,8 +19,6 @@ reference formula) ends the play with neither player winning (Definition 4.8); i
 self-loop, so neither player has a winning strategy through it.
 
 `Holds I φ s` is Definition 4.9: the Verifier has a winning strategy from the initial position.
-
-**Not yet author-audited.**
 -/
 
 universe u

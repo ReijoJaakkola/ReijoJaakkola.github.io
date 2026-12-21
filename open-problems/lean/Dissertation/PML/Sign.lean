@@ -31,8 +31,6 @@ steps are isolated as lemmas:
 
 Not formalized (layer 2): that `red` runs in polynomial time, and the ExpTime lower bound, which
 the manuscript takes from `PML(¬)` [arXiv Theorem 4].
-
-**Not yet author-audited** (`tr`, `Dia.test`, `pairCond`, `red`).
 -/
 
 universe u

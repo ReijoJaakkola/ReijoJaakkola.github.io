@@ -25,7 +25,7 @@ Main results:
 * `Arena.attrUntil_transfer`: winning transfers along a simulation of arenas, which is how the
   manuscripts' "follow the same strategy in another structure" steps are formalized.
 
-**Not yet author-audited.** One choice is made explicit here: the dissertation calls any function
+One choice is made explicit here: the dissertation calls any function
 `V_i → V` a strategy; we require that it picks a legal move at each non-dead-end position.
 Otherwise a strategy choosing a non-move would vacuously "win", since no play could continue.
 -/

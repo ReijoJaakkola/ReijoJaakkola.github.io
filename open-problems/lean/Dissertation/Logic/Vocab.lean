@@ -6,8 +6,6 @@ import Mathlib.Data.Fin.Basic
 The dissertation works with relational vocabularies throughout (cf. the footnote on p. 94). A
 structure is a domain together with an interpretation of every relation symbol. Domains are
 types; non-emptiness is assumed explicitly where a result needs it.
-
-**Not yet author-audited.**
 -/
 
 universe u

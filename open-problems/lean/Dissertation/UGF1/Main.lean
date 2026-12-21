@@ -17,8 +17,6 @@ symbols.
   of atoms on at most `w` positions (`Setup.Wit.card_le`), and over assignments into them. It
   never quantifies over models.
 * `cip` is **Theorem `int:thm:cip`**.
-
-**Not yet author-audited.**
 -/
 
 universe u

@@ -32,8 +32,6 @@ The proof follows 005's Steps 1–4.
 * `top_sim`, `trace_core` (Steps 1 and 4): a minimal distinguishing closed subformula is a block
   `η`. Some address `v` has a `P`-trace `p` of `η` with `p(v) = ε` and a `Q`-trace `q` with
   `q(v) = w`. Then `w = q(p⁻¹(ε))` lies in the set `cand ℓ θ` of at most `s³` candidates.
-
-**Not yet author-audited.**
 -/
 
 namespace Dissertation

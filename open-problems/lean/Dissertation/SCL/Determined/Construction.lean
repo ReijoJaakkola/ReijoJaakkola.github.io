@@ -23,8 +23,6 @@ one-element structures are small. The theorem proved is the manuscript's.
 
 Registers: `zr = 0` and `orr = 1` hold `z` and `o`; `bit j = j + 2` for `j < K`; variable `x` of
 component `k` is held in `reg K k x = K + 2 + 2x + k`.
-
-**Not yet author-audited.**
 -/
 
 universe u

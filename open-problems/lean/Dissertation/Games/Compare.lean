@@ -15,8 +15,6 @@ winning positions of rank `< a` (`mem_stage_iff_rk`).
   simultaneous equations, with `L` substituted into `S`.
 * Every rank below a realized rank is realized (`exists_rk_eq`). This is the manuscript's "rank
   realization observation".
-
-**Not yet author-audited.**
 -/
 
 universe u

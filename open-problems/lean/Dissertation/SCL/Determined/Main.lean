@@ -33,9 +33,6 @@ the one-element structures (`Small.lean`).
 * `determined_equivalent_of`: the manuscript's theorem, from `NegClosedFin`.
 * `theta_label_claim`: an instance with no hypothesis. For the undetermined sentence `L C_L`, the
   sentence `θ` is won by the Falsifier on every non-empty structure.
-
-**Not yet author-audited** (`NegClosedFin`, the statements of `theta_correct` and
-`determined_equivalent_of`).
 -/
 
 universe u

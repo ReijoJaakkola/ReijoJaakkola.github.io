@@ -19,8 +19,6 @@ root says that the root is not in `S_r`. `third c c'` says that the position at 
 structures, where the races cannot be played.
 
 This file has the definitions, the layout of variables and the proof that `psi φ` is a sentence.
-
-**Not yet author-audited** (all definitions).
 -/
 
 universe u

@@ -24,7 +24,7 @@ and Aguilera–Pakhomov Lemma 23 (JLMS 107(3), 2023; arXiv:2109.11652 §6, p. 19
 verbatim 2026-12-18). STATUS.md must say that the manuscript's σ_lf statement depends on that
 lemma and is not formalized, and that the formalized Part I uses no cited result.
 
-## Definitions to audit
+## Definitions
 
 * `Arena.RankLT i v α` (`Games/StrategyRank.lean`, **done**): some winning positional strategy
   has a play tree (root `[v]`, leaves rank 0) of rank `< α`; `rankLT_iff_mem_stage`.

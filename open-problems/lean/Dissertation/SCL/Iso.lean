@@ -5,8 +5,6 @@ import Dissertation.SCL.Game
 
 Truth in the evaluation game is preserved by bijections of the domain, also across universes.
 This moves a finite model onto `Fin n`, and back.
-
-**Not yet author-audited.**
 -/
 
 universe u v

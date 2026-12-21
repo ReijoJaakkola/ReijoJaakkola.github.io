@@ -18,8 +18,6 @@ in `UGF₁` (Definition `int:def:ugf`): the formulas of GF that are uniform and 
   `isUGF1_of_boolComb`: a Boolean combination of *pieces* over `X` is in UGF₁. A piece is a UGF₁
   formula with free variables in `X` that has at most one free variable, is an equality, or is a
   relational atom on exactly the variables `X`.
-
-**Not yet author-audited.**
 -/
 
 universe u v

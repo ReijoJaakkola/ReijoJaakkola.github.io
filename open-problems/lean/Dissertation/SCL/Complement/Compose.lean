@@ -14,8 +14,6 @@ self-contained parts.
   larger formula, is the evaluation game of the subformula alone.
 * `holds_conj`, `holds_disj`, `holds_ex`, `holds_all` and their list versions: on label-closed
   parts, game truth commutes with the positive connectives and quantifiers.
-
-**Not yet author-audited** (`LabelClosed`).
 -/
 
 universe u

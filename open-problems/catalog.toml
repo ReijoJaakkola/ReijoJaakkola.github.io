@@ -5,7 +5,7 @@
 # A family is one open problem, stated explicitly in a paper or the dissertation.
 #   quote / quote_tex          verbatim quotation (Markdown / LaTeX); "[…]" marks omissions
 #   statement / statement_tex  used instead of a quotation when none has been checked yet
-#   status                     "candidate" (claims a full answer) or "partial"
+#   status                     "candidate" (claims a full answer), "partial", or "formalized" (the answer is proved in Lean)
 #   lean_short, lean           optional: how much of the answer is proved in Lean (open-problems/lean),
 #                              as a word for the table of CONTENTS.md and as a Markdown paragraph
 # Strings in ''' ... ''' are literal: backslashes are kept as typed.
@@ -21,6 +21,7 @@ path = "open-problems"
 [status]
 candidate = "Candidate answer, written by AI. Not peer reviewed and not independently verified."
 partial = "Partial answer, written by AI. Not peer reviewed and not independently verified."
+formalized = "Answer written by AI and proved in Lean; the Lean code, definitions included, is also written by AI. Not peer reviewed."
 
 # ---------------------------------------------------------------- 001
 [[family]]
@@ -90,9 +91,9 @@ source_tex = '''R.~Jaakkola, \emph{Results on Computational Logics: Complexity, 
 quote = "Does every satisfiable sentence φ of UGF have a model of size at most exponential with respect to the size of φ? We expect the answer to be yes and this would yield a new proof for the fact that the satisfiability problem for UGF is NExpTime-complete."
 quote_tex = '''Does every satisfiable sentence $\varphi$ of UGF have a model of size at most exponential with respect to the size of $\varphi$? We expect the answer to be yes and this would yield a new proof for the fact that the satisfiability problem for UGF is \textsc{NExpTime}-complete.'''
 answer = "Yes. Every satisfiable sentence has a finite model whose size is at most exponential in the length of the sentence."
-status = "candidate"
+status = "formalized"
 lean_short = "Proved"
-lean = "Proved: every satisfiable UGF sentence φ, with relation symbols of positive arity, has a finite model with at most 2^(2^21·(|φ|+1)^6) elements (`UGF.ugf_exponential_model_property`). The normal form from FoSSaCS 2022 (Lemma 6), which the manuscript cites, is proved too."
+lean = "Proved: every satisfiable UGF sentence φ, with relation symbols of positive arity, has a finite model with at most 2^(2^21·(|φ|+1)^6) elements (`UGF.ugf_exponential_model_property`). The proof includes the Scott normal form of the dissertation (Lemma 2.27), so it assumes no cited result."
 
 [[family.manuscript]]
 folder = "Exponential-Models-for-UGF-December-14-2026"
@@ -215,7 +216,7 @@ source_tex = '''R.~Jaakkola, \emph{Results on Computational Logics: Complexity, 
 quote = "Is every sentence of SCL equivalent over finite structures to a sentence of SCL which is determined in every finite structure?"
 quote_tex = '''Is every sentence of SCL equivalent over finite structures to a sentence of SCL which is determined in every finite structure?'''
 answer = "Yes. Over finite structures, every SCL sentence is equivalent to one whose evaluation games are determined. The proof interleaves the evaluation game with a reachability game for the complement."
-status = "candidate"
+status = "formalized"
 lean_short = "Proved"
 lean = "Proved, for finite vocabularies and finite non-empty structures, without assuming any cited result (`SCL.Determined.determined_equivalent`). The manuscript obtains closure of SCL under negation on finite structures from Theorem 4.21 of the dissertation and a theorem of Immerman. The Lean proof instead compares the stages of evaluation games inside SCL."
 
@@ -258,7 +259,7 @@ answer = "The least lightface Σ¹₁-reflecting ordinal, defined by parameter-f
 note = "The dissertation does not define α-bounded games for infinite α. The manuscript bounds Verifier's winning rank by α, as in the seminar talk *Expressing boundedness in static computational logic* (January 2025), and shows that this agrees with the dissertation's bounded SCL at α = ω."
 status = "candidate"
 lean_short = "Partly"
-lean = "Part I is proved (`Bounded.part1`): the separating ordinal is the least α such that no SCL sentence defines, among well-orders, those of type below α. It is also the least such α for ∀SO, and it is a countable limit ordinal greater than ω. Theorem 4.21 of the dissertation (SCL ≡ LFP₁, with polynomial translations) is proved on the way. The identification with the least lightface Σ¹₁-reflecting ordinal is not formalized: it depends on Lemma 23 of Aguilera and Pakhomov (2023)."
+lean = "Part I is proved (`Bounded.part1`): the separating ordinal is the least α such that no SCL sentence defines, among well-orders, those of type below α. It is also the least such α for ∀SO, and it is a countable limit ordinal greater than ω. The proof includes Theorem 4.21 of the dissertation (SCL ≡ LFP₁, with polynomial translations). The identification with the least lightface Σ¹₁-reflecting ordinal is not formalized: it depends on Lemma 23 of Aguilera and Pakhomov (2023)."
 
 [[family.manuscript]]
 folder = "SCL-Separating-Ordinal-December-14-2026"

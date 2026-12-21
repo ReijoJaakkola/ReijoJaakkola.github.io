@@ -2,7 +2,7 @@
 
 ## December 21, 2026: Lean formalizations
 
-New folder [lean/](https://github.com/ReijoJaakkola/ReijoJaakkola.github.io/tree/main/open-problems/lean): a Lean formalization of the answers proposed to the five questions in Chapter 5 of my dissertation (problems 003, 004, 010, 011 and 012), in part, and of parts of problem 005. [CONTENTS.md](CONTENTS.md) has a new column *Lean*. For these six problems, CONTENTS.md and the README of the manuscript say what is proved. The manuscripts are unchanged.
+New folder [lean/](https://github.com/ReijoJaakkola/ReijoJaakkola.github.io/tree/main/open-problems/lean): a Lean formalization of the answers proposed to the five questions in Chapter 5 of my dissertation (problems 003, 004, 010, 011 and 012), in part, and of parts of problem 005. [CONTENTS.md](CONTENTS.md) has a new column *Lean*. For these six problems, CONTENTS.md and the README of the manuscript say what is proved. Problems 004 and 010, whose answers are proved in full, have the new status *Formalized*; the title pages of their PDFs say so. The text of the manuscripts is unchanged.
 
 ## December 14, 2026: first release
 

@@ -34,8 +34,6 @@ iff `θ` is true under every interpretation of `X̄`.
 truth values and function values. Here the Falsifier's first-order choices are recorded instead,
 under keys made of the node and the registers. This makes its strategy positional and replaces the
 Skolem functions. As in the manuscript, the Verifier loses an infinite play.
-
-**Not yet author-audited.**
 -/
 
 universe u

@@ -27,8 +27,6 @@ SCL-definable, and with the least such `α` for universal second-order logic.
 
 Domains are in `Type` and ordinals in `Ordinal.{0}` in `BoundedLE`, `CutDefSCL`, `CutDefUSO` and
 `Part1`: all notions use one universe.
-
-**Not yet author-audited.**
 -/
 
 universe u

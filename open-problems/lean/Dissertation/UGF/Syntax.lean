@@ -19,8 +19,6 @@ Definitions follow Jaakkola, *Uniform Guarded Fragments* (FoSSaCS 2022; arXiv 21
 * Relative `X`-atoms (Definition 2) and uniformity (Definition 3) are formalized literally: every
   subformula `ψ` is a Boolean combination (by `¬`, `∧`) of relative `Free(ψ)`-atoms.
 * `size` counts symbols: an atom `R(x̄)` has size `ar(R) + 1`.
-
-**Not yet author-audited.**
 -/
 
 universe u

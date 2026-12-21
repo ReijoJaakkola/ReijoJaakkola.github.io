@@ -24,8 +24,6 @@ translation (`Inv`):
   operator, so they contain the least fixed point.
 * `compile_sound`: if the position is in stage `α` of the attractor, the formula is true. At a fixed
   point this is an induction on the stage of the label position.
-
-**Not yet author-audited.**
 -/
 
 universe u
