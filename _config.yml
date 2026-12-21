@@ -4,3 +4,4 @@ kramdown:
 exclude:
   - cqc-lean
   - flt-pa
+  - open-problems/lean

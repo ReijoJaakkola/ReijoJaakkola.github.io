@@ -10,6 +10,8 @@ AI-written manuscript · Curated by Reijo Jaakkola · December 14, 2026
 
 **Status.** Candidate answer, written by AI. Not peer reviewed and not independently verified.
 
+**Lean formalization.** Proved: a satisfiable sentence φ has a model with at most 2^(24\|φ\|+4) elements, so satisfiability and finite satisfiability coincide (`SCL.ExLoop.sat_iff_fin`). NExpTime membership and hardness are not formalized. The Lean code is also written by AI, and its definitions have not yet been checked. See the [Lean folder](https://github.com/ReijoJaakkola/ReijoJaakkola.github.io/tree/main/open-problems/lean).
+
 **Abstract.** Satisfiability for the existentially looping two-variable fragment of static computation logic is NExpTime-complete. Choosing rank-minimizing representatives gives models of exponential size.
 
 **Source.** The text is in [build/body.tex](build/body.tex), with [abstract.tex](build/abstract.tex) and [references.tex](build/references.tex). The title page `build/paper.tex` is generated from [catalog.toml](../../catalog.toml). To rebuild the PDF, run `python _tools/build_open_problems.py` from the repository root; it needs [Tectonic](https://tectonic-typesetting.github.io/).

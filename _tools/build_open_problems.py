@@ -13,6 +13,10 @@ was stated) and their manuscripts. Each manuscript lives in open-problems/prepri
                  is in abstract.tex, body.tex and references.tex, which are edited by hand.
 A manuscript whose build/ has no body.tex is used as is: its paper.pdf is not rebuilt.
 
+The optional fields lean_short and lean of a family say how much of its answer is proved in
+Lean, in open-problems/lean. They appear in CONTENTS.md and in the manuscript READMEs, not in
+the PDFs. This script does not build the Lean code.
+
 The PDFs are compiled with Tectonic, looked up on PATH and in %LOCALAPPDATA%/Programs/tectonic.
 A manuscript fails the build if its log reports an undefined reference or citation, or a
 missing character.
@@ -100,6 +104,25 @@ def manuscript_url(cat, folder, name="paper.pdf"):
     return "%s/blob/main/%s/preprints/%s/%s" % (c["repo"], c["path"], folder, name)
 
 
+def lean_url(cat):
+    c = cat["collection"]
+    return "%s/tree/main/%s/lean" % (c["repo"], c["path"])
+
+
+def escape_pipes(text):
+    # The site's Markdown (kramdown) reads a paragraph line containing "|" as a table row.
+    # "\|" renders as "|" there and on GitHub. Code spans, between backticks, are left alone.
+    parts = text.split("`")
+    return "`".join(p if i % 2 else p.replace("|", "\\|") for i, p in enumerate(parts))
+
+
+def lean_lines(cat, fam, standalone=False):
+    if not fam.get("lean"):
+        return []
+    caveat = " The Lean code is also written by AI, and its definitions have not yet been checked." if standalone else ""
+    return ["**Lean formalization.** %s%s See the [Lean folder](%s)." % (escape_pipes(fam["lean"]), caveat, lean_url(cat)), ""]
+
+
 # ---------------------------------------------------------------- PDFs
 
 def write_paper_tex(cat, fam, ms, build):
@@ -169,6 +192,7 @@ def write_manuscript_readme(cat, fam, ms):
         source_line(fam),
         "**Status.** %s" % cat["status"][fam["status"]],
         "",
+        *lean_lines(cat, fam, standalone=True),
         "**Abstract.** %s" % ms["abstract"],
         "",
         "**Source.** The text is in [build/body.tex](build/body.tex), with [abstract.tex](build/abstract.tex) "
@@ -193,23 +217,29 @@ def write_contents(cat):
     titles = {ms["folder"]: ms for f in fams for ms in f["manuscript"]}
     where = ("my papers and doctoral dissertation" if any(f["source_short"] == "Dissertation" for f in fams)
              else "my papers")
+    lean_note = (" The column *Lean* says how much of an answer is proved in the proof assistant Lean "
+                 "([Lean folder](%s)). The Lean code is also written by AI, and I have not yet checked "
+                 "its definitions." % lean_url(cat)) if any(f.get("lean") for f in fams) else ""
     out = [
         "# Contents",
         "",
         "**%d AI-written manuscripts on %d problems** stated in %s. "
         "*Candidate* means that the manuscripts claim a full answer; *partial* means that they answer "
-        "part of the problem or a restricted case. None of the answers has been independently verified." % (n_ms, len(fams), where),
+        "part of the problem or a restricted case. None of the answers has been independently verified." % (n_ms, len(fams), where)
+        + lean_note,
         "",
-        "| No. | Problem | Stated in | Status | Manuscripts |",
-        "| --- | --- | --- | --- | --- |",
+        "| No. | Problem | Stated in | Status | Lean | Manuscripts |",
+        "| --- | --- | --- | --- | --- | --- |",
     ]
     for f in fams:
-        out.append("| [%s](#f%s) | %s | %s | %s | %d |" % (f["id"], f["id"], f["short"], f["source_short"],
-                                                       f["status"].capitalize(), len(f["manuscript"])))
+        out.append("| [%s](#f%s) | %s | %s | %s | %s | %d |" % (f["id"], f["id"], f["short"], f["source_short"],
+                                                            f["status"].capitalize(), f.get("lean_short", "—"),
+                                                            len(f["manuscript"])))
     for f in fams:
         out += ["", '<a name="f%s"></a>' % f["id"], "", "## %s. %s" % (f["id"], f["title"]), "", source_line(f),
                 "**Proposed answer.** %s" % f["answer"], "",
                 "**Status.** %s." % f["status"].capitalize() + (" %s" % f["note"] if f.get("note") else ""), ""]
+        out += lean_lines(cat, f)
         for ms in f["manuscript"]:
             out += ["- [**%s**](preprints/%s/paper.pdf) · [details and citation](preprints/%s/)  " %
                     (ms["title"], ms["folder"], ms["folder"]), "  %s" % ms["abstract"]]

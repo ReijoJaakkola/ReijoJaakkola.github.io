@@ -10,6 +10,8 @@ AI-written manuscript · Curated by Reijo Jaakkola · December 14, 2026
 
 **Status.** Candidate answer, written by AI. Not peer reviewed and not independently verified.
 
+**Lean formalization.** Proved, for finite vocabularies and finite non-empty structures, without assuming any cited result (`SCL.Determined.determined_equivalent`). The manuscript obtains closure of SCL under negation on finite structures from Theorem 4.21 of the dissertation and a theorem of Immerman. The Lean proof instead compares the stages of evaluation games inside SCL. The Lean code is also written by AI, and its definitions have not yet been checked. See the [Lean folder](https://github.com/ReijoJaakkola/ReijoJaakkola.github.io/tree/main/open-problems/lean).
+
 **Abstract.** On finite structures, every sentence of static computation logic (SCL) is equivalent to one whose evaluation games are determined. The construction interleaves reachability games.
 
 **Source.** The text is in [build/body.tex](build/body.tex), with [abstract.tex](build/abstract.tex) and [references.tex](build/references.tex). The title page `build/paper.tex` is generated from [catalog.toml](../../catalog.toml). To rebuild the PDF, run `python _tools/build_open_problems.py` from the repository root; it needs [Tectonic](https://tectonic-typesetting.github.io/).

@@ -6,6 +6,8 @@
 #   quote / quote_tex          verbatim quotation (Markdown / LaTeX); "[…]" marks omissions
 #   statement / statement_tex  used instead of a quotation when none has been checked yet
 #   status                     "candidate" (claims a full answer) or "partial"
+#   lean_short, lean           optional: how much of the answer is proved in Lean (open-problems/lean),
+#                              as a word for the table of CONTENTS.md and as a Markdown paragraph
 # Strings in ''' ... ''' are literal: backslashes are kept as typed.
 
 [collection]
@@ -69,6 +71,8 @@ quote_tex = '''For instance, one can most likely show that $\mathrm{PML}(p, s, \
 answer = "PML(p, s) + ⟨E⟩ and PML(p, s, ¬) are ExpTime-complete, even with unbounded arities, and PML(I, p, s, ¬, ∩) is ExpTime-complete over bounded signatures. With tuple counting, which the paper expected to stay in ExpTime, the manuscript shows NExpTime-completeness."
 note = "The dissertation asks the question for PML(s, p, ¬) again, as Chapter 5, Question 2 (p. 149)."
 status = "candidate"
+lean_short = "Partly"
+lean = "For the dissertation's Question 2, the mathematical core is proved: satisfiability of PML(p, s, ¬) reduces, with length at most 6(|φ|+1)^4, to PML(p, s) + ⟨E⟩, where a type elimination over at most 2^(6(|φ|+1)^4) candidate types decides it (`PML.q2_decision`, `PML.q2_counts`). ExpTime-completeness and the manuscript's other results are not formalized."
 
 [[family.manuscript]]
 folder = "Polyadic-Boolean-Modal-Logics-December-14-2026"
@@ -87,6 +91,8 @@ quote = "Does every satisfiable sentence φ of UGF have a model of size at most 
 quote_tex = '''Does every satisfiable sentence $\varphi$ of UGF have a model of size at most exponential with respect to the size of $\varphi$? We expect the answer to be yes and this would yield a new proof for the fact that the satisfiability problem for UGF is \textsc{NExpTime}-complete.'''
 answer = "Yes. Every satisfiable sentence has a finite model whose size is at most exponential in the length of the sentence."
 status = "candidate"
+lean_short = "Proved"
+lean = "Proved: every satisfiable UGF sentence φ, with relation symbols of positive arity, has a finite model with at most 2^(2^21·(|φ|+1)^6) elements (`UGF.ugf_exponential_model_property`). The normal form from FoSSaCS 2022 (Lemma 6), which the manuscript cites, is proved too."
 
 [[family.manuscript]]
 folder = "Exponential-Models-for-UGF-December-14-2026"
@@ -105,6 +111,8 @@ quote = "Our existence proofs for interpolants are non-constructive. They theref
 quote_tex = '''Our existence proofs for interpolants are non-constructive. They therefore leave open the computational complexity of constructing such interpolants, as well as the development of decision procedures for the corresponding interpolation problems.'''
 answer = "A type-elimination algorithm constructs interpolants of doubly exponential size and exponential quantifier rank, and of exponential DAG-size for bounded arity, within matching time bounds; lower bounds of the same exponential height hold. For unbounded arity the DAG-size question is tied to open problems in circuit complexity and remains open."
 status = "partial"
+lean_short = "Partly"
+lean = "Proved: the construction and the decision test (`UGF.cip`, `UGF.entails_iff`), the upper bounds on size and quantifier rank (`UGF.ordinaryupper`, `UGF.rank`) and on DAG-size for bounded arity (`UGF.common`, `UGF.bounded`), and the lower bounds (`UGF.lower`). Not formalized: the corollary for a bounded number of variables per guard, the reduction to propositional interpolation and its corollary, and the running times."
 
 [[family.manuscript]]
 folder = "Interpolants-in-UGF1-December-14-2026"
@@ -208,6 +216,8 @@ quote = "Is every sentence of SCL equivalent over finite structures to a sentenc
 quote_tex = '''Is every sentence of SCL equivalent over finite structures to a sentence of SCL which is determined in every finite structure?'''
 answer = "Yes. Over finite structures, every SCL sentence is equivalent to one whose evaluation games are determined. The proof interleaves the evaluation game with a reachability game for the complement."
 status = "candidate"
+lean_short = "Proved"
+lean = "Proved, for finite vocabularies and finite non-empty structures, without assuming any cited result (`SCL.Determined.determined_equivalent`). The manuscript obtains closure of SCL under negation on finite structures from Theorem 4.21 of the dissertation and a theorem of Immerman. The Lean proof instead compares the stages of evaluation games inside SCL."
 
 [[family.manuscript]]
 folder = "Determined-SCL-on-Finite-Structures-December-14-2026"
@@ -226,6 +236,8 @@ quote = "Is the satisfiability problem of existentially looping SCL<sup>2</sup> 
 quote_tex = '''Is the satisfiability problem of existentially looping $\mathrm{SCL}^2$ decidable? If this were the case, it would be to the best of our knowledge the first decidable extension of $\mathrm{FO}^2$ with recursion.'''
 answer = "Yes. Satisfiability and finite satisfiability are NExpTime-complete, and every satisfiable sentence has a model of exponential size."
 status = "candidate"
+lean_short = "Partly"
+lean = "Proved: a satisfiable sentence φ has a model with at most 2^(24|φ|+4) elements, so satisfiability and finite satisfiability coincide (`SCL.ExLoop.sat_iff_fin`). NExpTime membership and hardness are not formalized."
 
 [[family.manuscript]]
 folder = "Existentially-Looping-SCL2-December-14-2026"
@@ -245,6 +257,8 @@ quote_tex = '''It is straightforward to generalize finite bounded evaluation gam
 answer = "The least lightface Σ¹₁-reflecting ordinal, defined by parameter-free existential second-order reflection over the constructible hierarchy."
 note = "The dissertation does not define α-bounded games for infinite α. The manuscript bounds Verifier's winning rank by α, as in the seminar talk *Expressing boundedness in static computational logic* (January 2025), and shows that this agrees with the dissertation's bounded SCL at α = ω."
 status = "candidate"
+lean_short = "Partly"
+lean = "Part I is proved (`Bounded.part1`): the separating ordinal is the least α such that no SCL sentence defines, among well-orders, those of type below α. It is also the least such α for ∀SO, and it is a countable limit ordinal greater than ω. Theorem 4.21 of the dissertation (SCL ≡ LFP₁, with polynomial translations) is proved on the way. The identification with the least lightface Σ¹₁-reflecting ordinal is not formalized: it depends on Lemma 23 of Aguilera and Pakhomov (2023)."
 
 [[family.manuscript]]
 folder = "SCL-Separating-Ordinal-December-14-2026"

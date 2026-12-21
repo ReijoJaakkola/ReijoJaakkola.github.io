@@ -10,6 +10,8 @@ AI-written manuscript · Curated by Reijo Jaakkola · December 14, 2026
 
 **Status.** Candidate answer, written by AI. Not peer reviewed and not independently verified.
 
+**Lean formalization.** Proved: every satisfiable UGF sentence φ, with relation symbols of positive arity, has a finite model with at most 2^(2^21·(\|φ\|+1)^6) elements (`UGF.ugf_exponential_model_property`). The normal form from FoSSaCS 2022 (Lemma 6), which the manuscript cites, is proved too. The Lean code is also written by AI, and its definitions have not yet been checked. See the [Lean folder](https://github.com/ReijoJaakkola/ReijoJaakkola.github.io/tree/main/open-problems/lean).
+
 **Abstract.** Every satisfiable sentence of the uniform guarded fragment has a finite model of exponential size. The construction assembles finite witnesses by controlling the exact supports of relational atoms, which uniformity makes possible.
 
 **Source.** The text is in [build/body.tex](build/body.tex), with [abstract.tex](build/abstract.tex) and [references.tex](build/references.tex). The title page `build/paper.tex` is generated from [catalog.toml](../../catalog.toml). To rebuild the PDF, run `python _tools/build_open_problems.py` from the repository root; it needs [Tectonic](https://tectonic-typesetting.github.io/).

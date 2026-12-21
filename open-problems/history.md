@@ -1,5 +1,9 @@
 # History
 
+## December 21, 2026: Lean formalizations
+
+New folder [lean/](https://github.com/ReijoJaakkola/ReijoJaakkola.github.io/tree/main/open-problems/lean): a Lean formalization of the answers proposed to the five questions in Chapter 5 of my dissertation (problems 003, 004, 010, 011 and 012), in part, and of parts of problem 005. [CONTENTS.md](CONTENTS.md) has a new column *Lean*. For these six problems, CONTENTS.md and the README of the manuscript say what is proved. The manuscripts are unchanged.
+
 ## December 14, 2026: first release
 
 18 manuscripts on 15 problems. They were previously chapters of the Math Slop archive on this site (December 12, 2026). Changes made when splitting them into standalone papers:

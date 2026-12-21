@@ -10,6 +10,8 @@ AI-written manuscript · Curated by Reijo Jaakkola · December 14, 2026
 
 **Status.** Candidate answer, written by AI. Not peer reviewed and not independently verified.
 
+**Lean formalization.** Part I is proved (`Bounded.part1`): the separating ordinal is the least α such that no SCL sentence defines, among well-orders, those of type below α. It is also the least such α for ∀SO, and it is a countable limit ordinal greater than ω. Theorem 4.21 of the dissertation (SCL ≡ LFP₁, with polynomial translations) is proved on the way. The identification with the least lightface Σ¹₁-reflecting ordinal is not formalized: it depends on Lemma 23 of Aguilera and Pakhomov (2023). The Lean code is also written by AI, and its definitions have not yet been checked. See the [Lean folder](https://github.com/ReijoJaakkola/ReijoJaakkola.github.io/tree/main/open-problems/lean).
+
 **Abstract.** The least countable ordinal α for which static computation logic (SCL) with Verifier's winning rank bounded by α is not expressible in unbounded SCL is the least lightface Σ¹₁-reflecting ordinal, defined by parameter-free existential second-order reflection over the constructible hierarchy.
 
 **Source.** The text is in [build/body.tex](build/body.tex), with [abstract.tex](build/abstract.tex) and [references.tex](build/references.tex). The title page `build/paper.tex` is generated from [catalog.toml](../../catalog.toml). To rebuild the PDF, run `python _tools/build_open_problems.py` from the repository root; it needs [Tectonic](https://tectonic-typesetting.github.io/).
