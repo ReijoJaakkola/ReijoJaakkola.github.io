@@ -14,3 +14,11 @@ import OpenProblems.FO.Basic
 import OpenProblems.AlgFinite.Basic
 import OpenProblems.AlgFinite.Bijections
 import OpenProblems.AlgFinite.Reduction
+import OpenProblems.DescGraph.Syntax
+import OpenProblems.DescGraph.Count
+import OpenProblems.DescGraph.Upper
+import OpenProblems.DescGraph.Polycomp
+import OpenProblems.DescGraph.Graph
+import OpenProblems.DescGraph.Circuit
+import OpenProblems.DescGraph.Full
+import OpenProblems.CF.Main

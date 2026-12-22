@@ -16,8 +16,8 @@
 | [010](#f010) | Determined SCL sentences, finite structures | Dissertation | Formalized | Proved | 1 |
 | [011](#f011) | Existentially looping SCL² | Dissertation | Candidate | Partly | 1 |
 | [012](#f012) | Separating ordinal for bounded SCL | Dissertation | Candidate | Partly | 1 |
-| [013](#f013) | Counterfactual explanations | JELIA 2025 | Candidate | — | 1 |
-| [014](#f014) | Average-case description complexity | STACS 2023 | Candidate | — | 2 |
+| [013](#f013) | Counterfactual explanations | JELIA 2025 | Candidate | Partly | 1 |
+| [014](#f014) | Average-case description complexity | STACS 2023 | Candidate | Partly | 2 |
 | [015](#f015) | Description complexity of unary structures | CSL 2025 | Candidate | — | 1 |
 
 <a name="f001"></a>
@@ -233,6 +233,8 @@
 
 **Status.** Candidate.
 
+**Lean formalization.** The mathematical content is proved, for both problems and every row of the classification (`CF.row1_upper` to `CF.row4_lower`). Witness bounds: every yes-instance has a feasible triple over the input symbols of cost at most the budget, and, depending on the row, at most \|s\| + n or n·2ⁿ + n, where n is the number of input symbols. Reductions, with explicit size bounds: from shortest implicants (rows 1 and 3), from ∃∀-SAT (row 2) and from succinct 3-SAT with a budget written in binary (row 4). Also proved: Lemma `exp:lem:marker` (the optimum is si(F) + 2), Proposition `exp:prop:dnf` as a witness bound and a reduction, and inequality (1). Not formalized: the complexity classes and running times. The hardness of the source problems is not stated. See the [Lean folder](https://github.com/ReijoJaakkola/ReijoJaakkola.github.io/tree/main/open-problems/lean).
+
 - [**Complexity of counterfactual explanations and differences**](preprints/Counterfactual-Explanations-December-14-2026/paper.pdf) · [details and citation](preprints/Counterfactual-Explanations-December-14-2026/)  
   Two counterfactual explanation problems for propositional formulas are Σ₂ᵖ-complete, except for arbitrary inputs with CNF outputs and a size budget written in binary, where they are NExpTime-complete.
 
@@ -247,6 +249,8 @@
 **Proposed answer.** Θ(n²/log n) for graphs, and Θ(nʳ/log n) for every vocabulary of maximum arity r ≥ 2, both in the worst case and on average. Constructing explicit graphs of maximal description complexity would give strong Boolean circuit lower bounds; that question remains open.
 
 **Status.** Candidate.
+
+**Lean formalization.** Proved, with explicit constants: every n-element structure over a vocabulary of maximum arity r ≥ 2 has a sentence of size O(nʳ/log n) defining it among all structures, and the maximum and the expected description complexity are Ω(nʳ/log n), for uniform labeled structures, uniform isomorphism classes and the biased law (`DescGraph.polycomp_upper`, `DescGraph.polycomp_max`, `DescGraph.polycomp_avg_labeled`, `DescGraph.polycomp_avg_classes`, `DescGraph.polycomp_biased`). For graphs: the upper bound O(n²/log n), and the lower bound Ω(n²/log n) for almost all labeled and almost all unlabeled graphs (`DescGraph.graph_almost_all_labeled`, `DescGraph.graph_almost_all_unlabeled`). Also proved: C_FO(G) = O(n log n + s) for adjacency circuits of size s with bounded fan-in, and the resulting circuit lower bounds Ω(2^m/m) at all large input lengths m (`DescGraph.circuit_upper`, `DescGraph.circuit_lower_family`). Sizes are measured in negation normal form; with ¬, ∧, ∨, → at unit cost, or counting symbols, the bounds change by constant factors. Not formalized: the lower bounds for a syntax with a unit-cost biconditional, and the membership of the constructed language in E. See the [Lean folder](https://github.com/ReijoJaakkola/ReijoJaakkola.github.io/tree/main/open-problems/lean).
 
 - [**Graph description complexity**](preprints/Graph-Description-Complexity-December-14-2026/paper.pdf) · [details and citation](preprints/Graph-Description-Complexity-December-14-2026/)  
   How long must a first-order sentence be to define a given graph up to isomorphism? Encoding Lupanov's rectangle decomposition gives O(n²/log n) for every n-vertex graph, and almost all graphs need that much. Constructing such graphs explicitly would give strong Boolean circuit lower bounds.

@@ -28,6 +28,7 @@ The folder [lean/](https://github.com/ReijoJaakkola/ReijoJaakkola.github.io/tree
 - Question 5 (problem 012): Part I is proved. It characterizes the separating ordinal by the definability of well-orders. The identification with the least lightface Σ¹₁-reflecting ordinal is not formalized, and it depends on Lemma 23 of Aguilera and Pakhomov (2023).
 - Problem 005, which is not one of the five questions: parts of the manuscript are proved.
 - Problems 001 and 002: parts are proved. For 001, the reduction behind the undecidability of finite satisfiability. For 002, the reduction behind the lower bound, and Theorem 6.13 of my Master's thesis, the small-model theorem that the upper bound cites. The proof of that theorem in the thesis has a gap; the Lean proof uses another construction.
+- Problems 013 and 014: the mathematical content is proved. For 013, the witness bounds and the reductions behind the classification; for 014, the description-complexity bounds, with explicit constants (except the lower bounds for a syntax with a unit-cost biconditional). The complexity classes are not formalized.
 
 The table in [CONTENTS.md](CONTENTS.md) has a column *Lean*, and the entry of each of these problems says what is proved. The README of the Lean folder lists the theorems and says how to build them.
 

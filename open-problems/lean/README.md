@@ -55,13 +55,15 @@ guard, the reduction to propositional interpolation and its corollary, and the r
 ## Other problems of the collection
 
 The library [OpenProblems](OpenProblems) formalizes parts of the answers to other problems of
-the collection: so far, to problems 001 and 002. The names in this table are in the namespace
-`OpenProblems`.
+the collection: so far, to problems 001, 002, 013 and 014. The names in this table are in the
+namespace `OpenProblems`.
 
 | Problem | Claim | Lean declaration | Status |
 |---|---|---|---|
 | 001 | Finite satisfiability of GRA(s, E, ¬, C, ∩, ∃): the clauses that the proof reduces from (∀v₁v₂ α, ∀v₁∃v₂ β and ∀v₁(U(v₁) → ∃^{=50%}v₂ γ)) translate into the algebra, with predicates of arity at most four and size at most 100\|φ\| + 9. A finite structure satisfies the clauses iff it has an expansion satisfying the translation. The proof includes the lemma on local bijections | [`AlgFinite.red_correct`](OpenProblems/AlgFinite/Reduction.lean), [`AlgFinite.red_finSat`](OpenProblems/AlgFinite/Reduction.lean); lemma: [`AlgFinite.bijections`](OpenProblems/AlgFinite/Bijections.lean) | Proved in part. Not formalized: the upper bound for satisfiability and the reduction of its lower bound |
 | 002 | Lower bound: equality-free monadic first-order logic reduces to closed terms of GRA(I, ¬, J, ∃), preserving satisfiability and finite satisfiability, with quadratic size. Upper bound, in part: Theorem 6.13 of my Master's thesis, the small-model theorem that the manuscript cites: every satisfiable term T of GRA(s, I, ¬, C, ∩, ∃) has a model with at most 2^(9(\|T\|+m+1)²) elements, where m is the largest arity of a subterm of T | [`NoCyclic.red_sat`](OpenProblems/NoCyclic/Lower.lean), [`NoCyclic.red_finSat`](OpenProblems/NoCyclic/Lower.lean), [`NoCyclic.red_size`](OpenProblems/NoCyclic/Lower.lean); Theorem 6.13: [`Ord.thesis_6_13`](OpenProblems/Ord/SmallModel.lean) | Proved in part. The thesis's proof of Theorem 6.13 has a gap, so the Lean proof uses another construction ([STATUS.md](STATUS.md)). Not formalized: the rest of the upper bound |
+| 013 | For both counterfactual explanation problems and every row of the classification: a witness bound (a feasible triple over the input symbols, of cost at most the budget and, depending on the row, at most \|s\| + n or n·2ⁿ + n) and the reduction behind the lower bound (from shortest implicants, ∃∀-SAT or succinct 3-SAT), with explicit size bounds. The proof includes Lemma `exp:lem:marker`, Proposition `exp:prop:dnf` and inequality (1) | [`CF.row1_upper`](OpenProblems/CF/Main.lean) to [`CF.row4_lower`](OpenProblems/CF/Main.lean); [`CF.marker`](OpenProblems/CF/Marker.lean), [`CF.dnf_witness`](OpenProblems/CF/Dnf.lean), [`CF.ineq1`](OpenProblems/CF/Main.lean) | Proved. Σ₂ᵖ- and NExpTime-completeness are not formalized |
+| 014 | Every n-element structure over a vocabulary of maximum arity r ≥ 2 has a defining sentence of size O(nʳ/log n), and the maximum and the expected complexity are Ω(nʳ/log n), for uniform labeled structures, uniform isomorphism classes and the biased law. For graphs: Θ(n²/log n) for almost all labeled and almost all unlabeled graphs, and C_FO(G) = O(n log n + s) for adjacency circuits of size s, with the resulting circuit lower bounds. All constants explicit | [`DescGraph.polycomp_upper`](OpenProblems/DescGraph/Upper.lean), [`DescGraph.polycomp_avg_labeled`](OpenProblems/DescGraph/Polycomp.lean), [`DescGraph.graph_almost_all_unlabeled`](OpenProblems/DescGraph/Graph.lean), [`DescGraph.circuit_upper`](OpenProblems/DescGraph/Circuit.lean), [`DescGraph.circuit_lower_family`](OpenProblems/DescGraph/Circuit.lean) | Proved, with size in negation normal form, with ¬, ∧, ∨, → at unit cost, and by symbol count. Not formalized: the lower bounds for a syntax with a unit-cost ↔, and membership in E |
 
 [STATUS.md](STATUS.md) gives the details, in its section on the rest of the collection.
 
@@ -84,6 +86,8 @@ Those on the other problems use `Dissertation/Logic/Vocab.lean` and these files 
 |---|---|
 | 001 | `GRA/Basic.lean`, `Alg/Basic.lean`; the clauses of the reduction in `AlgFinite/Reduction.lean` |
 | 002 | `GRA/Basic.lean`, `Monadic/Basic.lean`, `NoCyclic/Lower.lean` (the vocabulary of the reduction), `Ord/SmallModel.lean` (the fragment and the arity `maxAr`) |
+| 013 | `CF/Basic.lean` (formulas, size, instances, triples, feasibility, shortest implicants, DNF size); the source problems in `CF/Lower.lean` (∃∀-SAT) and `CF/Succinct.lean` (succinct 3-SAT) |
+| 014 | `FO/Basic.lean` (sentences, size, isomorphism), `DescGraph/Syntax.lean` (`descAll`, `descCard`), `DescGraph/Graph.lean` (`descGraph`, unlabeled graphs), `DescGraph/Polycomp.lean` (isomorphism classes, the biased law), `DescGraph/Circuit.lean` (circuits), `DescGraph/Full.lean` (the other measures) |
 
 ## Building
 

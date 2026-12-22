@@ -279,7 +279,7 @@ All of these build with no `sorry`. `Check.lean` (`lake env lean Check.lean`) pr
 
 The code is a second library, `OpenProblems` (namespace `OpenProblems`). Terms of general relation algebra and their semantics are in `GRA/Basic.lean`, with the manuscripts' conventions for degenerate arities. It builds with no `sorry`. `CheckOpenProblems.lean` (`lake env lean CheckOpenProblems.lean`) prints the axioms of its main theorems: only `propext`, `Classical.choice` and `Quot.sound`. No theorem takes a cited result as a hypothesis.
 
-Formalized so far: parts of 001 and 002.
+Formalized so far: parts of 001 and 002, and the mathematical content of 013 and 014 (for 014 except the lower bounds for a syntax with a unit-cost biconditional).
 
 ### 001: GRA(s, E, ¬, C, ∩, ∃) (`Alg/Basic.lean`, `AlgFinite/*.lean`)
 
@@ -298,6 +298,60 @@ Formalized so far: parts of 001 and 002.
   - The thesis's operator `C` is `cyl` here when its second argument is unary, and `test` when it is nullary, so `ordOps` contains the thesis's algebra. The thesis's constants `⊥` and `⊤` are not terms here. Each can be replaced by `X ∩ ¬X` or `¬(X ∩ ¬X)` for a fresh relation symbol `X` of the same arity.
   - **Lemmas 6.9 and 6.11 of the thesis** (`Ord/Types.lean`). Item 1 of Lemma 6.9, read literally, is false (`lemma_6_9_literal_false`: one ternary relation on two elements). The swap of the last two coordinates, which is what the proofs use, preserves types (`SameType.swap`), and so does item 2 (`SameType.dup`). Lemma 6.11 needs one more hypothesis: the two structures agree on nullary relation symbols (`lemma_6_11`). Without it the lemma fails (`lemma_6_11_needs_nullary`). Neither affects Theorem 6.13: its Lean proof does not use these lemmas, and in the thesis's construction the two structures agree on nullary symbols.
 - **Not formalized yet:** the rest of the upper bound (Lemmas `rot:lem:prod` and `rot:lem:eq`, and the binary arity declarations).
+
+### 013: counterfactual explanations (`CF/*.lean`)
+
+`CF/Basic.lean` has the definitions, following the manuscript's paragraph "Decision problem":
+- propositional formulas, with the manuscript's size (symbol occurrences; `size(⊥) = 0`);
+- instances `(S, φ, ψ)`, with `s = ⋀S`, `A = φ ∧ ¬ψ`, `B = ¬φ ∧ ψ`;
+- triples `(θ, θ′, χ)`, with `E = θ ∧ χ` and `E′ = θ′ ∧ χ`;
+- the feasibility conditions of the two problems (`Feasible`);
+- the threshold question `Yes O π I k`, for the output class `O` (arbitrary formulas or CNFs).
+
+**Theorem `exp:thm:main`, row by row, for both problems** (`CF/Main.lean`: `CF.row1_upper` to `CF.row4_lower`).
+- **Witness bounds.** Every yes-instance has a feasible triple over the input symbols, with a representation of at most `3·cost + 6` nodes. Its cost is at most the budget `k`, and also at most `|s| + n` in rows 1 and 2 (row 2 with CNF inputs) and `n·2ⁿ + n` in row 4, where `n` is the number of input symbols. Feasibility is decidable by evaluation over the assignments.
+- **Reductions.**
+  - Rows 1 and 3 (`siRed`): from Shortest Implicant. The instance has size `|F| + 5` and the budget is at most `|F| + 2`.
+  - Row 2 (`eaRed`): from ∃∀-SAT, with CNF inputs. A 3-DNF matrix gives 4-CNF and 2-CNF inputs. The size is at most `8|Q| + 10` and the budget is `m + 2`.
+  - Row 4 (`cnfRed`): from succinct 3-SAT. The size is at most `2000(m + a + g + 1) + 8`, and the budget, written in binary, is at most `2^(40(m + a + g + 1)) + 1`. `row4_lower_pos` covers the encoding with literal positions.
+- **Lemma `exp:lem:marker`** (`CF.marker`): the optimum is `si(F) + 2`, for every output class that contains the CNFs. Here `s = p` is taken up to equivalence.
+- **Proposition `exp:prop:dnf`** (`CF.dnf_witness`, `CF.Succ.dnfRed_correct`, `CF.Succ.dnfRed_size`): a minimum equivalent DNF has at most `n·2ⁿ` literals, and the reduction from succinct 3-SAT.
+- **Inequality (1)** (`CF.ineq1`), via the cover number `τ` of the hypergraph and the subcube property. `τ = 3·2ᵐ` exactly when the instance is satisfiable.
+- Also proved:
+  - the transfer to the explanation problems (`CF.transfer_opt`);
+  - the three parallel evaluations;
+  - the worked example;
+  - the remark on maximizing `size(χ)`.
+- Not stated:
+  - the complexity classes and the running times, including the `NP^NP` procedure;
+  - the hardness of the source problems: Umans's Shortest Implicant, ∃∀-SAT and succinct 3-SAT.
+
+### 014: description complexity (`DescGraph/*.lean`)
+
+**Measure and notions.** Sentences are those of `FO/Basic.lean`: negation normal form, with unit cost for each literal, binary connective and quantifier. This is the measure of [graph:entropy] that *Beyond graphs* adopts. There are three description complexities:
+- `descAll`: defining among all structures;
+- `descCard`: defining among the structures on `Fin n`;
+- `descGraph`: defining among the graphs on `Fin n`.
+
+They satisfy `descGraph ≤ descCard ≤ descAll`. Upper bounds are proved for `descAll` and lower bounds for `descCard` or `descGraph`, so the `Θ` bounds hold for all three. Below, `ℓ = ⌊log₂ n⌋`.
+
+- **Theorem `new:polycomp`** (vocabularies of maximum arity `r ≥ 2`).
+  - `DescGraph.polycomp_upper`: every structure on `n ≥ 2` elements has a defining sentence of size at most `(32 + |τ|(21r + 210))·nʳ/(ℓ + 1)`.
+  - `polycomp_max`: some structure needs size `nʳ/(Cℓ)`, with an explicit `C`.
+  - `polycomp_avg_labeled`, `polycomp_avg_classes`: the same lower bound on average, over labeled structures and over isomorphism classes.
+  - `polycomp_biased`: the same for the biased law. One relation of arity `r` contains each tuple independently with probability `p`, and nothing is assumed about the other relations. The constant depends on `p`.
+- **The graph theorem.**
+  - `graph_upper`: every graph has a defining sentence of size at most `284n²/(ℓ + 1)`.
+  - `graph_almost_all_labeled`, `graph_almost_all_unlabeled`: for `n ≥ 1024`, all labeled graphs except a fraction `2^(−⌊n²/8⌋)` need size `n²/(192ℓ)`. The same holds for unlabeled graphs.
+  - `tendsto_good_labeled`, `tendsto_good_unlabeled`: the limit statements.
+- **Theorem `graph:thm:circuit`.**
+  - `circuit_upper`, `descAll_le_circuit_log`: an adjacency circuit with `s` gates of fan-in `D` gives `descAll ≤ 72n(ℓ + 1) + 2(2^D(2D + 5) + 4)·s`.
+  - `circuit_lower_family`, `circuit_lower_family_odd`: a lower bound `c·4ᵏ ≤ d·k·descAll(G_k)` for graphs on `2ᵏ` vertices forces adjacency circuits of size `Ω(4ᵏ/k)` at input length `2k`, and at `2k + 1` by restriction.
+- **Other measures** (`DescGraph/Full.lean`).
+  - With `¬`, `∧`, `∨`, `→` at unit cost, the complexities change by a factor of at most 2 (`fdescAll_sandwich` and its variants), and the main theorems are restated for this measure.
+  - Counting every symbol occurrence changes them by a factor of at most `r + 2` (`symDescAll_sandwich`).
+- **Not formalized yet:** the lower bounds for a syntax with a unit-cost biconditional `↔`. The counting argument applies there too.
+- Not stated: the membership of the constructed language in E, which is about running times.
 
 ## Cited hypotheses (named `Prop`s)
 
