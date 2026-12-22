@@ -135,6 +135,7 @@ All of these build with no `sorry`. `Check.lean` (`lake env lean Check.lean`) pr
   - for arity at least three, `⟨sℛ⟩` swaps the last two arguments;
   - for a binary relation, `⟨R⟩` is the Kripke diamond and `⟨sR⟩` its converse.
 - **Not formalized (layer 2):** that the counts give an ExpTime algorithm (a machine model); that `red` runs in polynomial time; and the lower bounds, which the manuscript cites. These are ExpTime-hardness of `ML+⟨E⟩` ([arXiv] Proposition 2, for `mod:th:pos`) and of `PML(¬)` ([arXiv] Theorem 4, for Q2). They are not used in layer 1, so they are not carried as hypotheses.
+- The other results of the manuscript are in `OpenProblems/PBML` (section 003 of the rest of the collection, below).
 
 ### 005 / §1.1.2, layer 1 (`UGF1/*.lean`)
 - **The question** (dissertation p. 19): "Our existence proofs for interpolants are non-constructive. They therefore leave open the computational complexity of constructing such interpolants, as well as the development of decision procedures for the corresponding interpolation problems."
@@ -279,7 +280,7 @@ All of these build with no `sorry`. `Check.lean` (`lake env lean Check.lean`) pr
 
 The code is a second library, `OpenProblems` (namespace `OpenProblems`). Terms of general relation algebra and their semantics are in `GRA/Basic.lean`, with the manuscripts' conventions for degenerate arities. It builds with no `sorry`. `CheckOpenProblems.lean` (`lake env lean CheckOpenProblems.lean`) prints the axioms of its main theorems: only `propext`, `Classical.choice` and `Quot.sound`. No theorem takes a cited result as a hypothesis.
 
-Formalized so far: the mathematical content of 001, 002, 013, 014 and 015, and the remaining results of 005.
+Formalized so far: the mathematical content of 001, 002, 013, 014 and 015, the remaining results of 005, and the results of 003 beyond Q2 except the paragraph on the difference modality.
 
 ### 001: GRA(s, E, ¬, C, ∩, ∃) (`Alg/Basic.lean`, `AlgFinite/*.lean`, `AlgUpper/*.lean`, `AlgLower/*.lean`)
 
@@ -320,6 +321,43 @@ Formalized so far: the mathematical content of 001, 002, 013, 014 and 015, and t
   - **Theorem `rot:thm`, upper bound** (`NoCyclic.upper_bound`, `sat_iff_finSat`). Every satisfiable term `T` has a model with at most `2^(2^43(|T| + m + 1)⁸)` elements, so satisfiability and finite satisfiability coincide. If `n` is the length with leaf arities written in unary (`explicitLen`), the bound is `2^(2^59 n⁸)` (`upper_bound_explicitLen`).
   - **Binary arity declarations** (`NoCyclic.upper_bound_nodes`, `upper_bound_binLen`). Whatever the arities, a satisfiable term with `n` syntax nodes has a model with at most `2^(2^59(n + 5)¹⁶)` elements. The same bound holds when `n` is the length with leaf arities written in binary. As in the manuscript, the proof works on domains with at least two elements. There it replaces each occurrence of a symbol of arity above `2n + 2` by a fresh symbol of arity `n + 2`.
   - Not stated: NExpTime membership and the polynomial running times.
+
+### 003: the results beyond Q2 (`PBML/*.lean`)
+
+The answer to Q2, Theorems `mod:th:pos` and `mod:th:sign`, is in the first library (section 003 / Q2 above). These files prove the other results of the manuscript, on the Kripke models of the first library.
+- `PBML/Syntax.lean` defines `PML(I, p, s, ¬, ∩)` with tests of equality between coordinates (`Term`, `Fml`, `Fml.Sat`). The length `Fml.size` counts every node of a term, every connective and every argument position, so it bounds the arities in the formula.
+- `PBML/Graded.lean` defines graded `PML(p, s, ¬)` (`GFml`). A graded diamond `⟨≥ h T⟩` counts distinct successor tuples as a cardinal (`Set.encard`), so models of every cardinality are allowed. `GFml.size` counts the binary digits of each threshold, and `GFml.usize` counts a threshold `h` as `h` symbols.
+
+The results:
+- **Lower bounds of `mod:th:pos` and `mod:th:sign`.** The manuscript takes them from the fragments `ML + ⟨E⟩` and `PML(¬)`, by the identity. Here these are only the inclusions of the fragments (`compFree_of_plain`, `eFree_of_negOnly`, which unfold the definitions). The hardness of the fragments is not stated.
+- **Theorem `mod:th:eq`, lower bound** (`eq_lower`). Over any signature, in particular a fixed binary one, `ofPML` maps a formula of `ML + ⟨E⟩` to a formula of `PML(I, ¬, ∩)` of length at most `6|φ|`, replacing `⟨E⟩ψ` by `⟨¬(I ∩ ¬I)⟩ψ`. The two formulas are true at the same worlds of the same models. This is the second route of the manuscript; the theorem of Lutz, Sattler and Wolter is not used. The hardness of `ML + ⟨E⟩` is not stated.
+- **Theorem `mod:th:eq`, upper bound** (`EqUp.eq_upper`, `eq_counts`; `EqCert.lean`, `EqSound.lean`, `EqComplete.lean`). Let every diamond of `φ` have arity at most `a`. Then `φ` is satisfiable iff there are names `N` with at most `(a − 1)P` named elements that pass the checks of step 1 (`Valid1`) and the final checks against the descriptions surviving the deletion rounds of steps 2–4 (`FinalN N (survivors N)`). Here `P = famSize φ a` is the number of lists of the Hall families. The checks are finite tests on Boolean types, tables of facts and names.
+  - The deletion reaches the largest set of descriptions closed under witnesses (`passes_iff`).
+  - Counts (`eq_counts`): for `b` symbols of arity at most `a`, `P ≤ (a + 1)(|φ|aᵃ)^(2^(b·aᵃ))`, polynomial in `|φ|` for fixed `a` and `b`. There are at most `2^(|φ| + b(c + 1)ᵃ)` descriptions for `c` names.
+  - Where the proof differs from the manuscript's: the facts of names and descriptions are complete tables over all tuples instead of diagrams on sets of at most `a` elements, and the admissibility tests are vacuous on larger sets. The fresh copies of the soundness proof form a tree indexed by obligations instead of an enumeration.
+- **Lemma `mod:lem:hall`** (`EqUp.lemma_hall`). For lists of `d` typed elements:
+  - no diagram is admissible iff the types satisfy the entries of some list of the Hall family `Fam φ d`;
+  - in every model, each list of the family has a non-empty `J ⊆ [d]` with `|⋃_{j ∈ J} β_j^M| < |J|`, by Hall's theorem for finite families of possibly infinite sets;
+  - the family has at most `|Test d|^|Dg d|` members.
+
+  The conjunctions `β_j` are represented as predicates on Boolean types. Listing the family in polynomial time is a claim about running time and is not formalized.
+- **Theorem `mod:th:arity`, upper bound** (`Small.small_model`). Proved directly, for the whole language `PML(I, p, s, ¬, ∩)` with coordinate equality tests, over any signature and with unbounded arities. A formula is satisfiable iff it holds in a model with at most `smallBound |φ|` worlds, where `smallBound n = A + 3(A + 1)n²2ⁿ` with `A = 2ⁿn(1 + n²)`. The route of the manuscript, through the uniform one-dimensional fragment with equality (Kieroński), is not used.
+- **Theorem `mod:th:arity`, lower bound** (`Arity.arity_lower`). The reduction of the manuscript (`Arity.red`), from binary `ML(¬, ∩)` with symbols `R₀, …, R_{m−1}` to `PML(p, ¬, ∩)` with one symbol `S` of arity `m + 2`. The symbol `Rⱼ` becomes `pʲS`, and `⟨T⟩ψ` becomes `⟨T*⟩(O ∧ ψ̂, D₁, …, D_m)`. The output has length at most `(m + 3)(|φ| + 5)`, where `m` is the number of symbols of the source signature. It is satisfiable iff `φ` is, and finitely satisfiable iff `φ` is. The case `m = 0`, which the manuscript excludes, is covered as well. The NExpTime-hardness of binary `ML(¬, ∩)` is not stated.
+- **Theorem `mod:th:count`, lower bound** (`count_lower`). The source problem is concept satisfiability with respect to general inclusions in `ALCQIO` (Tobies). Its constructors are concept names, nominals, `¬`, `⊓` and `≥ n R.C`; the others are linear abbreviations. Distinct nominals may name the same element. The output (`red`) has binary relations only and the words `[]`, `[¬]` and `[s]`. Its length with unary thresholds is at most `20(n + 1)` for an instance of length `n` with unary numbers. It is satisfiable iff the instance is. The NExpTime-hardness of the source problem is not stated.
+- **Lemma `mod:lem:polar`** (`Count.polar`, `polar_H`). Proved with `2K + 1` in place of `H`; `polar_H` is the form of the manuscript. The sets may be infinite. A bounded sign is stated by the consequence that the proof uses: every vertex at that position has fewer than `K` tuples of the sign.
+- **Lemma `mod:lem:marginal`** (`Count.marginal`). The statement of the manuscript, for countable sets. The bipartite graph is built by a blockwise enumeration of stubs; the Gale–Ryser computation and the greedy matching of the manuscript were replaced, not verified.
+- **Theorem `mod:th:count`, upper bound** (`CountUp.count_upper`, `count_upper_size`; `CountCert.lean`, `CountSound.lean`, `CountComplete.lean`, `CountReduce.lean`). A graded formula, with any arities and binary thresholds, is satisfiable iff it has a valid certificate (`Cert.Valid`) with:
+  - at most `2^(4(n + 3)²)` distinguished elements;
+  - at most `2^(12(n + 3)²)` profiles of positive multiplicity;
+  - multiplicities and red totals that are infinite or below `2^(2^(16(n + 3)²))`.
+
+  Here `n = |φ|`. The other data of a certificate are tables over the parts, the cells and the profiles, and at most `B` listed tuples per cell. `Valid` collects the checks of the manuscript: the cases of the cells, Lemma `mod:lem:polar`, relation `mod:eq:mass` and the truth checks. `count_counts` and `count_size` bound the numbers of parts, cells, rows and profiles.
+  - Where the proof differs from the manuscript's: models of every cardinality are handled directly, without Löwenheim–Skolem. Profiles are full tables over all cells. There are rows for every part, every (cell, sign, part) and every (cell, position), so the number `D` of rows is larger than the manuscript's, though still `2^O(|φ|²)`.
+  - The support bound of the certificates is `D + D·4(D + K + 2) + 1`, from the pigeonhole argument of Eisenbrand and Shmonin, proved directly. The bound of the manuscript, `D + 2D log₂(4DK)`, is proved only for the generic step (`Support.reduceE_log`, with the logarithm rounded up and `D, K ≥ 1`).
+  - The bounds on the finite numbers come from a gap argument (levels `(K + 1)Aʲ`), in place of the bound of Papadimitriou on integer programs.
+- **Not formalized yet:** the paragraph on the difference modality, an elimination for `PML(p, s) + ⟨d⟩` with guessed numbers of realizations and a reduction from `ML + ⟨E⟩`.
+- Not stated: the complexity classes and the running times (ExpTime and NExpTime membership, the polynomial running times of the reductions and of the listing of the Hall family, the integer program), and the hardness of the source problems.
+- No statement of these sections turned out false. Where the proofs take other routes (above), the steps of the manuscript were replaced, not verified.
 
 ### 005: the remaining results (`UGF1/*.lean`)
 

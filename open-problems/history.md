@@ -2,15 +2,16 @@
 
 ## December 22, 2026: Lean formalizations of other problems
 
-The [Lean folder](https://github.com/ReijoJaakkola/ReijoJaakkola.github.io/tree/main/open-problems/lean) has a second library, `OpenProblems`, for the problems of the collection beyond the five questions of my dissertation. Without the complexity classes, it formalizes the mathematical content of problems 001, 002, 013, 014 and 015, and the results on problem 005 that the first library did not cover:
+The [Lean folder](https://github.com/ReijoJaakkola/ReijoJaakkola.github.io/tree/main/open-problems/lean) has a second library, `OpenProblems`, for the problems of the collection beyond the five questions of my dissertation. Without the complexity classes, it formalizes the mathematical content of problems 001, 002, 013, 014 and 015, and the results on problems 003 and 005 that the first library did not cover:
 - for 001, the certificate bound behind the upper bound for satisfiability, and the reductions behind the lower bound and behind the undecidability of finite satisfiability;
+- for 003, the results beyond Question 2: certificates for bounded signatures, models of exponential size for unbounded arities, certificates for tuple counting, and the reductions behind the lower bounds; the paragraph on the difference modality is not formalized yet;
 - for 005, the corollary for a bounded number of variables per guard, the reduction to propositional interpolation and its corollary, and the link to circuit separators, with tableau constraints in place of machines;
 - for 002, the exponential model bound and the reduction behind the lower bound;
 - for 013, the witness bounds and the reductions of the classification;
 - for 014, the description-complexity bounds, with explicit constants;
 - for 015, the description-complexity bounds for unary structures, fixed and random, the upper bound of the source paper that the manuscript cites, and the failure of the additive-tightness conjecture.
 
-The proof for 002 includes Theorem 6.13 of my Master's thesis, the small-model theorem that the manuscript cites. The proof of that theorem in the thesis has a gap; the Lean proof uses another construction. For these six problems, CONTENTS.md and the READMEs of the manuscripts say what is proved. The text of the manuscripts is unchanged.
+The proof for 002 includes Theorem 6.13 of my Master's thesis, the small-model theorem that the manuscript cites. The proof of that theorem in the thesis has a gap; the Lean proof uses another construction. For these seven problems, CONTENTS.md and the READMEs of the manuscripts say what is proved. The text of the manuscripts is unchanged.
 
 ## December 21, 2026: Lean formalizations
 

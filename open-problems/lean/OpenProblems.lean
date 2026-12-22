@@ -24,6 +24,11 @@ import OpenProblems.AlgFinite.Bijections
 import OpenProblems.AlgFinite.Reduction
 import OpenProblems.AlgUpper.Main
 import OpenProblems.AlgLower.Profiles
+import OpenProblems.PBML.Fragments
+import OpenProblems.PBML.ArityLower
+import OpenProblems.PBML.EqUpper
+import OpenProblems.PBML.CountLower
+import OpenProblems.PBML.CountUpper
 import OpenProblems.DescGraph.Syntax
 import OpenProblems.DescGraph.Count
 import OpenProblems.DescGraph.Upper
