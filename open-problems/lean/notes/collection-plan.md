@@ -54,7 +54,7 @@ minimum-DNF results of Allender et al.). Source hardness is not stated, not even
    reductions from binary ML(¬,∩) and from ALCQI). A new syntax; `PML.Fml` stays as it is.
 8. 005: Theorem `int:thm:reduction`, Corollaries `int:cor:width` and `int:cor:conditional`.
 
-Status on 2026-12-22: all items are done, except the paragraph on the difference modality in 003
-(item 7), which is not formalized yet. STATUS.md lists what is proved.
+Status on 2026-12-22: all items are done, and so is the paragraph on the difference modality in
+003. STATUS.md lists what is proved.
 
 The code is a second library, `OpenProblems`, in this Lake project.

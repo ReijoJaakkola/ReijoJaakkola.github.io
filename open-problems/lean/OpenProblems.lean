@@ -29,6 +29,8 @@ import OpenProblems.PBML.ArityLower
 import OpenProblems.PBML.EqUpper
 import OpenProblems.PBML.CountLower
 import OpenProblems.PBML.CountUpper
+import OpenProblems.PBML.DiffLower
+import OpenProblems.PBML.DiffUpper
 import OpenProblems.DescGraph.Syntax
 import OpenProblems.DescGraph.Count
 import OpenProblems.DescGraph.Upper
