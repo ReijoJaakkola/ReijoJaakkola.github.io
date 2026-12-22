@@ -29,6 +29,7 @@ The folder [lean/](https://github.com/ReijoJaakkola/ReijoJaakkola.github.io/tree
 - Problem 005, which is not one of the five questions: parts of the manuscript are proved.
 - Problem 001: the reduction behind the undecidability of finite satisfiability is proved.
 - Problems 002, 013 and 014: the mathematical content is proved, but not the complexity classes. For 002, the exponential model bound and the reduction behind the lower bound. For 013, the witness bounds and the reductions behind the classification. For 014, the description-complexity bounds, with explicit constants, also when every connective, ↔ included, has unit cost. The proof for 002 includes Theorem 6.13 of my Master's thesis, the small-model theorem that the manuscript cites. The proof of that theorem in the thesis has a gap; the Lean proof uses another construction.
+- Problem 015: the results of the manuscript are proved, with explicit constants. They are the bounds 3m − 3 ≤ C ≤ 3m + O(√(m + 1)) on description complexity, its expected and almost-sure value for random unary structures, and the failure of the additive-tightness conjecture. The upper bound of the source paper, which the manuscript cites for comparison, is not formalized.
 
 The table in [CONTENTS.md](CONTENTS.md) has a column *Lean*, and the entry of each of these problems says what is proved. The README of the Lean folder lists the theorems and says how to build them.
 

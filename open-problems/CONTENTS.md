@@ -18,7 +18,7 @@
 | [012](#f012) | Separating ordinal for bounded SCL | Dissertation | Candidate | Partly | 1 |
 | [013](#f013) | Counterfactual explanations | JELIA 2025 | Candidate | Partly | 1 |
 | [014](#f014) | Average-case description complexity | STACS 2023 | Candidate | Partly | 2 |
-| [015](#f015) | Description complexity of unary structures | CSL 2025 | Candidate | — | 1 |
+| [015](#f015) | Description complexity of unary structures | CSL 2025 | Candidate | Partly | 1 |
 
 <a name="f001"></a>
 
@@ -268,6 +268,8 @@
 **Proposed answer.** The gap closes the other way: the shortest defining sentence has size 3m up to lower-order terms, where m is the second-largest number of elements sharing a complete unary type. So the lower bound is asymptotically tight and the conjecture fails.
 
 **Status.** Candidate.
+
+**Lean formalization.** Proved, with explicit constants. For a structure over k unary predicates, let m be the second-largest number of elements sharing a complete unary type (counting zeros and ties), and C the least size of a sentence in negation normal form defining the structure among those with the same number of elements. Then 3m − 3 ≤ C ≤ 3m + 2000(2ᵏ+2)⁴·√(m+1) (`DescUnary.det_bounds`). If the types of the n elements are drawn independently from a law q whose second-largest probability is q₍₂₎, the expected value of \|C − 3nq₍₂₎\| is at most K(1 + √(nq₍₂₎)) with an explicit K, and C/n → 3q₍₂₎ almost surely (`DescUnary.weighted`, `DescUnary.slln`). Also proved: Lemma `una:lem:share`; equation `una:eq:product` with the remarks after it, including E C ∼ 3n/2ᵏ for the uniform law (`DescUnary.uniform_tendsto`); and the failure of the additive-tightness conjecture. No constant c makes 3·min(m₁, 2m) ≤ C + c hold for all structures over one predicate, where m₁ is the largest count, so the upper bound min(3m₁, 6m) + O(1) of Theorem 1 of the CSL 2025 paper is not tight up to an additive constant (`DescUnary.not_additive_tight`). The lower bound, which the manuscript takes from Theorem 8 of that paper, is proved directly. Not formalized: the upper bound of Theorem 1, which the manuscript cites for comparison. See the [Lean folder](https://github.com/ReijoJaakkola/ReijoJaakkola.github.io/tree/main/open-problems/lean).
 
 - [**Description complexity of weighted unary structures**](preprints/Unary-Description-Complexity-December-14-2026/paper.pdf) · [details and citation](preprints/Unary-Description-Complexity-December-14-2026/)  
   The shortest first-order sentence defining a unary structure among structures of the same size has size 3m up to lower-order terms, where m is the second-largest number of elements sharing a complete unary type. This gives the expected description size of random structures with weighted types.

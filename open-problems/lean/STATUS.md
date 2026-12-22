@@ -279,7 +279,7 @@ All of these build with no `sorry`. `Check.lean` (`lake env lean Check.lean`) pr
 
 The code is a second library, `OpenProblems` (namespace `OpenProblems`). Terms of general relation algebra and their semantics are in `GRA/Basic.lean`, with the manuscripts' conventions for degenerate arities. It builds with no `sorry`. `CheckOpenProblems.lean` (`lake env lean CheckOpenProblems.lean`) prints the axioms of its main theorems: only `propext`, `Classical.choice` and `Quot.sound`. No theorem takes a cited result as a hypothesis.
 
-Formalized so far: part of 001, and the mathematical content of 002, 013 and 014.
+Formalized so far: part of 001, and the mathematical content of 002, 013, 014 and 015.
 
 ### 001: GRA(s, E, ¬, C, ∩, ∃) (`Alg/Basic.lean`, `AlgFinite/*.lean`)
 
@@ -357,6 +357,28 @@ They satisfy `descGraph ≤ descCard ≤ descAll`. Upper bounds are proved for `
   - Counting every symbol occurrence changes them by a factor of at most `r + 2` (`symDescAll_sandwich`).
   - With every connective at unit cost, `↔` included (`BFml`, with `⊤`, `⊥`, `¬`, `∧`, `∨`, `→`, `↔`): the complexities are at most those with `¬`, `∧`, `∨`, `→` (`bdescAll_le_fdescAll`), so the upper bounds hold with their constants doubled. Pushing negations inward can blow up a formula with `↔` exponentially, so the lower bounds are proved again by counting (`BFml.card_le_sentBound_pow`); they hold with their constants tripled. All main theorems are restated for this measure: `polycomp_upper_bfml`, `polycomp_max_bfml`, `polycomp_avg_labeled_bfml`, `polycomp_avg_classes_bfml`, `polycomp_biased_bfml`, `graph_upper_bfml` (`568n²/(ℓ + 1)`), `graph_almost_all_labeled_bfml` and `graph_almost_all_unlabeled_bfml` (`n²/(576ℓ)`), `tendsto_good_labeled_bfml`, `tendsto_good_unlabeled_bfml`, `circuit_upper_bfml`, `circuit_lower_family_bfml` and `circuit_lower_family_odd_bfml`.
 - Not stated: the membership of the constructed language in E, which is about running times.
+
+### 015: description complexity of unary structures (`DescUnary/*.lean`)
+
+**Notions.** Sentences and their size are those of 014 (`FO/Basic.lean`): negation normal form, with unit cost for literals, conjunctions, disjunctions and quantifiers. This is the measure of the CSL 2025 paper that the manuscript adopts. A structure has `k` unary predicates (`uvoc k`) and the domain `Fin n`. `mult I π` is the number of elements of complete type `π`, and `m₂ I` the second-largest of these counts, counting zeros and ties. `C I` is the least size of a sentence defining `I` among the structures on `Fin n`. For a law `q` on the `2ᵏ` types, `secondR q` is its second-largest probability, with ties counted. A random structure draws the types of its elements independently from `q`; expectations are finite sums over all assignments of types (`structOf`, `wt`).
+
+- **Theorem `una:thm:det`** (`DescUnary.det_bounds`): `3m₂ − 3 ≤ C ≤ 3m₂ + 2000(2ᵏ + 2)⁴·√(m₂ + 1)`, for every `k` and `n`.
+  - The lower bound (`lower_bound`), which the manuscript takes from Theorem 8 of the CSL 2025 paper, is proved directly.
+  - In the upper bound (`upper_bound_nat`), the blocks have capacity `⌊√m₂⌋ + 1` instead of `⌈√m₂⌉`. The figure (`figure_example`), the count `2m + 2H − 1` for the table (`size_tableD_eq`) and the bounds on the blocks hold as stated.
+- **Lemma `una:lem:share`** (`DescUnary.share`). On domains with at least two elements, let `Φ(R)` be a formula in negation normal form in which the binary `R` occurs only positively. With `R` interpreted by `D(u, v)`, `Φ` becomes a formula with exactly one occurrence of `D` and size at most `|D| + 8|Φ| + 7`. As in the proof's renaming, `u ≠ v`, and `u` and `v` are not free in `Φ`.
+- **The at-least formula** (`holds_atLeast`, `size_atLeast`): it has size `|ψ| + 3d − 2`.
+- **Theorem `una:thm:weighted`** (`DescUnary.weighted`, `weighted_tendsto`). For every law `q` and every `n`, `E|C − 3n·q₍₂₎| ≤ 2ᵏ(2000(2ᵏ + 2)⁴ + 6)(1 + √(n·q₍₂₎))`. Along any sequence of sizes and laws with `n·q₍₂₎ → ∞`, `E C/(3n·q₍₂₎) → 1`. The inequalities of the proof hold as stated (`Steps.lean`).
+- **Equation `una:eq:product`** (`DescUnary.eq_product`), and the remarks after it on the most likely type, flips, ties at a fair coordinate and literal weights (`Product.lean`).
+- **The closing remarks.**
+  - When every `pᵢ = 1/2`, `q₍₂₎ = 2⁻ᵏ` (`uniform_second`), so over uniformly random structures `E C ∼ 3n/2ᵏ` (`uniform_bound`, `uniform_tendsto`). The manuscript identifies this case with Theorem 12 of the CSL 2025 paper.
+  - When every predicate is deterministic, `E C ≤ 2k + 3` (`deterministic_E_le`).
+  - For the first `n` draws of one infinite sample, `C/n → 3q₍₂₎` almost surely (`slln`). The draws need only be pairwise independent and identically distributed.
+- **The comparison with the CSL 2025 paper.** Let `m₁` be the largest count.
+  - For one predicate and the counts `(m, 3m)`: `3m − 3 ≤ C ≤ 3m + K√(m + 1)`, while `3·min(m₁, 2m₂) = 6m` (`example_m_3m`).
+  - No constant `c` makes `3·min(m₁, 2m₂) ≤ C + c` hold for all structures over one predicate (`not_additive_tight`), not even among those with `m₁ = 2m₂` (`not_additive_tight_boundary`). That paper bounds `C` above by `min(3m₁, 6m₂) + O(1)` (its Theorem 1), for the same `C`, and conjectures that this bound is tight up to an additive constant. These two theorems refute the conjecture.
+  - Along any sequence of structures with `m₂ → ∞`, `C/(3m₂) → 1` (`leading_term`).
+- **The worked example** (`worked_example`): on seven elements with one predicate `P`, two structures are isomorphic if and only if they have the same `|P|`.
+- Not formalized: the upper bound of Theorem 1 of the CSL 2025 paper, which the manuscript cites for comparison. None of its proofs uses it.
 
 ## Cited hypotheses (named `Prop`s)
 

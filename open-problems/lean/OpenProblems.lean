@@ -32,4 +32,8 @@ import OpenProblems.DescGraph.Full
 import OpenProblems.DescGraph.IffSyntax
 import OpenProblems.DescGraph.IffCount
 import OpenProblems.DescGraph.Iff
+import OpenProblems.DescUnary.Product
+import OpenProblems.DescUnary.Examples
+import OpenProblems.DescUnary.SLLN
+import OpenProblems.DescUnary.Steps
 import OpenProblems.CF.Main

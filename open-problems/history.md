@@ -2,13 +2,14 @@
 
 ## December 22, 2026: Lean formalizations of other problems
 
-The [Lean folder](https://github.com/ReijoJaakkola/ReijoJaakkola.github.io/tree/main/open-problems/lean) has a second library, `OpenProblems`, for the problems of the collection beyond the five questions of my dissertation. Without the complexity classes, it formalizes the mathematical content of problems 002, 013 and 014, and part of problem 001:
+The [Lean folder](https://github.com/ReijoJaakkola/ReijoJaakkola.github.io/tree/main/open-problems/lean) has a second library, `OpenProblems`, for the problems of the collection beyond the five questions of my dissertation. Without the complexity classes, it formalizes the mathematical content of problems 002, 013, 014 and 015, and part of problem 001:
 - for 001, the reduction behind the undecidability of finite satisfiability;
 - for 002, the exponential model bound and the reduction behind the lower bound;
 - for 013, the witness bounds and the reductions of the classification;
-- for 014, the description-complexity bounds, with explicit constants.
+- for 014, the description-complexity bounds, with explicit constants;
+- for 015, the description-complexity bounds for unary structures, fixed and random, and the failure of the additive-tightness conjecture.
 
-The proof for 002 includes Theorem 6.13 of my Master's thesis, the small-model theorem that the manuscript cites. The proof of that theorem in the thesis has a gap; the Lean proof uses another construction. For these four problems, CONTENTS.md and the READMEs of the manuscripts say what is proved. The text of the manuscripts is unchanged.
+The proof for 002 includes Theorem 6.13 of my Master's thesis, the small-model theorem that the manuscript cites. The proof of that theorem in the thesis has a gap; the Lean proof uses another construction. For these five problems, CONTENTS.md and the READMEs of the manuscripts say what is proved. The text of the manuscripts is unchanged.
 
 ## December 21, 2026: Lean formalizations
 
