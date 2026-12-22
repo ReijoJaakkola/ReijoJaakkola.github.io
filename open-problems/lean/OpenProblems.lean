@@ -5,6 +5,14 @@ import OpenProblems.GRA.Iso
 import OpenProblems.Monadic.Basic
 import OpenProblems.Monadic.CNF
 import OpenProblems.NoCyclic.Lower
+import OpenProblems.NoCyclic.Chains
+import OpenProblems.NoCyclic.Compile
+import OpenProblems.NoCyclic.Monadic
+import OpenProblems.NoCyclic.Translate
+import OpenProblems.NoCyclic.Transfer
+import OpenProblems.NoCyclic.TranslSize
+import OpenProblems.NoCyclic.Upper
+import OpenProblems.NoCyclic.Arity
 import OpenProblems.Ord.Sim
 import OpenProblems.Ord.Construction
 import OpenProblems.Ord.SmallModel

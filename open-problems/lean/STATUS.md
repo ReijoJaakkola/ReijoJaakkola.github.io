@@ -279,7 +279,7 @@ All of these build with no `sorry`. `Check.lean` (`lake env lean Check.lean`) pr
 
 The code is a second library, `OpenProblems` (namespace `OpenProblems`). Terms of general relation algebra and their semantics are in `GRA/Basic.lean`, with the manuscripts' conventions for degenerate arities. It builds with no `sorry`. `CheckOpenProblems.lean` (`lake env lean CheckOpenProblems.lean`) prints the axioms of its main theorems: only `propext`, `Classical.choice` and `Quot.sound`. No theorem takes a cited result as a hypothesis.
 
-Formalized so far: parts of 001 and 002, and the mathematical content of 013 and 014 (for 014 except the lower bounds for a syntax with a unit-cost biconditional).
+Formalized so far: part of 001, and the mathematical content of 002, 013 and 014 (for 014 except the lower bounds for a syntax with a unit-cost biconditional).
 
 ### 001: GRA(s, E, ¬, C, ∩, ∃) (`Alg/Basic.lean`, `AlgFinite/*.lean`)
 
@@ -290,14 +290,19 @@ Formalized so far: parts of 001 and 002, and the mathematical content of 013 and
   - Not stated: the undecidability of the source fragment (from Hilbert's tenth problem, by the reduction in the proof of Theorem 6 of Bednarczyk, Orłowska, Pacanowska and Tan, FSTTCS 2021), and Σ⁰₁-membership and completeness.
 - **Not formalized yet:** the certificate bound for satisfiability and the reduction of the lower bound.
 
-### 002: GRA without cyclic permutation (`Monadic/*.lean`, `NoCyclic/Lower.lean`, `Ord/*.lean`)
+### 002: GRA without cyclic permutation (`Monadic/*.lean`, `NoCyclic/*.lean`, `Ord/*.lean`)
 
 - **The reduction of the lower bound** (`NoCyclic.red_sat`, `red_finSat`, `red_uses`, `red_size`). An equality-free monadic first-order sentence is first put in prenex form with a CNF matrix (`Monadic.toCNF_sat`, `toCNF_finSat`). The result becomes a closed term of `GRA(I, ¬, J, ∃)` that is satisfiable (finitely satisfiable) iff the sentence is, of quadratic size. Not stated: the NExpTime-hardness of the monadic class (Lewis).
 - **Theorem 6.13 of the Master's thesis** that the upper bound cites (R. Jaakkola, *Algebraic Fragments of First-Order Logic*, Master's thesis, Tampere University, 2021): `Ord.thesis_6_13`. Every satisfiable term `T` of `GRA(s, I, ¬, C, ∩, ∃)` has a model with at most `2^(9(|T|+m+1)²)` elements, where `|T|` counts the nodes of `T` and `m` is the largest arity of a subterm of `T`. With arities at most `|T|`, as the thesis assumes (proof of its Theorem 6.15), this is `2^O(|T|²)`.
   - **The proof in the thesis has a gap.** It gives a witness `d` to a tuple `b`, then copies the type of `(a₁, …, a_{k-1}, c, a_k)` to the swapped tuple `(b₁, …, b_{k-1}, d, b_k)`. But `(a₁, …, a_{k-1}, c)` need not be similar to `(b₁, …, b_{k-1}, d)`, so the universal conjuncts of the normal form can fail. The Lean proof uses another construction (`Ord.core`, explained in `Ord/Construction.lean`) and no normal form.
   - The thesis's operator `C` is `cyl` here when its second argument is unary, and `test` when it is nullary, so `ordOps` contains the thesis's algebra. The thesis's constants `⊥` and `⊤` are not terms here. Each can be replaced by `X ∩ ¬X` or `¬(X ∩ ¬X)` for a fresh relation symbol `X` of the same arity.
   - **Lemmas 6.9 and 6.11 of the thesis** (`Ord/Types.lean`). Item 1 of Lemma 6.9, read literally, is false (`lemma_6_9_literal_false`: one ternary relation on two elements). The swap of the last two coordinates, which is what the proofs use, preserves types (`SameType.swap`), and so does item 2 (`SameType.dup`). Lemma 6.11 needs one more hypothesis: the two structures agree on nullary relation symbols (`lemma_6_11`). Without it the lemma fails (`lemma_6_11_needs_nullary`). Neither affects Theorem 6.13: its Lean proof does not use these lemmas, and in the thesis's construction the two structures agree on nullary symbols.
-- **Not formalized yet:** the rest of the upper bound (Lemmas `rot:lem:prod` and `rot:lem:eq`, and the binary arity declarations).
+- **The upper bound** for the fragment `G(e, s, I, ¬, J, ∃)` (`NoCyclic.rotOps`).
+  - **Lemma `rot:lem:prod`** (`NoCyclic.lemma_prod`). A closed term becomes a list of at most `2|T|` chain definitions, each of at most `|T|` steps, whose intermediate arities are at most the largest arity `m` of a subterm. The last name gives the truth value of the term in every structure, with `e` read as equality.
+  - **Lemma `rot:lem:eq`** (`NoCyclic.lemma_eq`, `forward_model`, `backward_model`, `size_transl_le`). The definitions with the final bit asserted are equisatisfiable with a term of the ordered algebra of size at most `610(N + L + m + 2)⁴`, for `N` definitions with chains of at most `L` steps. A model of the translation yields a model of the definitions on a subset of its domain, so model sizes transfer. The Ehrenfeucht–Fraïssé step of the paragraph on chains starting at `e` is proved directly on chains (`chain_ef`, `chain_pullback`).
+  - **Theorem `rot:thm`, upper bound** (`NoCyclic.upper_bound`, `sat_iff_finSat`). Every satisfiable term `T` has a model with at most `2^(2^43(|T| + m + 1)⁸)` elements, so satisfiability and finite satisfiability coincide. If `n` is the length with leaf arities written in unary (`explicitLen`), the bound is `2^(2^59 n⁸)` (`upper_bound_explicitLen`).
+  - **Binary arity declarations** (`NoCyclic.upper_bound_nodes`, `upper_bound_binLen`). Whatever the arities, a satisfiable term with `n` syntax nodes has a model with at most `2^(2^59(n + 5)¹⁶)` elements. The same bound holds when `n` is the length with leaf arities written in binary. As in the manuscript, the proof works on domains with at least two elements. There it replaces each occurrence of a symbol of arity above `2n + 2` by a fresh symbol of arity `n + 2`.
+  - Not stated: NExpTime membership and the polynomial running times.
 
 ### 013: counterfactual explanations (`CF/*.lean`)
 

@@ -7,6 +7,17 @@ import OpenProblems
 #print axioms OpenProblems.NoCyclic.red_finSat
 #print axioms OpenProblems.NoCyclic.red_size
 #print axioms OpenProblems.NoCyclic.red_uses
+#print axioms OpenProblems.NoCyclic.lemma_prod
+#print axioms OpenProblems.NoCyclic.lemma_eq
+#print axioms OpenProblems.NoCyclic.forward_model
+#print axioms OpenProblems.NoCyclic.backward_model
+#print axioms OpenProblems.NoCyclic.size_transl_le
+#print axioms OpenProblems.NoCyclic.upper_closed
+#print axioms OpenProblems.NoCyclic.upper_bound
+#print axioms OpenProblems.NoCyclic.sat_iff_finSat
+#print axioms OpenProblems.NoCyclic.upper_bound_explicitLen
+#print axioms OpenProblems.NoCyclic.upper_bound_nodes
+#print axioms OpenProblems.NoCyclic.upper_bound_binLen
 #print axioms OpenProblems.Monadic.toCNF_sat
 #print axioms OpenProblems.Monadic.toCNF_finSat
 #print axioms OpenProblems.GRA.Term.holds_map_equiv
