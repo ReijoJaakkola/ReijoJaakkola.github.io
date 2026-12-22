@@ -36,4 +36,7 @@ import OpenProblems.DescUnary.Product
 import OpenProblems.DescUnary.Examples
 import OpenProblems.DescUnary.SLLN
 import OpenProblems.DescUnary.Steps
+import OpenProblems.UGF1.TwoVar
+import OpenProblems.UGF1.Conditional
+import OpenProblems.UGF1.Reverse
 import OpenProblems.CF.Main

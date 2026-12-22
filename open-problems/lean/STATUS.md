@@ -22,7 +22,7 @@ Manuscripts: `open-problems/preprints/*/build/body.tex` in the website repo (Rei
 | Q3 (p. 149): existentially looping SCL² decidable? | Existentially-Looping-SCL2 (011) | **proved**, no cited results (see below) | out of scope |
 | Q4 (p. 149): determined SCL equivalents on finite structures | Determined-SCL-on-Finite-Structures (010) | **proved**, no cited results (since 2026-12-18). Closure of SCL under negation on finite structures (p. 101), formerly the hypothesis `NegClosedFin`, is proved by a stage comparison inside SCL (see below) | — |
 | Q5 (p. 149): least α with α-bounded SCL ⊄ SCL | SCL-Separating-Ordinal (012) | **Part I proved** (2026-12-21), no cited results: the least separating ordinal is `δ_SCL = δ_USO`, a countable limit `> ω` (see below). Part I only, by the author's decision (2026-12-20). The manuscript's `σ_lf` form **depends on the cited Aguilera–Pakhomov Lemma 23** and is not formalized (see Caveats). The proof includes Theorem 4.21 (pp. 99–101, `SCL ≡ LFP₁`), with explicit polynomial translations in both directions (see below) | — |
-| §1.1.2 (p. 19): constructing interpolants (UGF₁) | Interpolants-in-UGF1 (005) | core **proved**, no cited results: Theorem `int:thm:cip`, the construction and the decision test, the size bound of Theorem `int:thm:ordinaryupper`, Corollary `int:cor:rank`, Theorem `int:thm:common`, the size part of Theorem `int:thm:bounded`, and the lower bounds of Theorem `int:thm:lower` with the Trace lemma (see below). The remaining items: see [Beyond Q1–Q5](#beyond-q1q5-the-rest-of-the-collection-openproblems) | out of scope (running times) |
+| §1.1.2 (p. 19): constructing interpolants (UGF₁) | Interpolants-in-UGF1 (005) | core **proved**, no cited results: Theorem `int:thm:cip`, the construction and the decision test, the size bound of Theorem `int:thm:ordinaryupper`, Corollary `int:cor:rank`, Theorem `int:thm:common`, the size part of Theorem `int:thm:bounded`, and the lower bounds of Theorem `int:thm:lower` with the Trace lemma (see below). The remaining results are proved in `OpenProblems/UGF1`: see [Beyond Q1–Q5](#beyond-q1q5-the-rest-of-the-collection-openproblems) | out of scope (running times) |
 | Remark 4.28 (p. 104): SCL² satisfiability non-arithmetical | none | excluded: no manuscript, and not one of Q1–Q5 (author's decision 2026-12-21) | — |
 
 **Q1–Q5: nothing in scope remains** (2026-12-21). They are proved within the scope decisions in the Caveats. For the rest of the collection, see [Beyond Q1–Q5](#beyond-q1q5-the-rest-of-the-collection-openproblems).
@@ -181,8 +181,8 @@ All of these build with no `sorry`. `Check.lean` (`lake env lean Check.lean`) pr
   - Equation `int:eq:sepw`: `UGF.dist_of_interpolant`, via the expansions `sat_expA` and `sat_expB`, with counters given by depth. `M` marks the first tree; `M′` marks the path to `w` in the second.
   - The DAG bound uses `size_lt_two_pow_dagS`: a DAG of size `s` unfolds to size below `2^s`.
   - **Definitions in the statement**: `phiL`, `psiL` and their parts (`ctrAx`, `zeroF`, `incF`, …), the vocabulary `τL` and `σ0`, and the structures `IA`, `IB` (`treeI`), which are 005's `A_w`, `B_w`. The statement of `lower` uses only `phiL`, `psiL`, `σ0` and the definitions of the 005 core (`size`, `dag`, `qr`, `IsGF`, `IsUGF1`, `Entails`).
-- **Not formalized** (left out on 2026-12-21, back in scope since 2026-12-22): Corollary `int:cor:width` (for width, also membership in GF²); Theorem `int:thm:reduction` and the first part of Corollary `int:cor:conditional`.
-- **Out of scope (layer 2):** all running-time claims (including the time bound of Lemma `int:lem:nf`), the `NP ⊆ P/poly` part of Corollary `int:cor:conditional`, Lemma `int:lem:tableau`, Theorem `int:thm:reverse` and Corollary `int:cor:lowerconditional`. These concern Turing machines and circuit complexity.
+- **The remaining results** (Corollary `int:cor:width`, Theorem `int:thm:reduction`, Corollary `int:cor:conditional`, Lemma `int:lem:tableau`, Theorem `int:thm:reverse`, Corollary `int:cor:lowerconditional`) are proved in the second library, in `OpenProblems/UGF1/`. They were left out on 2026-12-21 and brought back in scope on 2026-12-22. See section 005 under [Beyond Q1–Q5](#beyond-q1q5-the-rest-of-the-collection-openproblems).
+- **Out of scope (layer 2):** all running-time claims, including the time bound of Lemma `int:lem:nf`.
 
 ### Theorem 4.21: `SCL ≡ LFP₁`, part of the proof for Q5 (`LFP1/*.lean`, `PF/*.lean`)
 - **Main statement** (`scl_equiv_lfp1`, in `LFP1/FromSCL.lean`): `SCLEquivLFP1 τ` holds for every vocabulary `τ` with finitely many relation symbols (`[Fintype τ.Sym]`), in every universe. This is the dissertation's Theorem 4.21 ("SCL ≡ LFP₁. Furthermore, there are polynomial translations in both direction"), with the polynomials explicit:
@@ -279,7 +279,7 @@ All of these build with no `sorry`. `Check.lean` (`lake env lean Check.lean`) pr
 
 The code is a second library, `OpenProblems` (namespace `OpenProblems`). Terms of general relation algebra and their semantics are in `GRA/Basic.lean`, with the manuscripts' conventions for degenerate arities. It builds with no `sorry`. `CheckOpenProblems.lean` (`lake env lean CheckOpenProblems.lean`) prints the axioms of its main theorems: only `propext`, `Classical.choice` and `Quot.sound`. No theorem takes a cited result as a hypothesis.
 
-Formalized so far: part of 001, and the mathematical content of 002, 013, 014 and 015.
+Formalized so far: part of 001, the remaining results of 005, and the mathematical content of 002, 013, 014 and 015.
 
 ### 001: GRA(s, E, ¬, C, ∩, ∃) (`Alg/Basic.lean`, `AlgFinite/*.lean`)
 
@@ -303,6 +303,29 @@ Formalized so far: part of 001, and the mathematical content of 002, 013, 014 an
   - **Theorem `rot:thm`, upper bound** (`NoCyclic.upper_bound`, `sat_iff_finSat`). Every satisfiable term `T` has a model with at most `2^(2^43(|T| + m + 1)⁸)` elements, so satisfiability and finite satisfiability coincide. If `n` is the length with leaf arities written in unary (`explicitLen`), the bound is `2^(2^59 n⁸)` (`upper_bound_explicitLen`).
   - **Binary arity declarations** (`NoCyclic.upper_bound_nodes`, `upper_bound_binLen`). Whatever the arities, a satisfiable term with `n` syntax nodes has a model with at most `2^(2^59(n + 5)¹⁶)` elements. The same bound holds when `n` is the length with leaf arities written in binary. As in the manuscript, the proof works on domains with at least two elements. There it replaces each occurrence of a symbol of arity above `2n + 2` by a fresh symbol of arity `n + 2`.
   - Not stated: NExpTime membership and the polynomial running times.
+
+### 005: the remaining results (`UGF1/*.lean`)
+
+The core of 005 is in the first library (section 005 / §1.1.2 above). These files prove the remaining results with the definitions of that core: formulas, `IsGF`, `IsUGF1`, `Entails`, size and DAG-size. An interpolant for `φ ⊨ ψ` is a UGF₁ sentence `θ` over the common symbols with `φ ⊨ θ ⊨ ψ`. As for `UGF.cip`, the relation symbols have positive arity. Below, `n = |φ| + |ψ|`.
+
+- **Corollary `int:cor:width`** (`UGF1.width_interpolant`). If every guard of `φ` and `ψ` has at most `b` variables (`GuardWidth b`), every valid `φ ⊨ ψ` has an interpolant of DAG-size at most `2^(220(b + 1)^(b + 1)(n + 4)²)`, whatever the arities. In the construction only the separators `Θ_T` are restricted to the recorded atoms; the elimination runs on full tables.
+  - GF² sentences are UGF₁ sentences (`isUGF1_of_twoVar`). Their interpolant is again in GF², in the variables `{0, 1}`, with DAG-size at most `2^(220·27(n + 4)²)` (`twoVar_interpolant`).
+- **Theorem `int:thm:reduction`** (`UGF1.reduction`). Let `c` bound propositional interpolation (`PL.InterpBound c`): every valid propositional implication of size at most `N` has an interpolant of DAG-size at most `c(N)`. Propositional formulas have `⊤`, `⊥`, `¬`, `∧`, `∨`, each of size one.
+  - Then every valid `φ ⊨ ψ` has an interpolant of DAG-size at most `2^p(n)(1 + c(2^p(n)))`, with `p(n) = 245(n + 4)³`.
+  - The least such `c` is `c_PL` (`PL.cPL`, `interpBound_cPL`, `cPL_le`, `cPL_max`), so `c_UGF₁(n) ≤ 2^p(n)(1 + c_PL(2^p(n)))`.
+- **Corollary `int:cor:conditional`** (`UGF1.conditional`). If `c_PL(N) ≤ 2^(C(log₂ N + 1)^d)`, every valid `φ ⊨ ψ` has an interpolant of DAG-size at most `2^(p(n) + C(p(n) + 1)^d + 1)`. For the second statement only the propositional step is proved: formulas over the common variables for the projections of the left formula are interpolants (`PL.interpBound_of_projection`). That `NP ⊆ P/poly` gives small such formulas is not formalized.
+- **Lemma `int:lem:tableau`** (`Tableau.lean`, `TableauSem.lean`, `TableauLemma.lean`, `TableauSize.lean`).
+  - Nondeterministic machines are replaced by tableau constraint systems (`WSys`). Such a system has finitely many cell labels, the labels allowed in the first row, the allowed windows between consecutive rows, and the accepting labels. `Accepts M r m w` says that some labelling of the `2^r × 2^r` tableau, with an input `w` of length `2^m`, meets these constraints.
+  - For two systems, `alphaT` and `betaT` are UGF₁ sentences with symbols of arity `4r + 2` (`alphaT_ugf1`, `betaT_ugf1`). Their common symbols are `G` and `I` (`syms_common`). Their combined size is at most `1400(k₀ + k₁ + 1)⁴(r + 1)⁴`, for `k₀` and `k₁` labels (`size_tableau`).
+  - (i) If no input is accepted by both systems, `α ∧ β` is unsatisfiable (`not_sat_both`).
+  - (ii), (iii) For `m < r`, if the first (second) system accepts `w`, the two-element structure `C_w` has an expansion satisfying `α` (`β`) (`expands_alpha`, `expands_beta`). Every atom of `C_w` is a truth constant or an input bit (`leafT_leaf`).
+- **Theorem `int:thm:reverse`** (`UGF1.reverse`, `reverse_quasi`). Let `c` bound UGF₁ interpolation (`UGFBound c`). Take two systems that accept no common input, and `m < r`. There is a propositional formula over the input bits, of DAG-size at most `c(s)·2^(8r + 5)`, that is true on every input the first system accepts and false on every input the second accepts (`Separates`). Here `s` is the size bound of the tableau sentences, and DAG-size of propositional formulas is the measure of circuit size.
+  - From an interpolant to the separator: `separator_of_interpolant`, by compiling the evaluation of the interpolant on `C_w` (`Compile.lean`).
+  - If the second system accepts exactly the inputs that the first rejects, the separator computes the language of the first (`computes_of_separates`).
+  - Padding to the lengths `2^m`: `padW_inj`, `separates_restrict`.
+- **Corollary `int:cor:lowerconditional`** (`UGF1.lower_conditional`, `lower_conditional_exp`). Its hypothesis, a circuit lower bound, is open; here it is an explicit hypothesis about the given pair of systems. If every separator has DAG-size at least `S`, every interpolant of `α ⊨ ¬β` has DAG-size at least `S/2^(8r + 5)`. For `S = 2^(2^e)`, this is at least `2^(2^e − (8r + 5))`.
+- Not formalized: the running times; the translation of nondeterministic machines into tableau constraint systems with `r = O(m)`, the usual tableau description that 005 invokes; and the statements about complexity classes (`NP`, `coNP`, `P/poly`, quasipolynomial size at all lengths).
+- No gap was found in these sections of 005.
 
 ### 013: counterfactual explanations (`CF/*.lean`)
 
@@ -392,7 +415,7 @@ No main statement, in either library, depends on a cited hypothesis at present. 
 ## Pending obligations
 
 1. ~~012 / Q5, layer 1, Part I~~: done on 2026-12-21 (`part1`, with no hypothesis; all nine lemmas of `part1_of` are proved). Part II, the `σ_lf` form, is out of scope by the author's decision of 2026-12-20 (see Caveats). Plan and order of work: `notes/012-plan.md`.
-2. 005 / §1.1.2, remaining items: left out on 2026-12-21 (not one of Q1–Q5), back in scope since 2026-12-22 (the rest of the collection).
+2. ~~005 / §1.1.2, remaining items~~: done on 2026-12-22 (`OpenProblems/UGF1/`), except the running times, the translation of machines into tableau constraint systems, and the complexity classes.
 3. ~~Discharge `NegClosedFin`~~: done on 2026-12-18 (see 010).
 4. ~~Layer 2 (complexity classes)~~: out of scope by the author's decision of 2026-12-17 (see Caveats).
 

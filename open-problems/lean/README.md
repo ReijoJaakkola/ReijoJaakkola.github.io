@@ -49,14 +49,21 @@ UGF₁. It is not one of the five questions. Parts of the manuscript on it are f
 [Dissertation/UGF1](Dissertation/UGF1): the construction and the decision test (`UGF.cip`,
 `UGF.entails_iff`), the upper bounds on size and quantifier rank (`UGF.ordinaryupper`,
 `UGF.rank`) and on DAG-size for bounded arity (`UGF.common`, `UGF.bounded`), and the lower
-bounds (`UGF.lower`). Not formalized: the corollary for a bounded number of variables per
-guard, the reduction to propositional interpolation and its corollary, and the running times.
+bounds (`UGF.lower`). The remaining results are in [OpenProblems/UGF1](OpenProblems/UGF1):
+the corollary for a bounded number of variables per guard (`OpenProblems.UGF1.width_interpolant`,
+`OpenProblems.UGF1.twoVar_interpolant`), the reduction to propositional interpolation and its
+corollary (`OpenProblems.UGF1.reduction`, `OpenProblems.UGF1.conditional`), and the succinct
+tableau encoding with the passage from interpolants to circuit separators
+(`OpenProblems.UGF1.reverse`, `OpenProblems.UGF1.lower_conditional`), for tableau constraint
+systems in place of nondeterministic machines. Not formalized: the running times, the
+translation of machines into tableau constraint systems, and the complexity classes.
 
 ## Other problems of the collection
 
 The library [OpenProblems](OpenProblems) formalizes parts of the answers to other problems of
-the collection: so far, to problems 001, 002, 013, 014 and 015. The names in this table are in the
-namespace `OpenProblems`.
+the collection: so far, to problems 001, 002, 013, 014 and 015. It also contains the results on
+problem 005 that are not in [Dissertation/UGF1](Dissertation/UGF1); see the section on
+interpolants in UGF₁ above. The names in this table are in the namespace `OpenProblems`.
 
 | Problem | Claim | Lean declaration | Status |
 |---|---|---|---|
@@ -86,6 +93,7 @@ Those on the other problems use `Dissertation/Logic/Vocab.lean` and these files 
 | Problem | Files |
 |---|---|
 | 001 | `GRA/Basic.lean`, `Alg/Basic.lean`; the clauses of the reduction in `AlgFinite/Reduction.lean` |
+| 005 | The definitions of the 005 core in `Dissertation/UGF` and `Dissertation/UGF1` (formulas, `IsGF`, `IsUGF1`, `Entails`, size, DAG-size); `UGF1/PL.lean` (propositional formulas, DAG-size, interpolants, `InterpBound`), `UGF1/WidthBound.lean` (`GuardWidth`), `UGF1/Conditional.lean` (`cPL`), `UGF1/Tableau.lean` (tableau constraint systems `WSys`, `Accepts`), `UGF1/TableauLemma.lean` (`leafT`, `commonT`), `UGF1/Compile.lean` (`Expands`), `UGF1/Reverse.lean` (`UGFBound`, `Separates`) |
 | 002 | `GRA/Basic.lean`, `NoCyclic/Chains.lean` (the fragment `rotOps`), `NoCyclic/Upper.lean` and `NoCyclic/Arity.lean` (the lengths `explicitLen` and `binLen`), `Monadic/Basic.lean` and `NoCyclic/Lower.lean` (the reduction), `Ord/SmallModel.lean` (the ordered fragment and the arity `maxAr`) |
 | 013 | `CF/Basic.lean` (formulas, size, instances, triples, feasibility, shortest implicants, DNF size); the source problems in `CF/Lower.lean` (∃∀-SAT) and `CF/Succinct.lean` (succinct 3-SAT) |
 | 014 | `FO/Basic.lean` (sentences, size, isomorphism), `DescGraph/Syntax.lean` (`descAll`, `descCard`), `DescGraph/Graph.lean` (`descGraph`, unlabeled graphs), `DescGraph/Polycomp.lean` (isomorphism classes, the biased law), `DescGraph/Circuit.lean` (circuits), `DescGraph/Full.lean` (the other measures), `DescGraph/IffSyntax.lean` (the syntax `BFml` with every connective at unit cost, and `bdescAll`, `bdescCard`, `bdescGraph`) |
