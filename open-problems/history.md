@@ -8,7 +8,7 @@ The [Lean folder](https://github.com/ReijoJaakkola/ReijoJaakkola.github.io/tree/
 - for 002, the exponential model bound and the reduction behind the lower bound;
 - for 013, the witness bounds and the reductions of the classification;
 - for 014, the description-complexity bounds, with explicit constants;
-- for 015, the description-complexity bounds for unary structures, fixed and random, and the failure of the additive-tightness conjecture.
+- for 015, the description-complexity bounds for unary structures, fixed and random, the upper bound of the source paper that the manuscript cites, and the failure of the additive-tightness conjecture.
 
 The proof for 002 includes Theorem 6.13 of my Master's thesis, the small-model theorem that the manuscript cites. The proof of that theorem in the thesis has a gap; the Lean proof uses another construction. For these six problems, CONTENTS.md and the READMEs of the manuscripts say what is proved. The text of the manuscripts is unchanged.
 

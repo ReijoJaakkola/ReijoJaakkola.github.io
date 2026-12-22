@@ -418,7 +418,8 @@ They satisfy `descGraph ≤ descCard ≤ descAll`. Upper bounds are proved for `
   - No constant `c` makes `3·min(m₁, 2m₂) ≤ C + c` hold for all structures over one predicate (`not_additive_tight`), not even among those with `m₁ = 2m₂` (`not_additive_tight_boundary`). That paper bounds `C` above by `min(3m₁, 6m₂) + O(1)` (its Theorem 1), for the same `C`, and conjectures that this bound is tight up to an additive constant. These two theorems refute the conjecture.
   - Along any sequence of structures with `m₂ → ∞`, `C/(3m₂) → 1` (`leading_term`).
 - **The worked example** (`worked_example`): on seven elements with one predicate `P`, two structures are isomorphic if and only if they have the same `|P|`.
-- Not formalized: the upper bound of Theorem 1 of the CSL 2025 paper, which the manuscript cites for comparison. None of its proofs uses it.
+- **Theorem 1 of the CSL 2025 paper, the upper bound** (`DescUnary.csl_upper`, `csl_upper_m₁`, `csl_upper_m₂`, in `DescUnary/CSLUpper.lean`), which the manuscript cites for comparison: `C ≤ min(3m₁, 6m₂) + (2ᵏ + 3)(8k + 21)`, for every `k` and `n`. When a single type is realized, `m₂ = 0` and the bound is the constant.
+  - The defining sentences are constructed here; the paper's own proof is not used. For `3m₁`, one block of `m₁` witnesses, shared by all types through a universally quantified element `z`, bounds the count of every type by its count in the structure (`defines_phiA`); the counts add up to `n`, so they are all equal. For `6m₂`, the same construction with `m₂` witnesses and its dual for lower bounds fix every count except that of a most frequent type (`defines_phiB`). The sizes are `size_phiA` and `size_phiB`.
 
 ## Cited hypotheses (named `Prop`s)
 

@@ -89,6 +89,13 @@ import OpenProblems
 #print axioms OpenProblems.DescUnary.worked_example
 #print axioms OpenProblems.DescUnary.size_tableD_eq
 #print axioms OpenProblems.DescUnary.figure_example
+#print axioms OpenProblems.DescUnary.csl_upper
+#print axioms OpenProblems.DescUnary.csl_upper_m₁
+#print axioms OpenProblems.DescUnary.csl_upper_m₂
+#print axioms OpenProblems.DescUnary.defines_phiA
+#print axioms OpenProblems.DescUnary.defines_phiB
+#print axioms OpenProblems.DescUnary.size_phiA
+#print axioms OpenProblems.DescUnary.size_phiB
 #print axioms OpenProblems.AlgUpper.sound
 #print axioms OpenProblems.AlgUpper.complete
 #print axioms OpenProblems.AlgUpper.sat_iff_cert
