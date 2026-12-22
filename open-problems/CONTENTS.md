@@ -1,23 +1,23 @@
 # Contents
 
-**18 AI-written manuscripts on 15 problems** stated in my papers and doctoral dissertation. *Candidate* means that the manuscripts claim a full answer; *partial* means that they answer part of the problem or a restricted case; *formalized* means that the answer is also proved in Lean. Apart from the Lean proofs, none of the answers has been independently verified. The column *Lean* says how much of an answer is proved in the proof assistant Lean ([Lean folder](https://github.com/ReijoJaakkola/ReijoJaakkola.github.io/tree/main/open-problems/lean)). The Lean code, definitions included, is also written by AI.
+**18 AI-written manuscripts on 15 problems** stated in my papers and doctoral dissertation. *Candidate* means that the manuscripts claim a full answer; *partial* means that they answer part of the problem or a restricted case; *formalized* means that the answer is also proved in Lean. Apart from the Lean proofs, none of the answers has been independently verified. The column *Lean* says how much of an answer is proved in the proof assistant Lean ([Lean folder](https://github.com/ReijoJaakkola/ReijoJaakkola.github.io/tree/main/open-problems/lean)). The Lean code, definitions included, is also written by AI. *All but classes* means that the mathematical content of the answer is proved, but not the complexity classes it names (membership, hardness and running times).
 
 | No. | Problem | Stated in | Status | Lean | Manuscripts |
 | --- | --- | --- | --- | --- | --- |
-| [001](#f001) | Decidability of GRA(s, E, ¬, C, ∩, ∃) | MFCS 2021 | Candidate | Partly | 1 |
-| [002](#f002) | GRA without cyclic permutation | CSL 2023 | Candidate | Partly | 1 |
-| [003](#f003) | Polyadic Boolean modal logics | CSL 2023 | Candidate | Partly | 1 |
+| [001](#f001) | Decidability of GRA(s, E, ¬, C, ∩, ∃) | MFCS 2021 | Candidate | All but classes | 1 |
+| [002](#f002) | GRA without cyclic permutation | CSL 2023 | Candidate | All but classes | 1 |
+| [003](#f003) | Polyadic Boolean modal logics | CSL 2023 | Candidate | All but classes | 1 |
 | [004](#f004) | Exponential models for UGF | Dissertation | Formalized | Proved | 1 |
-| [005](#f005) | Craig interpolants in UGF₁ | Dissertation | Partial | Partly | 1 |
+| [005](#f005) | Craig interpolants in UGF₁ | Dissertation | Partial | All but classes | 1 |
 | [006](#f006) | Projective Beth definability, fluted and forward logic | MFCS 2022 | Candidate | — | 1 |
 | [007](#f007) | Preservation theorems, ordered logics | MFCS 2022 | Partial | — | 2 |
 | [008](#f008) | Effective interpolation, interpolant existence | MFCS 2022 | Partial | — | 2 |
 | [009](#f009) | Lyndon and Otto interpolation, guarded ordered logics | MFCS 2022 | Partial | — | 1 |
 | [010](#f010) | Determined SCL sentences, finite structures | Dissertation | Formalized | Proved | 1 |
-| [011](#f011) | Existentially looping SCL² | Dissertation | Candidate | Partly | 1 |
+| [011](#f011) | Existentially looping SCL² | Dissertation | Candidate | All but classes | 1 |
 | [012](#f012) | Separating ordinal for bounded SCL | Dissertation | Candidate | Partly | 1 |
-| [013](#f013) | Counterfactual explanations | JELIA 2025 | Candidate | Partly | 1 |
-| [014](#f014) | Average-case description complexity | STACS 2023 | Candidate | Partly | 2 |
+| [013](#f013) | Counterfactual explanations | JELIA 2025 | Candidate | All but classes | 1 |
+| [014](#f014) | Average-case description complexity | STACS 2023 | Candidate | All but classes | 2 |
 | [015](#f015) | Description complexity of unary structures | CSL 2025 | Formalized | Proved | 1 |
 
 <a name="f001"></a>

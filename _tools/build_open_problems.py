@@ -223,6 +223,9 @@ def write_contents(cat):
     lean_note = (" The column *Lean* says how much of an answer is proved in the proof assistant Lean "
                  "([Lean folder](%s)). The Lean code, definitions included, is also written by AI."
                  % lean_url(cat)) if has_lean else ""
+    if any(f.get("lean_short") == "All but classes" for f in fams):
+        lean_note += (" *All but classes* means that the mathematical content of the answer is proved, but not "
+                      "the complexity classes it names (membership, hardness and running times).")
     formalized = ("; *formalized* means that the answer is also proved in Lean"
                   if any(f["status"] == "formalized" for f in fams) else "")
     out = [
