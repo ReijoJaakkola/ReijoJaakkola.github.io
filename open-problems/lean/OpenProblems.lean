@@ -23,6 +23,7 @@ import OpenProblems.AlgFinite.Basic
 import OpenProblems.AlgFinite.Bijections
 import OpenProblems.AlgFinite.Reduction
 import OpenProblems.AlgUpper.Main
+import OpenProblems.AlgLower.Profiles
 import OpenProblems.DescGraph.Syntax
 import OpenProblems.DescGraph.Count
 import OpenProblems.DescGraph.Upper
