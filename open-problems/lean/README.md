@@ -1,6 +1,6 @@
-# Lean formalization: the questions of my dissertation
+# Lean formalization: my dissertation's questions and other open problems
 
-Snapshot of 21 December 2026 · Lean 4.36.0 · Mathlib `fc4f59e`
+Snapshot of 22 December 2026 · Lean 4.36.0 · Mathlib `fc4f59e`
 
 **Lean has checked every proof in this folder. Not every part of every answer is formalized.**
 The Lean code, definitions included, was written by AI.
@@ -8,12 +8,14 @@ The Lean code, definitions included, was written by AI.
 Chapter 5 of my [doctoral dissertation](https://urn.fi/URN:ISBN:978-952-03-4675-1) asks five
 questions (p. 149). The
 [open-problems collection](https://github.com/ReijoJaakkola/ReijoJaakkola.github.io/blob/main/open-problems/CONTENTS.md)
-has AI-written manuscripts that propose answers. This development formalizes those answers in
-Lean, within these limits:
+has AI-written manuscripts that propose answers to these questions and to other problems from my
+papers. This development formalizes those answers in Lean, within these limits:
 
 - **The mathematical core only.** Membership and hardness for complexity classes (ExpTime,
   NExpTime) and running times are not formalized. Explicit bounds on the size of the
-  constructed objects are.
+  constructed objects are, and so are the reductions behind hardness results: the map, its
+  correctness and a bound on its size. The hardness of the problems that these reductions
+  start from is well known, and it is not stated.
 - **Question 5: Part I only.** The manuscript identifies the separating ordinal with `σ_lf`,
   the least lightface Σ¹₁-reflecting ordinal. That step depends on Lemma 23 of J. P. Aguilera
   and F. Pakhomov, *The Π¹₂ consequences of a theory*, J. London Math. Soc. 107(3):1045–1073,
@@ -21,12 +23,13 @@ Lean, within these limits:
   [arXiv:2109.11652](https://arxiv.org/abs/2109.11652)), and it is **not formalized**.
   **The `σ_lf` form of the answer is correct only if that lemma is.**
 - **No hidden assumptions.** No theorem below takes a cited result as a hypothesis, and there
-  is no `sorry`. [Check.lean](Check.lean) prints the axioms of the main theorems: only Lean's
-  standard `propext`, `Classical.choice` and `Quot.sound`.
+  is no `sorry`. [Check.lean](Check.lean) and [CheckOpenProblems.lean](CheckOpenProblems.lean)
+  print the axioms of the main theorems: only Lean's standard `propext`, `Classical.choice` and
+  `Quot.sound`.
 
-## Status of the formalization
+## The five questions of my dissertation
 
-All names are in the namespace `Dissertation`.
+The names in this table are in the namespace `Dissertation`.
 
 | Question | Claim | Lean declaration | Status |
 |---|---|---|---|
@@ -49,9 +52,22 @@ UGF₁. It is not one of the five questions. Parts of the manuscript on it are f
 bounds (`UGF.lower`). Not formalized: the corollary for a bounded number of variables per
 guard, the reduction to propositional interpolation and its corollary, and the running times.
 
+## Other problems of the collection
+
+The library [OpenProblems](OpenProblems) formalizes parts of the answers to other problems of
+the collection: so far, to problems 001 and 002. The names in this table are in the namespace
+`OpenProblems`.
+
+| Problem | Claim | Lean declaration | Status |
+|---|---|---|---|
+| 001 | Finite satisfiability of GRA(s, E, ¬, C, ∩, ∃): the clauses that the proof reduces from (∀v₁v₂ α, ∀v₁∃v₂ β and ∀v₁(U(v₁) → ∃^{=50%}v₂ γ)) translate into the algebra, with predicates of arity at most four and size at most 100\|φ\| + 9. A finite structure satisfies the clauses iff it has an expansion satisfying the translation. The proof includes the lemma on local bijections | [`AlgFinite.red_correct`](OpenProblems/AlgFinite/Reduction.lean), [`AlgFinite.red_finSat`](OpenProblems/AlgFinite/Reduction.lean); lemma: [`AlgFinite.bijections`](OpenProblems/AlgFinite/Bijections.lean) | Proved in part. Not formalized: the upper bound for satisfiability and the reduction of its lower bound |
+| 002 | Lower bound: equality-free monadic first-order logic reduces to closed terms of GRA(I, ¬, J, ∃), preserving satisfiability and finite satisfiability, with quadratic size. Upper bound, in part: Theorem 6.13 of my Master's thesis, the small-model theorem that the manuscript cites: every satisfiable term T of GRA(s, I, ¬, C, ∩, ∃) has a model with at most 2^(9(\|T\|+m+1)²) elements, where m is the largest arity of a subterm of T | [`NoCyclic.red_sat`](OpenProblems/NoCyclic/Lower.lean), [`NoCyclic.red_finSat`](OpenProblems/NoCyclic/Lower.lean), [`NoCyclic.red_size`](OpenProblems/NoCyclic/Lower.lean); Theorem 6.13: [`Ord.thesis_6_13`](OpenProblems/Ord/SmallModel.lean) | Proved in part. The thesis's proof of Theorem 6.13 has a gap, so the Lean proof uses another construction ([STATUS.md](STATUS.md)). Not formalized: the rest of the upper bound |
+
+[STATUS.md](STATUS.md) gives the details, in its section on the rest of the collection.
+
 ## Definitions
 
-The main theorems are stated in terms of the definitions in these files of
+The main theorems on the five questions are stated in terms of the definitions in these files of
 [Dissertation/](Dissertation):
 
 | Question | Files |
@@ -61,12 +77,21 @@ The main theorems are stated in terms of the definitions in these files of
 | Q3, Q4 | `Logic/Vocab.lean`, `SCL/Basic.lean`, `Games/Reachability.lean` |
 | Q5 | Those of Q3 and Q4, and `Games/StrategyRank.lean`, `SCL/Bounded/Defs.lean`, `LFP1/Defs.lean` |
 
+Those on the other problems use `Dissertation/Logic/Vocab.lean` and these files of
+[OpenProblems/](OpenProblems):
+
+| Problem | Files |
+|---|---|
+| 001 | `GRA/Basic.lean`, `Alg/Basic.lean`; the clauses of the reduction in `AlgFinite/Reduction.lean` |
+| 002 | `GRA/Basic.lean`, `Monadic/Basic.lean`, `NoCyclic/Lower.lean` (the vocabulary of the reduction), `Ord/SmallModel.lean` (the fragment and the arity `maxAr`) |
+
 ## Building
 
 Needs [elan](https://github.com/leanprover/elan) and git. In this folder:
 
 ```
-lake exe cache get        # download Mathlib's build cache
-lake build                # build the library
-lake env lean Check.lean  # print the axioms of the main theorems
+lake exe cache get                   # download Mathlib's build cache
+lake build                           # build both libraries
+lake env lean Check.lean             # print the axioms of the main theorems (Dissertation)
+lake env lean CheckOpenProblems.lean # the same for OpenProblems
 ```

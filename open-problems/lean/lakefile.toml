@@ -1,5 +1,5 @@
 name = "dissertation"
-defaultTargets = ["Dissertation"]
+defaultTargets = ["Dissertation", "OpenProblems"]
 
 [leanOptions]
 autoImplicit = false
@@ -12,3 +12,6 @@ rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
 
 [[lean_lib]]
 name = "Dissertation"
+
+[[lean_lib]]
+name = "OpenProblems"

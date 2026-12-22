@@ -10,6 +10,8 @@ AI-written manuscript · Curated by Reijo Jaakkola · December 14, 2026
 
 **Status.** Candidate answer, written by AI. Not peer reviewed and not independently verified.
 
+**Lean formalization.** Proved: the reduction behind the undecidability of finite satisfiability. The proof reduces from sentences built from clauses ∀v₁v₂ α, ∀v₁∃v₂ β and clauses saying that for every v₁ in U exactly half of the domain satisfies γ(v₁, v₂). These translate into GRA(s, E, ¬, C, ∩, ∃), with predicates of arity at most four and size at most 100\|φ\| + 9, and a finite structure satisfies such a sentence iff it has an expansion that satisfies the translation (`AlgFinite.red_correct`, `AlgFinite.red_finSat`). The proof includes the lemma on local bijections (`AlgFinite.bijections`). Not formalized: the upper bound for satisfiability and the reduction of its lower bound. The undecidability of the source fragment and the complexity classes are not stated. The Lean code, definitions included, is also written by AI. See the [Lean folder](https://github.com/ReijoJaakkola/ReijoJaakkola.github.io/tree/main/open-problems/lean).
+
 **Abstract.** Satisfiability for the fragment GRA(s, E, ¬, C, ∩, ∃) of general relation algebra is 4-NExpTime-complete, and finite satisfiability is undecidable. The lower bound uses arithmetic gadgets, the upper bound a quantitative extension lemma for profiles.
 
 **Source.** The text is in [build/body.tex](build/body.tex), with [abstract.tex](build/abstract.tex) and [references.tex](build/references.tex). The title page `build/paper.tex` is generated from [catalog.toml](../../catalog.toml). To rebuild the PDF, run `python _tools/build_open_problems.py` from the repository root; it needs [Tectonic](https://tectonic-typesetting.github.io/).

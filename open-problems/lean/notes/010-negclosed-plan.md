@@ -1,7 +1,7 @@
 # Plan: discharge `NegClosedFin` (010 unconditional)
 
 **Done 2026-12-18**: `Complement.negClosedFin`, `Determined.determined_equivalent` (no hypothesis),
-axiom audit clean. STATUS.md describes the result; this note is the design record.
+only the standard axioms (`propext`, `Classical.choice`, `Quot.sound`). STATUS.md describes the result; this note is the design record.
 
 ## Route
 

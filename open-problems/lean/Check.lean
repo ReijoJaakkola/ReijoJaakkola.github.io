@@ -1,6 +1,6 @@
 import Dissertation
 
-/-! Axiom audit: every main result should depend only on `propext`, `Classical.choice` and
+/-! Axiom check: every main result should depend only on `propext`, `Classical.choice` and
 `Quot.sound`. Run with `lake env lean Check.lean`. -/
 
 #print axioms Dissertation.Arena.wins_iff_mem_attr

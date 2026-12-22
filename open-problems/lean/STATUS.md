@@ -1,13 +1,14 @@
-# Lean formalization of answers to the dissertation's open questions
+# Lean formalization of answers to the dissertation's open questions and to other problems of the collection
 
 **Caveats first.**
-- **Every in-scope target is proved (2026-12-21): layer 1 only, and for Q5 only Part I (see the scope decisions below).** The definitions were written by AI, like the proofs. The main theorems are stated in terms of `Logic/Vocab.lean`, `SCL/Basic.lean`, `Games/Reachability.lean` (the core; Q3, Q4), `UGF/Syntax.lean`, `UGF/NormalForm/Defs.lean` (Q1), `PML/Syntax.lean`, `PML/Elim.lean` (Q2), and `Games/StrategyRank.lean`, `SCL/Bounded/Defs.lean`, `LFP1/Defs.lean` (Q5).
+- **Q1–Q5: every in-scope target is proved (2026-12-21): layer 1 only, and for Q5 only Part I (see the scope decisions below).** The other problems of the collection are formalized in part, in a second library (see [Beyond Q1–Q5](#beyond-q1q5-the-rest-of-the-collection-openproblems)). The definitions were written by AI, like the proofs. The main theorems are stated in terms of `Logic/Vocab.lean`, `SCL/Basic.lean`, `Games/Reachability.lean` (the core; Q3, Q4), `UGF/Syntax.lean`, `UGF/NormalForm/Defs.lean` (Q1), `PML/Syntax.lean`, `PML/Elim.lean` (Q2), and `Games/StrategyRank.lean`, `SCL/Bounded/Defs.lean`, `LFP1/Defs.lean` (Q5).
 - **Cited results.** These are carried as named `Prop` hypotheses (never `axiom`), quoting their source and theorem number, until they are discharged.
 - **Never weakened.** Statements are not weakened to get a green build. A located gap is recorded here as a result.
 - **012 (Q5): the manuscript's answer depends on a published result that is not proved here.** The manuscript identifies the least separating ordinal with `σ_lf`, the least lightface `Σ¹₁`-reflecting ordinal of the constructible hierarchy. That identification depends on Aguilera–Pakhomov, Lemma 23 (J. P. Aguilera and F. Pakhomov, *The Π¹₂ consequences of a theory*, J. London Math. Soc. 107(3):1045–1073, 2023, doi:10.1112/jlms.12707; arXiv:2109.11652, §6, p. 19, statement checked verbatim on 2026-12-18). That lemma codes `L_β ⊨ ϑ`, for existential second-order sentences `ϑ` of set theory, by a first-order formula with a ternary predicate over the order `(β, <)`. **The `σ_lf` form of the answer is correct only if that lemma is.**
   - **Scope decision (author, 2026-12-20): only Part I.** Only Part I is formalized. Part I says that the least separating ordinal is the least `α` such that "well-order of type `< α`" is not SCL-definable, and that this is also the least `α` for which it is not `∀SO`-definable. Part I uses no cited result. The step from Part I to `σ_lf` (the only place Lemma 23 enters) is **not formalized**. See `notes/012-plan.md`.
 - **Scope.** Only layer 1 (the combinatorial core) is in scope. On 2026-12-17 the author dropped layer 2, the complexity-class statements: membership and hardness for ExpTime, NExpTime and so on, and polynomial running times. Explicit bounds on the size of constructed objects are layer 1 and stay in scope.
-  - **Scope decision (author, 2026-12-21): only Q1–Q5 are in scope.** §1.1.2 (interpolants, 005) and Remark 4.28 are not among them. The 005 results already proved stay in the library. Its remaining items (Corollary `int:cor:width`, Theorem `int:thm:reduction`, Corollary `int:cor:conditional`) are not formalized.
+  - **Scope decision (author, 2026-12-21): only Q1–Q5 are in scope.** §1.1.2 (interpolants, 005) and Remark 4.28 are not among them. The 005 results already proved stay in the library. Its remaining items (Corollary `int:cor:width`, Theorem `int:thm:reduction`, Corollary `int:cor:conditional`) were left out.
+  - **Scope decision (author, 2026-12-22): the rest of the collection.** The formalization extends to the other problems of the collection except 006–009, which brings 005's remaining items back in scope. See [Beyond Q1–Q5](#beyond-q1q5-the-rest-of-the-collection-openproblems).
 
 Dissertation: R. Jaakkola, *Results on Computational Logics: Complexity, Expressivity and Model Theory*, doctoral dissertation, Tampere University, 2026 (https://urn.fi/URN:ISBN:978-952-03-4675-1). Page numbers are printed page numbers.
 Manuscripts: `open-problems/preprints/*/build/body.tex` in the website repo (ReijoJaakkola.github.io).
@@ -21,10 +22,10 @@ Manuscripts: `open-problems/preprints/*/build/body.tex` in the website repo (Rei
 | Q3 (p. 149): existentially looping SCL² decidable? | Existentially-Looping-SCL2 (011) | **proved**, no cited results (see below) | out of scope |
 | Q4 (p. 149): determined SCL equivalents on finite structures | Determined-SCL-on-Finite-Structures (010) | **proved**, no cited results (since 2026-12-18). Closure of SCL under negation on finite structures (p. 101), formerly the hypothesis `NegClosedFin`, is proved by a stage comparison inside SCL (see below) | — |
 | Q5 (p. 149): least α with α-bounded SCL ⊄ SCL | SCL-Separating-Ordinal (012) | **Part I proved** (2026-12-21), no cited results: the least separating ordinal is `δ_SCL = δ_USO`, a countable limit `> ω` (see below). Part I only, by the author's decision (2026-12-20). The manuscript's `σ_lf` form **depends on the cited Aguilera–Pakhomov Lemma 23** and is not formalized (see Caveats). The proof includes Theorem 4.21 (pp. 99–101, `SCL ≡ LFP₁`), with explicit polynomial translations in both directions (see below) | — |
-| §1.1.2 (p. 19): constructing interpolants (UGF₁) | Interpolants-in-UGF1 (005) | core **proved**, no cited results: Theorem `int:thm:cip`, the construction and the decision test, the size bound of Theorem `int:thm:ordinaryupper`, Corollary `int:cor:rank`, Theorem `int:thm:common`, the size part of Theorem `int:thm:bounded`, and the lower bounds of Theorem `int:thm:lower` with the Trace lemma (see below). The rest is out of scope: §1.1.2 is not one of Q1–Q5 (author's decision 2026-12-21) | out of scope (running times) |
+| §1.1.2 (p. 19): constructing interpolants (UGF₁) | Interpolants-in-UGF1 (005) | core **proved**, no cited results: Theorem `int:thm:cip`, the construction and the decision test, the size bound of Theorem `int:thm:ordinaryupper`, Corollary `int:cor:rank`, Theorem `int:thm:common`, the size part of Theorem `int:thm:bounded`, and the lower bounds of Theorem `int:thm:lower` with the Trace lemma (see below). The remaining items: see [Beyond Q1–Q5](#beyond-q1q5-the-rest-of-the-collection-openproblems) | out of scope (running times) |
 | Remark 4.28 (p. 104): SCL² satisfiability non-arithmetical | none | excluded: no manuscript, and not one of Q1–Q5 (author's decision 2026-12-21) | — |
 
-**Nothing in scope remains** (2026-12-21): Q1–Q5 are proved within the scope decisions in the Caveats.
+**Q1–Q5: nothing in scope remains** (2026-12-21). They are proved within the scope decisions in the Caveats. For the rest of the collection, see [Beyond Q1–Q5](#beyond-q1q5-the-rest-of-the-collection-openproblems).
 
 ## Proved so far
 
@@ -180,7 +181,7 @@ All of these build with no `sorry`. `Check.lean` (`lake env lean Check.lean`) pr
   - Equation `int:eq:sepw`: `UGF.dist_of_interpolant`, via the expansions `sat_expA` and `sat_expB`, with counters given by depth. `M` marks the first tree; `M′` marks the path to `w` in the second.
   - The DAG bound uses `size_lt_two_pow_dagS`: a DAG of size `s` unfolds to size below `2^s`.
   - **Definitions in the statement**: `phiL`, `psiL` and their parts (`ctrAx`, `zeroF`, `incF`, …), the vocabulary `τL` and `σ0`, and the structures `IA`, `IB` (`treeI`), which are 005's `A_w`, `B_w`. The statement of `lower` uses only `phiL`, `psiL`, `σ0` and the definitions of the 005 core (`size`, `dag`, `qr`, `IsGF`, `IsUGF1`, `Entails`).
-- **Out of scope (author's decision 2026-12-21: §1.1.2 is not one of Q1–Q5), not formalized:** Corollary `int:cor:width` (for width, also membership in GF²); Theorem `int:thm:reduction` and the first part of Corollary `int:cor:conditional`.
+- **Not formalized** (left out on 2026-12-21, back in scope since 2026-12-22): Corollary `int:cor:width` (for width, also membership in GF²); Theorem `int:thm:reduction` and the first part of Corollary `int:cor:conditional`.
 - **Out of scope (layer 2):** all running-time claims (including the time bound of Lemma `int:lem:nf`), the `NP ⊆ P/poly` part of Corollary `int:cor:conditional`, Lemma `int:lem:tableau`, Theorem `int:thm:reverse` and Corollary `int:cor:lowerconditional`. These concern Turing machines and circuit complexity.
 
 ### Theorem 4.21: `SCL ≡ LFP₁`, part of the proof for Q5 (`LFP1/*.lean`, `PF/*.lean`)
@@ -272,9 +273,35 @@ All of these build with no `sorry`. `Check.lean` (`lake env lean Check.lean`) pr
   - `Part1`.
 - Formulas are combined through positive formulas (`sclAnd` and `sclOr`), using the two translations of Theorem 4.21.
 
+## Beyond Q1–Q5: the rest of the collection (`OpenProblems/`)
+
+**Scope decision (author, 2026-12-22).** The formalization extends to the other problems of the collection, except the four MFCS 2022 problems (006–009), which are left for later. That is 001, 002, 003 beyond Q2, the remaining items of 005, 013, 014 and 015. The mathematical content is formalized; complexity classes and running times are not. A hardness result becomes its reduction: the map, its correctness and an explicit polynomial bound on its size. A membership result becomes a bound on the size of witnesses. The hardness of the *source* problems of the reductions is well known and is not stated, not even as a hypothesis. Plan: `notes/collection-plan.md`.
+
+The code is a second library, `OpenProblems` (namespace `OpenProblems`). Terms of general relation algebra and their semantics are in `GRA/Basic.lean`, with the manuscripts' conventions for degenerate arities. It builds with no `sorry`. `CheckOpenProblems.lean` (`lake env lean CheckOpenProblems.lean`) prints the axioms of its main theorems: only `propext`, `Classical.choice` and `Quot.sound`. No theorem takes a cited result as a hypothesis.
+
+Formalized so far: parts of 001 and 002.
+
+### 001: GRA(s, E, ¬, C, ∩, ∃) (`Alg/Basic.lean`, `AlgFinite/*.lean`)
+
+`Alg/Basic.lean` defines the fragment (`algOps`) and the manuscript's abbreviations `∪`, `∀ᵏ`, `⊤`, `⊥` and equations `T = S` (`eqn`).
+
+- **Lemma `alg:lem:bijections`** (`AlgFinite.bijections`; `bijections_finite` with `Nat.card`). For binary terms `R`, `S`: every row `{v₂ | R(a, v₂)}` has the same cardinality as `{v₂ | S(a, v₂)}` iff the structure has an expansion by a ternary `B` and quaternary `B⁺`, `(sB)⁺` that satisfies the sentence of the proof (`bijSent`). Proved for structures of every cardinality. The sentence contains the defining equations `∃T⁺ = T = ∀T⁺` of the two lifts, which the proof calls "defining lifts".
+- **Theorem `alg:thm:main`: the reduction for finite satisfiability** (`AlgFinite.red_correct`, `red_finSat`, `red_uses`, `voc_arity_le`, `red_size`). The proof starts from sentences built from clauses `∀v₁v₂ α`, `∀v₁∃v₂ β` and `∀v₁(U(v₁) → ∃^{=50%}v₂ γ)` (`Sent`). They translate into sentences of `GRA(s, E, ¬, C, ∩, ∃)` whose predicates have arity at most four, of size at most `100|φ| + 9`. A finite structure satisfies the source sentence iff it has an expansion, on the same domain, that satisfies the translation. So finite satisfiability is preserved in both directions.
+  - Not stated: the undecidability of the source fragment (from Hilbert's tenth problem, by the reduction in the proof of Theorem 6 of Bednarczyk, Orłowska, Pacanowska and Tan, FSTTCS 2021), and Σ⁰₁-membership and completeness.
+- **Not formalized yet:** the certificate bound for satisfiability and the reduction of the lower bound.
+
+### 002: GRA without cyclic permutation (`Monadic/*.lean`, `NoCyclic/Lower.lean`, `Ord/*.lean`)
+
+- **The reduction of the lower bound** (`NoCyclic.red_sat`, `red_finSat`, `red_uses`, `red_size`). An equality-free monadic first-order sentence is first put in prenex form with a CNF matrix (`Monadic.toCNF_sat`, `toCNF_finSat`). The result becomes a closed term of `GRA(I, ¬, J, ∃)` that is satisfiable (finitely satisfiable) iff the sentence is, of quadratic size. Not stated: the NExpTime-hardness of the monadic class (Lewis).
+- **Theorem 6.13 of the Master's thesis** that the upper bound cites (R. Jaakkola, *Algebraic Fragments of First-Order Logic*, Master's thesis, Tampere University, 2021): `Ord.thesis_6_13`. Every satisfiable term `T` of `GRA(s, I, ¬, C, ∩, ∃)` has a model with at most `2^(9(|T|+m+1)²)` elements, where `|T|` counts the nodes of `T` and `m` is the largest arity of a subterm of `T`. With arities at most `|T|`, as the thesis assumes (proof of its Theorem 6.15), this is `2^O(|T|²)`.
+  - **The proof in the thesis has a gap.** It gives a witness `d` to a tuple `b`, then copies the type of `(a₁, …, a_{k-1}, c, a_k)` to the swapped tuple `(b₁, …, b_{k-1}, d, b_k)`. But `(a₁, …, a_{k-1}, c)` need not be similar to `(b₁, …, b_{k-1}, d)`, so the universal conjuncts of the normal form can fail. The Lean proof uses another construction (`Ord.core`, explained in `Ord/Construction.lean`) and no normal form.
+  - The thesis's operator `C` is `cyl` here when its second argument is unary, and `test` when it is nullary, so `ordOps` contains the thesis's algebra. The thesis's constants `⊥` and `⊤` are not terms here. Each can be replaced by `X ∩ ¬X` or `¬(X ∩ ¬X)` for a fresh relation symbol `X` of the same arity.
+  - **Lemmas 6.9 and 6.11 of the thesis** (`Ord/Types.lean`). Item 1 of Lemma 6.9, read literally, is false (`lemma_6_9_literal_false`: one ternary relation on two elements). The swap of the last two coordinates, which is what the proofs use, preserves types (`SameType.swap`), and so does item 2 (`SameType.dup`). Lemma 6.11 needs one more hypothesis: the two structures agree on nullary relation symbols (`lemma_6_11`). Without it the lemma fails (`lemma_6_11_needs_nullary`). Neither affects Theorem 6.13: its Lean proof does not use these lemmas, and in the thesis's construction the two structures agree on nullary symbols.
+- **Not formalized yet:** the rest of the upper bound (Lemmas `rot:lem:prod` and `rot:lem:eq`, and the binary arity declarations).
+
 ## Cited hypotheses (named `Prop`s)
 
-No main statement depends on a cited hypothesis at present. Aguilera–Pakhomov, Lemma 23 is needed only for the `σ_lf` form of 012, which is out of scope (see Caveats). Part I of 012 does not carry it: `part1` depends only on `propext`, `Classical.choice` and `Quot.sound`.
+No main statement, in either library, depends on a cited hypothesis at present. Aguilera–Pakhomov, Lemma 23 is needed only for the `σ_lf` form of 012, which is out of scope (see Caveats). Part I of 012 does not carry it: `part1` depends only on `propext`, `Classical.choice` and `Quot.sound`.
 
 - **`Determined.NegClosedFin`** (`SCL/Determined/Main.lean`), formerly the cited hypothesis of 010: closure of SCL under negation on finite structures.
   - Statement: for every SCL sentence `φ` there is an SCL sentence `ψ` such that, on every finite non-empty structure, `ψ` holds iff `φ` does not.
@@ -284,7 +311,7 @@ No main statement depends on a cited hypothesis at present. Aguilera–Pakhomov,
 ## Pending obligations
 
 1. ~~012 / Q5, layer 1, Part I~~: done on 2026-12-21 (`part1`, with no hypothesis; all nine lemmas of `part1_of` are proved). Part II, the `σ_lf` form, is out of scope by the author's decision of 2026-12-20 (see Caveats). Plan and order of work: `notes/012-plan.md`.
-2. ~~005 / §1.1.2, remaining items~~: out of scope by the author's decision of 2026-12-21 (not one of Q1–Q5). See the 005 section.
+2. 005 / §1.1.2, remaining items: left out on 2026-12-21 (not one of Q1–Q5), back in scope since 2026-12-22 (the rest of the collection).
 3. ~~Discharge `NegClosedFin`~~: done on 2026-12-18 (see 010).
 4. ~~Layer 2 (complexity classes)~~: out of scope by the author's decision of 2026-12-17 (see Caveats).
 
@@ -304,7 +331,8 @@ No main statement depends on a cited hypothesis at present. Aguilera–Pakhomov,
 Needs [elan](https://github.com/leanprover/elan) and git on `PATH`. The toolchain (`lean-toolchain`) is Lean 4.36.0, and Mathlib is pinned in `lakefile.toml`.
 ```
 lake exe cache get            # download the Mathlib build cache
-lake build                    # whole library (root module Dissertation.lean)
-lake env lean Check.lean      # axiom audit
+lake build                    # both libraries (root modules Dissertation.lean, OpenProblems.lean)
+lake env lean Check.lean      # axioms of the main results
+lake env lean CheckOpenProblems.lean   # the same for the OpenProblems library
 ```
 Write Lean files without a UTF-8 BOM (PowerShell 5.1 `Set-Content -Encoding utf8` adds one and Lean rejects it).

@@ -4,8 +4,8 @@
 
 | No. | Problem | Stated in | Status | Lean | Manuscripts |
 | --- | --- | --- | --- | --- | --- |
-| [001](#f001) | Decidability of GRA(s, E, ¬, C, ∩, ∃) | MFCS 2021 | Candidate | — | 1 |
-| [002](#f002) | GRA without cyclic permutation | CSL 2023 | Candidate | — | 1 |
+| [001](#f001) | Decidability of GRA(s, E, ¬, C, ∩, ∃) | MFCS 2021 | Candidate | Partly | 1 |
+| [002](#f002) | GRA without cyclic permutation | CSL 2023 | Candidate | Partly | 1 |
 | [003](#f003) | Polyadic Boolean modal logics | CSL 2023 | Candidate | Partly | 1 |
 | [004](#f004) | Exponential models for UGF | Dissertation | Formalized | Proved | 1 |
 | [005](#f005) | Craig interpolants in UGF₁ | Dissertation | Partial | Partly | 1 |
@@ -32,6 +32,8 @@
 
 **Status.** Candidate.
 
+**Lean formalization.** Proved: the reduction behind the undecidability of finite satisfiability. The proof reduces from sentences built from clauses ∀v₁v₂ α, ∀v₁∃v₂ β and clauses saying that for every v₁ in U exactly half of the domain satisfies γ(v₁, v₂). These translate into GRA(s, E, ¬, C, ∩, ∃), with predicates of arity at most four and size at most 100\|φ\| + 9, and a finite structure satisfies such a sentence iff it has an expansion that satisfies the translation (`AlgFinite.red_correct`, `AlgFinite.red_finSat`). The proof includes the lemma on local bijections (`AlgFinite.bijections`). Not formalized: the upper bound for satisfiability and the reduction of its lower bound. The undecidability of the source fragment and the complexity classes are not stated. See the [Lean folder](https://github.com/ReijoJaakkola/ReijoJaakkola.github.io/tree/main/open-problems/lean).
+
 - [**Satisfiability of the ordered algebraic fragment**](preprints/Ordered-Algebraic-Fragment-December-14-2026/paper.pdf) · [details and citation](preprints/Ordered-Algebraic-Fragment-December-14-2026/)  
   Satisfiability for the fragment GRA(s, E, ¬, C, ∩, ∃) of general relation algebra is 4-NExpTime-complete, and finite satisfiability is undecidable. The lower bound uses arithmetic gadgets, the upper bound a quantitative extension lemma for profiles.
 
@@ -46,6 +48,8 @@
 **Proposed answer.** Satisfiability is NExpTime-complete. Every satisfiable term has a model of exponential size, and hardness holds already without equality and swap.
 
 **Status.** Candidate.
+
+**Lean formalization.** Proved: the reduction of the lower bound, from equality-free monadic first-order logic to closed terms of GRA(I, ¬, J, ∃); it preserves satisfiability and finite satisfiability and has quadratic size (`NoCyclic.red_sat`, `NoCyclic.red_finSat`, `NoCyclic.red_size`). Also proved: the small-model theorem that the upper bound cites, Theorem 6.13 of the Master's thesis *Algebraic Fragments of First-Order Logic* (R. Jaakkola, Tampere University, 2021). Every satisfiable term T of GRA(s, I, ¬, C, ∩, ∃) has a model with at most 2^(9(\|T\|+m+1)²) elements, where m is the largest arity of a subterm of T (`Ord.thesis_6_13`). The thesis's proof of that theorem has a gap; the Lean proof uses another construction. Not formalized: the rest of the upper bound. The NExpTime-hardness of the monadic class and the complexity classes are not stated. See the [Lean folder](https://github.com/ReijoJaakkola/ReijoJaakkola.github.io/tree/main/open-problems/lean).
 
 - [**Relation algebra without cyclic permutation**](preprints/GRA-Without-Cyclic-Permutation-December-14-2026/paper.pdf) · [details and citation](preprints/GRA-Without-Cyclic-Permutation-December-14-2026/)  
   Without cyclic permutation, satisfiability in general relation algebra is NExpTime-complete. Every satisfiable term has a model of exponential size, and hardness holds already without equality and swap.

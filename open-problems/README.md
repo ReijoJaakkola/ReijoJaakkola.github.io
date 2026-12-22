@@ -8,7 +8,7 @@ The manuscripts have not been peer reviewed, and their proofs have not been inde
 
 - [CONTENTS.md](CONTENTS.md) lists the problems. For each one it gives the paper and page where the problem is stated, quotes the statement, summarizes the proposed answer and links to the manuscripts.
 - [preprints/](https://github.com/ReijoJaakkola/ReijoJaakkola.github.io/tree/main/open-problems/preprints) has one folder per manuscript: `paper.pdf`, a `README.md` with a BibTeX entry, and the LaTeX source in `build/`.
-- [lean/](https://github.com/ReijoJaakkola/ReijoJaakkola.github.io/tree/main/open-problems/lean) formalizes in Lean the answers to the five questions of my dissertation, in part (see [below](#lean-formalizations)).
+- [lean/](https://github.com/ReijoJaakkola/ReijoJaakkola.github.io/tree/main/open-problems/lean) formalizes in Lean, in part, the answers to the five questions of my dissertation and to other problems of the collection (see [below](#lean-formalizations)).
 - [history.md](history.md) records versions and corrections.
 
 ## Which problems are included
@@ -21,12 +21,13 @@ The proofs and the text were written by AI. The write-ups were first published o
 
 ## Lean formalizations
 
-The folder [lean/](https://github.com/ReijoJaakkola/ReijoJaakkola.github.io/tree/main/open-problems/lean) formalizes, in the proof assistant Lean, the answers proposed to the five questions in Chapter 5 of my dissertation (p. 149), three of them only in part. Lean has checked all of its proofs: none assumes a cited result or leaves a step unproved. The Lean code, definitions included, was also written by AI, and none of it has been peer reviewed.
+The folder [lean/](https://github.com/ReijoJaakkola/ReijoJaakkola.github.io/tree/main/open-problems/lean) formalizes, in the proof assistant Lean, the answers proposed to the five questions in Chapter 5 of my dissertation (p. 149), three of them only in part, and parts of the answers to other problems of the collection. Lean has checked all of its proofs: none assumes a cited result or leaves a step unproved. The Lean code, definitions included, was also written by AI, and none of it has been peer reviewed.
 
 - Questions 1 and 4 (problems 004 and 010): the proposed answers are proved, and these two problems have the status *Formalized*.
 - Questions 2 and 3 (problems 003 and 011): the mathematical core is proved. For Question 2 this is a reduction and a type elimination with explicit bounds, and for Question 3 models of exponential size. Membership and hardness for ExpTime and NExpTime are not formalized.
 - Question 5 (problem 012): Part I is proved. It characterizes the separating ordinal by the definability of well-orders. The identification with the least lightface Σ¹₁-reflecting ordinal is not formalized, and it depends on Lemma 23 of Aguilera and Pakhomov (2023).
 - Problem 005, which is not one of the five questions: parts of the manuscript are proved.
+- Problems 001 and 002: parts are proved. For 001, the reduction behind the undecidability of finite satisfiability. For 002, the reduction behind the lower bound, and Theorem 6.13 of my Master's thesis, the small-model theorem that the upper bound cites. The proof of that theorem in the thesis has a gap; the Lean proof uses another construction.
 
 The table in [CONTENTS.md](CONTENTS.md) has a column *Lean*, and the entry of each of these problems says what is proved. The README of the Lean folder lists the theorems and says how to build them.
 
