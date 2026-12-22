@@ -32,10 +32,10 @@ restated in that measure: `polycomp_upper_full`, `polycomp_max_full`, `polycomp_
 `graph_almost_all_labeled_full`, `graph_almost_all_unlabeled_full`, `circuit_upper_full` and
 `circuit_lower_family_full`.
 
-If a biconditional `↔` of size one were also allowed, pushing negations inward could increase the
-size exponentially, so the lower bounds would not follow from those for negation normal form by
-this translation. Lower bounds for such a syntax are not formalized here; the counting argument of
-`Count.lean` would have to be repeated for it.
+If a biconditional `↔` of size one is also allowed, pushing negations inward can increase the
+size exponentially, so the lower bounds do not follow from those for negation normal form by
+this translation. `IffSyntax.lean`, `IffCount.lean` and `Iff.lean` repeat the counting argument of
+`Count.lean` for that syntax.
 
 For the symbol count of *Description complexity beyond graphs* (`symSize`: every predicate
 symbol, variable occurrence, negation sign, connective and quantifier counts one) and all arities

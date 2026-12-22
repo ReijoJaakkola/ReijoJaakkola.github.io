@@ -279,7 +279,7 @@ All of these build with no `sorry`. `Check.lean` (`lake env lean Check.lean`) pr
 
 The code is a second library, `OpenProblems` (namespace `OpenProblems`). Terms of general relation algebra and their semantics are in `GRA/Basic.lean`, with the manuscripts' conventions for degenerate arities. It builds with no `sorry`. `CheckOpenProblems.lean` (`lake env lean CheckOpenProblems.lean`) prints the axioms of its main theorems: only `propext`, `Classical.choice` and `Quot.sound`. No theorem takes a cited result as a hypothesis.
 
-Formalized so far: part of 001, and the mathematical content of 002, 013 and 014 (for 014 except the lower bounds for a syntax with a unit-cost biconditional).
+Formalized so far: part of 001, and the mathematical content of 002, 013 and 014.
 
 ### 001: GRA(s, E, ¬, C, ∩, ∃) (`Alg/Basic.lean`, `AlgFinite/*.lean`)
 
@@ -352,10 +352,10 @@ They satisfy `descGraph ≤ descCard ≤ descAll`. Upper bounds are proved for `
 - **Theorem `graph:thm:circuit`.**
   - `circuit_upper`, `descAll_le_circuit_log`: an adjacency circuit with `s` gates of fan-in `D` gives `descAll ≤ 72n(ℓ + 1) + 2(2^D(2D + 5) + 4)·s`.
   - `circuit_lower_family`, `circuit_lower_family_odd`: a lower bound `c·4ᵏ ≤ d·k·descAll(G_k)` for graphs on `2ᵏ` vertices forces adjacency circuits of size `Ω(4ᵏ/k)` at input length `2k`, and at `2k + 1` by restriction.
-- **Other measures** (`DescGraph/Full.lean`).
+- **Other measures** (`DescGraph/Full.lean`, `DescGraph/IffSyntax.lean`, `DescGraph/IffCount.lean`, `DescGraph/Iff.lean`).
   - With `¬`, `∧`, `∨`, `→` at unit cost, the complexities change by a factor of at most 2 (`fdescAll_sandwich` and its variants), and the main theorems are restated for this measure.
   - Counting every symbol occurrence changes them by a factor of at most `r + 2` (`symDescAll_sandwich`).
-- **Not formalized yet:** the lower bounds for a syntax with a unit-cost biconditional `↔`. The counting argument applies there too.
+  - With every connective at unit cost, `↔` included (`BFml`, with `⊤`, `⊥`, `¬`, `∧`, `∨`, `→`, `↔`): the complexities are at most those with `¬`, `∧`, `∨`, `→` (`bdescAll_le_fdescAll`), so the upper bounds hold with their constants doubled. Pushing negations inward can blow up a formula with `↔` exponentially, so the lower bounds are proved again by counting (`BFml.card_le_sentBound_pow`); they hold with their constants tripled. All main theorems are restated for this measure: `polycomp_upper_bfml`, `polycomp_max_bfml`, `polycomp_avg_labeled_bfml`, `polycomp_avg_classes_bfml`, `polycomp_biased_bfml`, `graph_upper_bfml` (`568n²/(ℓ + 1)`), `graph_almost_all_labeled_bfml` and `graph_almost_all_unlabeled_bfml` (`n²/(576ℓ)`), `tendsto_good_labeled_bfml`, `tendsto_good_unlabeled_bfml`, `circuit_upper_bfml`, `circuit_lower_family_bfml` and `circuit_lower_family_odd_bfml`.
 - Not stated: the membership of the constructed language in E, which is about running times.
 
 ## Cited hypotheses (named `Prop`s)

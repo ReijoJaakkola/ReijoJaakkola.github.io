@@ -29,4 +29,7 @@ import OpenProblems.DescGraph.Polycomp
 import OpenProblems.DescGraph.Graph
 import OpenProblems.DescGraph.Circuit
 import OpenProblems.DescGraph.Full
+import OpenProblems.DescGraph.IffSyntax
+import OpenProblems.DescGraph.IffCount
+import OpenProblems.DescGraph.Iff
 import OpenProblems.CF.Main
